@@ -7,15 +7,15 @@
   "language": "ko",
   "status": "ongoing",
   "createdAt": "2026-11-16",
-  "updatedAt": "2026-11-22",
+  "updatedAt": "2026-11-29",
   "lectures": [
     {
       "id": "01",
       "file": "01.md",
       "title": "1강. 경부와 종격동 — 목 안의 좁은 길",
       "createdAt": "2026-11-16",
-      "updatedAt": "2026-11-16",
-      "characters": 22164,
+      "updatedAt": "2026-11-29",
+      "characters": 22239,
       "readMinutes": 41
     },
     {

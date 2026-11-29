@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
   "id": "guofeng-critics",
-  "title": "중국 국풍음악과 그 문학적 소재",
+  "title": "시에서 노래로 : 문학적 전거와 함께 읽는 중국 국풍음악",
   "category": "language",
-  "description": "",
+  "description": "고전의 한 구절이 천 년을 건너 현대의 노래에 다시 나타날 때, 그 사이에 겹쳐진 시와 역사와 문화의 기억을 함께 읽는다.",
   "language": "ko",
   "status": "ongoing",
   "createdAt": "2026-11-27",
-  "updatedAt": "2026-11-27",
+  "updatedAt": "2026-11-29",
   "lectures": [
     {
       "id": "01",
       "file": "01.md",
-      "title": "1강. 琵琶曲 — 한 곡의 비파 뒤에서 오래된 문장들이 깨어날 때",
+      "title": "1강. 琵琶曲 — 한 곡의 비파 뒤에 깨어난 오래된 문장들",
       "createdAt": "2026-11-27",
-      "updatedAt": "2026-11-27",
-      "characters": 13280,
+      "updatedAt": "2026-11-28",
+      "characters": 13276,
       "readMinutes": 25,
       "video": {
         "type": "youtube",
@@ -34,6 +34,73 @@
         "type": "youtube",
         "url": "https://youtu.be/mgMI99meMoU?si=KGxC0usKIGSOIw5N"
       }
+    },
+    {
+      "id": "03",
+      "file": "03.md",
+      "title": "3강. 吹夢到西洲 — 그림 밖의 사람이 늙어갈 때",
+      "createdAt": "2026-11-28",
+      "updatedAt": "2026-11-28",
+      "characters": 16163,
+      "readMinutes": 30,
+      "video": {
+        "type": "youtube",
+        "url": "https://youtu.be/goROlJ4e-AE?si=PZg_SNTCmrP9bML0"
+      }
+    },
+    {
+      "id": "04",
+      "file": "04.md",
+      "title": "4강. 多情岸 — 물 건너 있는 사람에게",
+      "createdAt": "2026-11-28",
+      "updatedAt": "2026-11-28",
+      "characters": 10335,
+      "readMinutes": 19,
+      "video": {
+        "type": "youtube",
+        "url": "https://youtu.be/67aX0PUBZEs?si=D-nfkd-8XboOC0cb"
+      }
+    },
+    {
+      "id": "05",
+      "file": "05.md",
+      "title": "5강. 山鬼 — 신을 기다리는 노래가 사랑시가 되는 곳",
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29",
+      "characters": 11106,
+      "readMinutes": 21,
+      "video": {
+        "type": "youtube",
+        "url": "https://youtu.be/kBhOAJhd1nc?si=nM4zY9WSIB46QFce"
+      }
+    },
+    {
+      "id": "06",
+      "file": "06.md",
+      "title": "6강. 楓葉城 — 오래된 시구들이 가을 성으로 돌아올 때",
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29",
+      "characters": 10614,
+      "readMinutes": 20,
+      "video": {
+        "type": "youtube",
+        "url": "https://youtu.be/IAAu-uIkqtU?si=NKg7izV_ZfJwoU81"
+      }
+    },
+    {
+      "id": "07",
+      "file": "07.md",
+      "title": "7강. 一笑江湖 — 江湖라는 두 글자가 세계가 될 때",
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29",
+      "characters": 13811,
+      "readMinutes": 26,
+      "video": {
+        "type": "youtube",
+        "url": "https://youtu.be/QyWyN-vNK3Q?si=gf6Lr759CT9SBmyW"
+      }
     }
-  ]
+  ],
+  "prologue": "어떤 노래는 첫 소절부터 이미 오래되었다. \n\n달은 이백이 먼저 보았고, 강남의 비는 수많은 시인이 지나갔으며, \n낙양과 장안과 양주는 노랫말에 들어오기 오래전부터 기억의 장소였다. \n\n오늘의 국풍음악은 그 오래된 어휘들을 다시 불러내어 전혀 새로운 노래를 만든다. 한 곡을 듣되 그 뒤에 숨어 있는 시 한 수, 고사 하나, 오래된 이미지 하나를 함께 읽어보자. \n\n음악은 몇 분이면 끝나지만, \n그 한 구절이 지나온 시간은 때로 천 년보다 길다.",
+  "cover": "assets/cover.png"
 }

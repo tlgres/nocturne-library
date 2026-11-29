@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "id": "apopathic-meicine",
-  "title": "부정의학",
+  "title": "부정의학 : Apopathic Medicine",
   "category": "clin-med",
-  "description": "",
+  "description": "더 많은 진단과 치료를 더하는 대신, 무엇을 하지 말아야 하는지를 통해 좋은 의학의 윤곽을 거꾸로 찾아간다.",
   "language": "ko",
   "status": "ongoing",
   "createdAt": "2026-11-26",
-  "updatedAt": "2026-11-26",
+  "updatedAt": "2026-11-29",
   "lectures": [
     {
       "id": "01",
@@ -45,5 +45,7 @@
       "characters": 26246,
       "readMinutes": 48
     }
-  ]
+  ],
+  "prologue": "의학은 대개 긍정문으로 가르쳐진다. \n이 증상에는 무엇을 의심하고, 어떤 검사를 시행하며, 무엇을 처방할 것인가. \n\n그러나 좋은 판단은 때때로 하지 않는 것에서 드러난다. \n검사하지 않을 때, 치료하지 않을 때, 이름 붙이지 않을 때, 기다릴 때, 그리고 자신의 설명이 닿지 않는 곳에서 멈출 때가 있다. \n\n부정신학이 신이 무엇인지 말하기보다 무엇이 아닌지를 하나씩 걷어냈듯이, 여기서는 의학에서 거두어야 할 것들을 따라가 본다. \n\n끝까지 덜어낸 뒤에도 남는 것은 과연 무엇인가.",
+  "cover": "assets/cover.png"
 }
