@@ -6,7 +6,11 @@ const readMinutes=chars=>Math.max(1,Math.ceil(Number(chars||0)/550));
 function studyHref(s,l){return`study.html?series=${encodeURIComponent(s)}&lecture=${encodeURIComponent(l)}`}
 
 
+function characterAudioEnabled(){
+  try { return JSON.parse(localStorage.getItem('nocturne:webprefs:v1')||'{}').characterAudio === true; } catch { return false; }
+}
 function playBookIntro(entry,meta){
+  if(!characterAudioEnabled())return;
   const rel=String(meta.bookIntroAudio||'').trim();
   if(!rel)return;
   const src=new URL(`${entry.path}/${rel}`,location.href).href;

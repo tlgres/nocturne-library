@@ -16,7 +16,7 @@
     libraryNavToggle:$('library-navigator-toggle'), libraryNav:$('library-navigator'), libraryNavClose:$('library-navigator-close'), libraryNavBackdrop:$('library-navigator-backdrop'), libraryNavTree:$('library-navigator-tree'),
     searchToggle: $('study-search-toggle'), tocToggle:$('lecture-toc-toggle'), bookmarkToggle:$('bookmark-toggle'), noteToggle:$('lecture-note-toggle'), companionToggle: $('companion-toggle'), settingsToggle: $('reader-settings-toggle'), settingsPanel: $('reader-settings'),
     fontSelect: $('reader-font-select'), customFontWrap: $('reader-custom-font-wrap'), customFont: $('reader-custom-font'), fontSize: $('reader-font-size'), fontSizeValue: $('reader-font-size-value'),
-    lineHeight: $('reader-line-height'), lineHeightValue: $('reader-line-height-value'), alignSelect: $('reader-align-select'), widthSelect: $('reader-width-select'), paragraphSelect: $('reader-paragraph-select'), linkMode: $('reader-link-mode'), bgmMode: $('reader-bgm-mode'), bgmVolume: $('reader-bgm-volume'), bgmVolumeValue: $('reader-bgm-volume-value'), settingsReset: $('reader-settings-reset'),
+    lineHeight: $('reader-line-height'), lineHeightValue: $('reader-line-height-value'), alignSelect: $('reader-align-select'), widthSelect: $('reader-width-select'), wordWrap: $('reader-word-wrap'), paragraphSelect: $('reader-paragraph-select'), linkMode: $('reader-link-mode'), characterMode: $('reader-character-mode'), castMode: $('reader-cast-mode'), characterAudio: $('reader-character-audio'), bgmMode: $('reader-bgm-mode'), bgmVolume: $('reader-bgm-volume'), bgmVolumeValue: $('reader-bgm-volume-value'), settingsReset: $('reader-settings-reset'),
     messageDock:$('message-dock'), messageDockStatus:$('message-dock-status'), messageDockToggle:$('message-dock-toggle'), messageDockBody:$('message-dock-body'), messageQuiz:$('message-quiz'), messageCast:$('message-cast'),
     stageViewTabs:$('stage-view-tabs'), stageViewCompanions:$('stage-view-companions'), stageViewVideo:$('stage-view-video'), videoPanel:$('stage-video-panel'), videoFrame:$('stage-video-frame'), videoOpen:$('stage-video-open'),
     searchDialog:$('study-search-dialog'), searchClose:$('study-search-close'), searchInput:$('study-search-input'), searchScope:$('study-search-scope'), searchSummary:$('study-search-summary'), searchResults:$('study-search-results'), searchPager:$('study-search-pager'),
@@ -31,7 +31,7 @@
   const READER_TYPES = new Set(['normal','fast','focus','stop','side','dialogue']);
   const PREF_KEY = 'nocturne:webprefs:v1';
   const DIALOGUE_MODE_KEY = 'nocturne:dialogue-mode:v1';
-  const DEFAULT_PREFS = { font:'sans', customFont:'', fontSize:16, lineHeight:1.80, align:'left', readerWidth:'default', paragraphSpacing:'default', interactionMode:'companions', showLinks:true, bgmEnabled:false, bgmVolume:0.18 };
+  const DEFAULT_PREFS = { font:'sans', customFont:'', fontSize:16, lineHeight:1.80, align:'left', readerWidth:'default', wordWrap:'word', paragraphSpacing:'default', interactionMode:'messages', characterMode:'off', characterAudio:false, showLinks:true, bgmEnabled:false, bgmVolume:0.18 };
   const state = {
     categories: [], catalog: [], seriesList: [], seriesPath: '', meta: null, lectureIndex: 0,
     doc: null, slides: [], sectionIndex: 0, interaction: new Map(), animators: {}, stageMotion: {MUTE:'normal', ED:'normal'},
@@ -46,9 +46,19 @@
       state.prefs = {...DEFAULT_PREFS, ...saved};
       if (!saved.interactionMode && saved.companions === false) state.prefs.interactionMode = 'quiet';
       else if (!saved.interactionMode && saved.companions === true) state.prefs.interactionMode = 'companions';
+      // v0.24.3: existing users keep their preferred CAST mode, but character visuals/audio
+      // are opt-in unless they explicitly saved the new preferences.
+      if (!['off','thumbnail','visual'].includes(saved.characterMode)) state.prefs.characterMode = 'off';
+      if (typeof saved.characterAudio !== 'boolean') state.prefs.characterAudio = false;
     } catch { state.prefs = {...DEFAULT_PREFS}; }
   }
   function savePrefs() { localStorage.setItem(PREF_KEY, JSON.stringify(state.prefs)); }
+  function effectiveInteractionMode() {
+    const preferred = ['companions','messages','quiet'].includes(state.prefs.interactionMode) ? state.prefs.interactionMode : 'messages';
+    return preferred === 'companions' && state.prefs.characterMode !== 'visual' ? 'messages' : preferred;
+  }
+  function characterMode() { return ['off','thumbnail','visual'].includes(state.prefs.characterMode) ? state.prefs.characterMode : 'off'; }
+  function characterAudioEnabled() { return state.prefs.characterAudio === true; }
   function applyPrefs() {
     const fontStacks = {
       sans: 'Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", Arial, sans-serif',
@@ -59,7 +69,7 @@
     };
     const cleanCustomFont = String(state.prefs.customFont || '').replace(/[{};]/g, '').trim();
     const font = state.prefs.font === 'custom' && cleanCustomFont ? cleanCustomFont : (fontStacks[state.prefs.font] || fontStacks.sans);
-    const widths = {narrow:'680px', default:'780px', wide:'940px'};
+    const widths = {narrow:'680px', default:'780px', wide:'880px', xwide:'1000px'};
     const paragraphGaps = {compact:'.72em', default:'1.05em', wide:'1.45em'};
     const align = state.prefs.align === 'justify' ? 'justify' : 'left';
     document.documentElement.style.setProperty('--reader-font', font);
@@ -67,9 +77,16 @@
     document.documentElement.style.setProperty('--reader-leading', String(state.prefs.lineHeight));
     document.documentElement.style.setProperty('--reader-align', align);
     document.documentElement.style.setProperty('--reader-width', widths[state.prefs.readerWidth] || widths.default);
+    document.documentElement.style.setProperty('--reader-word-break', state.prefs.wordWrap === 'char' ? 'normal' : 'keep-all');
     document.documentElement.style.setProperty('--reader-paragraph-gap', paragraphGaps[state.prefs.paragraphSpacing] || paragraphGaps.default);
-    const interactionMode = ['companions','messages','quiet'].includes(state.prefs.interactionMode) ? state.prefs.interactionMode : 'companions';
-    state.prefs.interactionMode = interactionMode;
+    const preferredInteractionMode = ['companions','messages','quiet'].includes(state.prefs.interactionMode) ? state.prefs.interactionMode : 'messages';
+    state.prefs.interactionMode = preferredInteractionMode;
+    state.prefs.characterMode = characterMode();
+    const interactionMode = effectiveInteractionMode();
+    document.body.dataset.characterMode = state.prefs.characterMode;
+    document.body.classList.toggle('character-off', state.prefs.characterMode === 'off');
+    document.body.classList.toggle('character-thumbnail', state.prefs.characterMode === 'thumbnail');
+    document.body.classList.toggle('character-visual', state.prefs.characterMode === 'visual');
     document.body.classList.toggle('companions-off', interactionMode !== 'companions');
     document.body.classList.toggle('messages-mode', interactionMode === 'messages');
     document.body.classList.toggle('quiet-mode', interactionMode === 'quiet');
@@ -82,15 +99,26 @@
     if (ui.lineHeightValue) ui.lineHeightValue.value = Number(state.prefs.lineHeight).toFixed(2);
     if (ui.alignSelect) ui.alignSelect.value = state.prefs.align || 'left';
     if (ui.widthSelect) ui.widthSelect.value = state.prefs.readerWidth || 'default';
+    if (ui.wordWrap) ui.wordWrap.value = state.prefs.wordWrap === 'char' ? 'char' : 'word';
     if (ui.paragraphSelect) ui.paragraphSelect.value = state.prefs.paragraphSpacing || 'default';
     if (ui.linkMode) ui.linkMode.value = state.prefs.showLinks === false ? 'text' : 'show';
+    if (ui.characterMode) ui.characterMode.value = state.prefs.characterMode;
+    if (ui.characterAudio) ui.characterAudio.value = characterAudioEnabled() ? 'on' : 'off';
+    if (ui.castMode) {
+      ui.castMode.value = interactionMode;
+      const companionsOption = ui.castMode.querySelector('option[value="companions"]');
+      if (companionsOption) companionsOption.disabled = state.prefs.characterMode !== 'visual';
+      ui.castMode.title = state.prefs.characterMode === 'visual' ? 'CAST 표시 방식' : 'Companions는 Characters · Visual에서 사용할 수 있습니다.';
+    }
+    syncSegmentedControls();
     if (ui.bgmMode) ui.bgmMode.value = state.prefs.bgmEnabled ? 'on' : 'off';
     if (ui.bgmVolume) ui.bgmVolume.value = String(Math.round(Math.max(0, Math.min(1, Number(state.prefs.bgmVolume ?? .18))) * 100));
     if (ui.bgmVolumeValue) ui.bgmVolumeValue.value = `${Math.round(Math.max(0, Math.min(1, Number(state.prefs.bgmVolume ?? .18))) * 100)}%`;
+    syncSegmentedControls();
     syncBgm();
     if (ui.companionToggle) {
       const icons = {companions:'💬', messages:'✉️', quiet:'⏩'};
-      const titles = {companions:'Companions · 캐릭터 + CAST/QUIZ', messages:'Messages · 경량 portrait + CAST/QUIZ 팝업', quiet:'Quiet · 본문만 읽기'};
+      const titles = {companions:'Companions · 캐릭터 + CAST/QUIZ', messages:'Messages · CAST/QUIZ 메시지', quiet:'Quiet · 상호작용 숨기기'};
       ui.companionToggle.setAttribute('aria-pressed', interactionMode === 'quiet' ? 'false' : 'true');
       ui.companionToggle.classList.toggle('active', interactionMode !== 'quiet');
       ui.companionToggle.textContent = icons[interactionMode];
@@ -98,6 +126,20 @@
       ui.companionToggle.title = titles[interactionMode];
     }
   }
+  function syncSegmentedControls() {
+    document.querySelectorAll('[data-setting-for]').forEach(group => {
+      const select = document.getElementById(group.dataset.settingFor);
+      if (!select) return;
+      group.querySelectorAll('button[data-value]').forEach(button => {
+        const option = select.querySelector(`option[value="${CSS.escape(button.dataset.value)}"]`);
+        const disabled = option?.disabled === true;
+        button.disabled = disabled;
+        button.classList.toggle('is-active', button.dataset.value === select.value);
+        button.setAttribute('aria-pressed', button.dataset.value === select.value ? 'true' : 'false');
+      });
+    });
+  }
+
   function ensureBgm() {
     if (state.bgm) return state.bgm;
     const audio = new Audio('audio/bgm.mp3');
@@ -158,6 +200,7 @@
     if (path) playVoicePath(path);
   }
   function maybePlayCastVoice(castState) {
+    if (!characterAudioEnabled()) return;
     const item = castState?.item;
     if (!item) return;
     const lecture = currentLecture();
@@ -524,7 +567,7 @@
   }
 
   function stageMotionFor(slide) {
-    if (state.prefs.interactionMode !== 'companions') return {active:'', MUTE:'normal', ED:'normal'};
+    if (effectiveInteractionMode() !== 'companions') return {active:'', MUTE:'normal', ED:'normal'};
     const castState = currentCastFor(slide);
     const cast = castState.item;
     if (cast) {
@@ -538,10 +581,14 @@
 
   function messageAvatarHtml(speaker, label='') {
     const id = speaker === 'MUTE' ? 'MUTE' : 'ED';
+    const name = label || (id === 'MUTE' ? '뮤트' : '이드');
+    const initial = id === 'MUTE' ? 'M' : 'E';
+    if (characterMode() === 'off') {
+      return `<span class="message-avatar message-avatar-initial" data-message-speaker="${id}" aria-label="${esc(name)}"><span class="message-avatar-letter">${initial}</span><span class="message-avatar-name">${esc(name)}</span></span>`;
+    }
     const folder = id === 'MUTE' ? 'Mute' : 'Ed';
     const fallback = `characters/${folder}/message.svg`;
     const optional = `characters/${folder}/message.webp`;
-    const name = label || (id === 'MUTE' ? '뮤트' : '이드');
     return `<span class="message-avatar" data-message-speaker="${id}"><img src="${fallback}" data-portrait-webp="${optional}" alt="${esc(name)}"><span class="message-avatar-name">${esc(name)}</span></span>`;
   }
 
@@ -694,7 +741,7 @@
     const next = view === 'video' ? 'video' : 'companions';
     if (state.stageView === 'video' && next !== 'video') pauseLectureVideo();
     state.stageView = next;
-    if (next === 'companions' && state.prefs.interactionMode !== 'companions') {
+    if (next === 'companions' && characterMode() === 'visual' && state.prefs.interactionMode !== 'companions') {
       state.prefs.interactionMode = 'companions'; savePrefs(); applyPrefs();
     }
     syncStageView();
@@ -736,7 +783,7 @@
 
   function renderStage(slide) {
     if (!ui.stage) return;
-    const mode = state.prefs.interactionMode || 'companions';
+    const mode = effectiveInteractionMode();
     const primaryType = slide?.primary?.type || 'normal';
     syncStageView();
     const videoActive = !!state.lectureVideo && state.stageView === 'video';
@@ -913,7 +960,7 @@
     }
     ui.lectureTransition.hidden=false; ui.lectureTransition.setAttribute('aria-hidden','false');
     ui.lectureTransition.classList.remove('is-active'); void ui.lectureTransition.offsetWidth; ui.lectureTransition.classList.add('is-active');
-    playRandomVoice(state.voiceIndex?.transition || [], 'transition');
+    if (characterAudioEnabled()) playRandomVoice(state.voiceIndex?.transition || [], 'transition');
     setTimeout(()=>{ui.lectureTransition?.classList.remove('is-active');},3000);
     setTimeout(()=>{if(ui.lectureTransition){ui.lectureTransition.hidden=true;ui.lectureTransition.setAttribute('aria-hidden','true');}},3180);
   }
@@ -1085,7 +1132,7 @@
     ui.sectionCount.textContent = `${state.sectionIndex + 1} / ${state.slides.length}`;
     syncBookmarkButton();
     updateWindowProgress();
-    const castState = state.prefs.interactionMode === 'quiet' ? {items:[], index:-1} : currentCastFor(slide);
+    const castState = effectiveInteractionMode() === 'quiet' ? {items:[], index:-1} : currentCastFor(slide);
     const atFirstSection = state.sectionIndex <= 0 && castState.index < 0;
     const atLastSection = state.sectionIndex >= state.slides.length - 1;
     const castRemaining = castState.items.length && castState.index < castState.items.length - 1;
@@ -1192,7 +1239,7 @@
   }
 
   function stepCast(delta) {
-    if (state.prefs.interactionMode === 'quiet') return false;
+    if (effectiveInteractionMode() === 'quiet') return false;
     const slide = state.slides[state.sectionIndex];
     if (!slide) return false;
     const cast = currentCastFor(slide);
@@ -1207,7 +1254,7 @@
 
   function nextReaderStep() {
     const slide = state.slides[state.sectionIndex];
-    if (state.prefs.interactionMode !== 'quiet' && slide) {
+    if (effectiveInteractionMode() !== 'quiet' && slide) {
       const cast = currentCastFor(slide);
       if (cast.items.length && cast.index < cast.items.length - 1) { stepCast(1); return; }
     }
@@ -1219,7 +1266,7 @@
 
   function prevReaderStep() {
     const slide = state.slides[state.sectionIndex];
-    if (state.prefs.interactionMode !== 'quiet' && slide) {
+    if (effectiveInteractionMode() !== 'quiet' && slide) {
       const cast = currentCastFor(slide);
       if (cast.items.length && cast.index >= 0) { stepCast(-1); return; }
     }
@@ -1342,10 +1389,19 @@
   ui.searchScope?.addEventListener('change',runStudySearch);
   ui.lightboxClose?.addEventListener('click',()=>ui.lightbox.close());
   ui.lightbox?.addEventListener('click',e=>{if(e.target===ui.lightbox)ui.lightbox.close();});
-  ui.companionToggle?.addEventListener('click', () => { const order=['companions','messages','quiet']; const current=order.indexOf(state.prefs.interactionMode); const next=order[(current+1)%order.length]; updatePrefs({interactionMode:next}); renderStage(state.slides[state.sectionIndex]); bindStageEvents(); });
+  ui.companionToggle?.addEventListener('click', () => { const order=characterMode()==='visual'?['companions','messages','quiet']:['messages','quiet']; const current=order.indexOf(effectiveInteractionMode()); const next=order[(Math.max(-1,current)+1)%order.length]; updatePrefs({interactionMode:next}); renderStage(state.slides[state.sectionIndex]); bindStageEvents(); });
   ui.messageDockToggle?.addEventListener('click', e => { e.stopPropagation(); state.messageDockCollapsed = !state.messageDockCollapsed; syncMessageDockCollapse(); });
   ui.stageViewCompanions?.addEventListener('click', () => setStageView('companions'));
   ui.stageViewVideo?.addEventListener('click', () => setStageView('video'));
+  ui.settingsPanel?.addEventListener('click', e => {
+    const button = e.target.closest('[data-setting-for] button[data-value]');
+    if (!button || button.disabled) return;
+    const group = button.closest('[data-setting-for]');
+    const select = document.getElementById(group?.dataset.settingFor || '');
+    if (!select) return;
+    select.value = button.dataset.value;
+    select.dispatchEvent(new Event('change', {bubbles:true}));
+  });
   ui.settingsToggle?.addEventListener('click', () => {
     const nextHidden = !ui.settingsPanel.hidden;
     ui.settingsPanel.hidden = nextHidden;
@@ -1358,8 +1414,12 @@
   ui.lineHeight?.addEventListener('input', () => updatePrefs({lineHeight: Number(ui.lineHeight.value)}));
   ui.alignSelect?.addEventListener('change', () => updatePrefs({align: ui.alignSelect.value}));
   ui.widthSelect?.addEventListener('change', () => updatePrefs({readerWidth: ui.widthSelect.value}));
+  ui.wordWrap?.addEventListener('change', () => updatePrefs({wordWrap: ui.wordWrap.value}));
   ui.paragraphSelect?.addEventListener('change', () => updatePrefs({paragraphSpacing: ui.paragraphSelect.value}));
   ui.linkMode?.addEventListener('change', () => { updatePrefs({showLinks: ui.linkMode.value !== 'text'}); renderSection(); });
+  ui.characterMode?.addEventListener('change', () => { updatePrefs({characterMode: ui.characterMode.value}); renderStage(state.slides[state.sectionIndex]); bindStageEvents(); });
+  ui.castMode?.addEventListener('change', () => { const next=ui.castMode.value; if(next==='companions' && characterMode()!=='visual'){ applyPrefs(); return; } updatePrefs({interactionMode:next}); renderStage(state.slides[state.sectionIndex]); bindStageEvents(); });
+  ui.characterAudio?.addEventListener('change', () => { updatePrefs({characterAudio: ui.characterAudio.value === 'on'}); if (!characterAudioEnabled() && state.voiceAudio) { state.voiceAudio.pause(); state.voiceAudio.currentTime = 0; } });
   ui.bgmMode?.addEventListener('change', () => updatePrefs({bgmEnabled: ui.bgmMode.value === 'on'}));
   ui.bgmVolume?.addEventListener('input', () => { const v=Math.max(0,Math.min(100,Number(ui.bgmVolume.value)||0)); state.prefs.bgmVolume=v/100; if(ui.bgmVolumeValue) ui.bgmVolumeValue.value=`${Math.round(v)}%`; if(state.bgm) state.bgm.volume=v/100; savePrefs(); });
   ui.settingsReset?.addEventListener('click', () => { state.prefs = {...DEFAULT_PREFS}; savePrefs(); applyPrefs(); });

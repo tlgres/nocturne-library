@@ -10,6 +10,9 @@
     <loc>https://tlgres.github.io/nocturne-library/shelf.html?category=clin-med</loc>
   </url>
   <url>
+    <loc>https://tlgres.github.io/nocturne-library/shelf.html?category=culture</loc>
+  </url>
+  <url>
     <loc>https://tlgres.github.io/nocturne-library/shelf.html?category=language</loc>
   </url>
   <url>
@@ -100,6 +103,10 @@
   </url>
   <url>
     <loc>https://tlgres.github.io/nocturne-library/book.html?series=guofeng-critics</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://tlgres.github.io/nocturne-library/book.html?series=vocaloid</loc>
     <lastmod>2026-11-29</lastmod>
   </url>
 </urlset>

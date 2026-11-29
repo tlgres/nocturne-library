@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "vocaloid",
+  "title": "노래하는 오토마타의 꿈 : Vocaloid",
+  "category": "culture",
+  "description": "",
+  "language": "ko",
+  "status": "ongoing",
+  "createdAt": "2026-11-29",
+  "updatedAt": "2026-11-29",
+  "lectures": [
+    {
+      "id": "01",
+      "file": "01.md",
+      "title": "1강. 노래하는 기계를 꿈꾸는 인간",
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29",
+      "characters": 6831,
+      "readMinutes": 13
+    },
+    {
+      "id": "02",
+      "file": "02.md",
+      "title": "2강. 목소리를 악기로 만들다",
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29",
+      "characters": 8497,
+      "readMinutes": 16
+    },
+    {
+      "id": "03",
+      "file": "03.md",
+      "title": "3강. 불완전한 도구, 얼굴을 얻다",
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29",
+      "characters": 8735,
+      "readMinutes": 16
+    },
+    {
+      "id": "04",
+      "file": "04.md",
+      "title": "4강. 〈멜트〉 — 감정은 어디에 있는가",
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29",
+      "characters": 7434,
+      "readMinutes": 14
+    },
+    {
+      "id": "05",
+      "file": "05.md",
+      "title": "5강. 〈월드 이즈 마인〉 — 누가 이 자아를 연기하는가",
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29",
+      "characters": 7757,
+      "readMinutes": 15
+    },
+    {
+      "id": "06",
+      "file": "06.md",
+      "title": "6강. 인간에게 불가능한 노래",
+      "createdAt": "2026-11-29",
+      "updatedAt": "2026-11-29",
+      "characters": 7319,
+      "readMinutes": 14
+    }
+  ]
+}

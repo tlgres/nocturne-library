@@ -1948,3 +1948,155 @@ body.library-nav-open { overflow:hidden; }
   .compact-topbar { display:grid; grid-template-columns:minmax(0,1fr) auto; }
   .compact-actions { display:flex; width:auto; justify-content:flex-end; }
 }
+
+
+/* =====================================================================
+   v0.24.3 · public-reader character layers + left reading field
+   ===================================================================== */
+/* Message/Quiet intentionally reserve a utility lane on desktop. The prose
+   remains left-aligned; only its reading field shifts left to stay clear of
+   Message, memo and other right-side tools. */
+@media (min-width: 1181px) {
+  body.messages-mode:not(.video-stage-active) .study-grid,
+  body.quiet-mode:not(.video-stage-active) .study-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  body.messages-mode:not(.video-stage-active) .study-column,
+  body.quiet-mode:not(.video-stage-active) .study-column {
+    width: calc(100% - clamp(360px, 29vw, 455px));
+    max-width: 1060px;
+    justify-self: start;
+    border-right: 1px solid rgba(194,181,210,.055);
+  }
+  body.messages-mode:not(.video-stage-active) .section,
+  body.quiet-mode:not(.video-stage-active) .section {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+@media (max-width: 1180px) {
+  body.messages-mode .study-column,
+  body.quiet-mode .study-column { width: 100%; max-width: none; }
+}
+
+/* Character visibility preference is independent from CAST presentation. */
+body.character-off .message-avatar,
+body.character-thumbnail .message-avatar,
+body.character-visual .message-avatar { flex: 0 0 auto; }
+.message-avatar-initial { overflow: visible !important; }
+.message-avatar-letter {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: #aaa1b0;
+  background: rgba(255,255,255,.025);
+  border: 1px solid rgba(190,179,203,.12);
+  font: 700 12px/1 system-ui, sans-serif;
+  letter-spacing: .02em;
+  box-shadow: 0 5px 15px rgba(0,0,0,.20);
+}
+@media(max-width:700px){.message-avatar-letter{width:29px;height:29px}}
+body.character-off .message-avatar-initial[data-message-speaker="ED"] .message-avatar-letter { color:#9fb9c7; }
+body.character-off .message-avatar-initial[data-message-speaker="MUTE"] .message-avatar-letter { color:#b6a8bf; }
+
+/* Companions is a Visual-only presentation. These are defensive CSS guards
+   in addition to the JS effective-mode fallback. */
+body:not(.character-visual) .character-stage:not(.video-view) .character-layer { display:none !important; }
+body.character-off #companion-toggle,
+body.character-thumbnail #companion-toggle { color:#a9a1ae; }
+
+.reader-settings select option:disabled { color:#5d5862; }
+
+/* =====================================================================
+   v0.25 · desk-lamp reader surface + compact segmented controls
+   ===================================================================== */
+:root { --reader-word-break: keep-all; }
+.section-body, .dialogue-text, .cast-content, .quiz-question, .message-chat-text { word-break: var(--reader-word-break, keep-all); }
+
+/* One continuous nocturnal desk surface. The utility lane is reserved air,
+   not a separate black panel. */
+.study-grid {
+  background:
+    radial-gradient(ellipse 70% 82% at 31% 38%, rgba(151,106,181,.145) 0%, rgba(112,78,139,.082) 30%, rgba(70,48,92,.035) 50%, transparent 72%),
+    radial-gradient(ellipse 46% 60% at 75% 34%, rgba(68,54,83,.035), transparent 72%),
+    linear-gradient(180deg, #120e17 0%, #0e0b13 58%, #0b0910 100%);
+}
+.study-column { background: transparent; }
+.study-column::before {
+  background:
+    radial-gradient(ellipse 68% 48% at 31% 18%, rgba(196,156,219,.035), transparent 72%),
+    linear-gradient(90deg, rgba(5,5,8,.035), transparent 22%, transparent 90%, rgba(5,5,8,.025));
+}
+.reader::before {
+  background: radial-gradient(ellipse 68% 76% at 34% 42%, rgba(172,121,202,.085), rgba(103,72,130,.035) 44%, transparent 76%);
+}
+.reader::after { background: none; }
+
+@media (min-width: 1181px) {
+  body.messages-mode:not(.video-stage-active) .study-column,
+  body.quiet-mode:not(.video-stage-active) .study-column {
+    border-right: 0;
+    background: transparent;
+  }
+}
+
+/* Compact instrument-panel settings. Native selects remain as the state
+   bridge for existing logic, but are not part of the visible interface. */
+.reader-settings {
+  width: min(760px, calc(100vw - 28px));
+  grid-template-columns: repeat(6, minmax(78px, 1fr));
+  gap: 9px 10px;
+  padding: 12px;
+  align-items: end;
+  background: rgba(18,15,23,.965);
+  border-color: rgba(202,184,216,.14);
+  box-shadow: 0 18px 58px rgba(0,0,0,.43), inset 0 1px rgba(255,255,255,.025);
+}
+.setting-native { position:absolute !important; width:1px !important; height:1px !important; opacity:0 !important; pointer-events:none !important; }
+.setting-group, .reader-settings .setting-range, .reader-settings .reader-custom-font { display:grid; gap:5px; min-width:0; }
+.setting-label, .reader-settings .setting-range > span, .reader-settings .reader-custom-font > span {
+  color:#777080; font:700 7px/1 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase;
+}
+.setting-font { grid-column: span 3; }
+.reader-custom-font { grid-column: span 3; }
+.setting-range { grid-column: span 2; }
+.setting-bgm-volume { grid-column: span 2; }
+.range-line { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; align-items:center; min-height:27px; }
+.reader-settings input[type="range"] { margin:0; min-width:0; }
+.reader-settings output { min-width:34px; text-align:right; }
+.segmented {
+  display:flex; min-width:0; height:29px; padding:2px; gap:2px;
+  border:1px solid rgba(190,177,204,.105); border-radius:8px;
+  background:rgba(255,255,255,.018);
+}
+.segmented button {
+  flex:1 1 0; min-width:0; height:23px; padding:0 6px; border:0; border-radius:6px;
+  background:transparent; color:#77717e; cursor:pointer;
+  font:650 9px/1 system-ui,sans-serif; letter-spacing:.015em;
+  transition:background .14s ease,color .14s ease,box-shadow .14s ease,opacity .14s ease;
+}
+.segmented.compact button { font-size:9px; }
+.segmented button:hover:not(:disabled) { color:#bcb2c3; background:rgba(255,255,255,.025); }
+.segmented button.is-active {
+  color:#e1d7e6; background:rgba(143,104,166,.18);
+  box-shadow: inset 0 0 0 1px rgba(184,145,207,.16), 0 2px 8px rgba(0,0,0,.16);
+}
+.segmented button:disabled { opacity:.25; cursor:not-allowed; }
+.reader-settings .settings-reset {
+  align-self:end; height:29px; border-color:rgba(185,174,199,.09); background:rgba(255,255,255,.015); color:#6f6975;
+}
+.reader-settings .settings-reset:hover { color:#aaa1b0; border-color:rgba(185,174,199,.17); }
+.reader-settings input[type="text"] { height:29px; }
+
+@media (max-width: 900px) {
+  .reader-settings { grid-template-columns:repeat(3,minmax(76px,1fr)); width:min(620px,calc(100vw - 20px)); }
+  .setting-font,.reader-custom-font { grid-column:span 3; }
+  .setting-range,.setting-bgm-volume { grid-column:span 1; }
+}
+@media (max-width: 560px) {
+  .reader-settings { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .setting-font,.reader-custom-font { grid-column:span 2; }
+  .setting-range,.setting-bgm-volume { grid-column:span 2; }
+}

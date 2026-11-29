@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#09090e">
   <title>Study · 해체된 의미의 서재</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <link rel="stylesheet" href="styles.css?v=0.24.1">
+  <link rel="stylesheet" href="styles.css?v=0.25.0">
   <link rel="icon" type="image/png" href="assets/nata.png">
 </head>
 <body>
@@ -59,25 +59,32 @@
       </div>
     </div>
 
-    <section id="reader-settings" class="reader-settings" hidden>
-      <label><span>Font</span><select id="reader-font-select">
-        <option value="sans">Modern Sans</option>
-        <option value="gothic">Korean Gothic</option>
-        <option value="serif">Book Serif</option>
-        <option value="myeongjo">Korean Serif</option>
-        <option value="system">System UI</option>
-        <option value="custom">Custom</option>
-      </select></label>
+    <section id="reader-settings" class="reader-settings" hidden aria-label="읽기 설정">
+      <div class="setting-group setting-font">
+        <span class="setting-label">Font</span>
+        <select id="reader-font-select" class="setting-native" aria-hidden="true" tabindex="-1">
+          <option value="sans">Modern Sans</option><option value="gothic">Korean Gothic</option><option value="serif">Book Serif</option><option value="myeongjo">Korean Serif</option><option value="system">System UI</option><option value="custom">Custom</option>
+        </select>
+        <div class="segmented" data-setting-for="reader-font-select">
+          <button type="button" data-value="sans" title="Modern Sans">Sans</button><button type="button" data-value="gothic" title="Korean Gothic">고딕</button><button type="button" data-value="serif" title="Book Serif">Serif</button><button type="button" data-value="myeongjo" title="Korean Serif">명조</button><button type="button" data-value="system" title="System UI">Sys</button><button type="button" data-value="custom" title="Custom font">Aa+</button>
+        </div>
+      </div>
       <label id="reader-custom-font-wrap" class="reader-custom-font" hidden><span>Custom font</span><input id="reader-custom-font" type="text" placeholder='예: "Pretendard", sans-serif' autocomplete="off"></label>
-      <label><span>Size</span><input id="reader-font-size" type="range" min="14" max="22" step="0.5"><output id="reader-font-size-value"></output></label>
-      <label><span>Line</span><input id="reader-line-height" type="range" min="1.45" max="2.2" step="0.05"><output id="reader-line-height-value"></output></label>
-      <label><span>Align</span><select id="reader-align-select"><option value="left">왼쪽 정렬</option><option value="justify">양쪽 정렬</option></select></label>
-      <label><span>Width</span><select id="reader-width-select"><option value="narrow">좁게</option><option value="default">기본</option><option value="wide">넓게</option></select></label>
-      <label><span>Paragraph</span><select id="reader-paragraph-select"><option value="compact">촘촘</option><option value="default">기본</option><option value="wide">넓게</option></select></label>
-      <label><span>Links</span><select id="reader-link-mode"><option value="show">링크 표시</option><option value="text">텍스트만</option></select></label>
-      <label><span>BGM</span><select id="reader-bgm-mode"><option value="off">끄기</option><option value="on">재생</option></select></label>
-      <label><span>BGM volume</span><input id="reader-bgm-volume" type="range" min="0" max="100" step="1"><output id="reader-bgm-volume-value"></output></label>
-      <button id="reader-settings-reset" type="button">Reset</button>
+      <label class="setting-range"><span>Size</span><div class="range-line"><input id="reader-font-size" type="range" min="14" max="22" step="0.5"><output id="reader-font-size-value"></output></div></label>
+      <label class="setting-range"><span>Line</span><div class="range-line"><input id="reader-line-height" type="range" min="1.45" max="2.2" step="0.05"><output id="reader-line-height-value"></output></div></label>
+
+      <div class="setting-group"><span class="setting-label">Align</span><select id="reader-align-select" class="setting-native" aria-hidden="true" tabindex="-1"><option value="left">왼쪽 정렬</option><option value="justify">양쪽 정렬</option></select><div class="segmented compact" data-setting-for="reader-align-select"><button type="button" data-value="left" title="왼쪽 정렬">≡</button><button type="button" data-value="justify" title="양쪽 정렬">▤</button></div></div>
+      <div class="setting-group"><span class="setting-label">Width</span><select id="reader-width-select" class="setting-native" aria-hidden="true" tabindex="-1"><option value="narrow">S</option><option value="default">M</option><option value="wide">L</option><option value="xwide">XL</option></select><div class="segmented compact" data-setting-for="reader-width-select"><button type="button" data-value="narrow">S</button><button type="button" data-value="default">M</button><button type="button" data-value="wide">L</button><button type="button" data-value="xwide">XL</button></div></div>
+      <div class="setting-group"><span class="setting-label">Korean wrap</span><select id="reader-word-wrap" class="setting-native" aria-hidden="true" tabindex="-1"><option value="word">어절</option><option value="char">글자</option></select><div class="segmented" data-setting-for="reader-word-wrap"><button type="button" data-value="word" title="어절 단위 줄바꿈">어절</button><button type="button" data-value="char" title="한글 단어 내부 줄바꿈 허용">글자</button></div></div>
+      <div class="setting-group"><span class="setting-label">Paragraph</span><select id="reader-paragraph-select" class="setting-native" aria-hidden="true" tabindex="-1"><option value="compact">촘촘</option><option value="default">기본</option><option value="wide">넓게</option></select><div class="segmented compact" data-setting-for="reader-paragraph-select"><button type="button" data-value="compact" title="촘촘">T</button><button type="button" data-value="default" title="기본">N</button><button type="button" data-value="wide" title="넓게">W</button></div></div>
+      <div class="setting-group"><span class="setting-label">Links</span><select id="reader-link-mode" class="setting-native" aria-hidden="true" tabindex="-1"><option value="show">링크 표시</option><option value="text">텍스트만</option></select><div class="segmented compact" data-setting-for="reader-link-mode"><button type="button" data-value="show" title="링크 표시">↗</button><button type="button" data-value="text" title="텍스트만">TXT</button></div></div>
+
+      <div class="setting-group"><span class="setting-label">Characters</span><select id="reader-character-mode" class="setting-native" aria-hidden="true" tabindex="-1"><option value="off">All off</option><option value="thumbnail">Thumbnail only</option><option value="visual">Visual</option></select><div class="segmented" data-setting-for="reader-character-mode"><button type="button" data-value="off" title="All off">E·M</button><button type="button" data-value="thumbnail" title="Thumbnail only">◉</button><button type="button" data-value="visual" title="Visual">✦</button></div></div>
+      <div class="setting-group"><span class="setting-label">CAST</span><select id="reader-cast-mode" class="setting-native" aria-hidden="true" tabindex="-1"><option value="messages">Message</option><option value="companions">Companions</option><option value="quiet">Quiet</option></select><div class="segmented" data-setting-for="reader-cast-mode"><button type="button" data-value="messages" title="Message">MSG</button><button type="button" data-value="companions" title="Companions">CMP</button><button type="button" data-value="quiet" title="Quiet">—</button></div></div>
+      <div class="setting-group"><span class="setting-label">Character audio</span><select id="reader-character-audio" class="setting-native" aria-hidden="true" tabindex="-1"><option value="off">끄기</option><option value="on">재생</option></select><div class="segmented compact" data-setting-for="reader-character-audio"><button type="button" data-value="off" title="끄기">×</button><button type="button" data-value="on" title="재생">♪</button></div></div>
+      <div class="setting-group"><span class="setting-label">BGM</span><select id="reader-bgm-mode" class="setting-native" aria-hidden="true" tabindex="-1"><option value="off">끄기</option><option value="on">재생</option></select><div class="segmented compact" data-setting-for="reader-bgm-mode"><button type="button" data-value="off" title="끄기">×</button><button type="button" data-value="on" title="재생">♫</button></div></div>
+      <label class="setting-range setting-bgm-volume"><span>BGM volume</span><div class="range-line"><input id="reader-bgm-volume" type="range" min="0" max="100" step="1"><output id="reader-bgm-volume-value"></output></div></label>
+      <button id="reader-settings-reset" class="settings-reset" type="button">Reset</button>
     </section>
 
     <div id="notice" class="notice" hidden></div>
@@ -203,6 +210,6 @@
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script src="core.js?v=0.21.1"></script>
   <script src="character.js?v=0.24.1"></script>
-  <script src="app.js?v=0.24.1"></script>
+  <script src="app.js?v=0.25.0"></script>
 </body>
 </html>

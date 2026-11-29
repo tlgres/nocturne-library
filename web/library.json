@@ -72,6 +72,10 @@
     {
       "path": "content/language/guofeng-critics",
       "meta": "content/language/guofeng-critics/meta.json"
+    },
+    {
+      "path": "content/culture/vocaloid",
+      "meta": "content/culture/vocaloid/meta.json"
     }
   ]
 }
