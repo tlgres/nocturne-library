@@ -76,6 +76,10 @@
     {
       "path": "content/culture/vocaloid",
       "meta": "content/culture/vocaloid/meta.json"
+    },
+    {
+      "path": "content/religion/hifuu",
+      "meta": "content/religion/hifuu/meta.json"
     }
   ]
 }

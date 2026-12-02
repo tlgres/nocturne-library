@@ -7,7 +7,7 @@
   "language": "ko",
   "status": "ongoing",
   "createdAt": "2026-11-27",
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-12-01",
   "lectures": [
     {
       "id": "01",
@@ -98,6 +98,19 @@
       "video": {
         "type": "youtube",
         "url": "https://youtu.be/QyWyN-vNK3Q?si=gf6Lr759CT9SBmyW"
+      }
+    },
+    {
+      "id": "08",
+      "file": "08.md",
+      "title": "8강. 緣分一道橋 — 秦時의 달은 아직도 關 위에 떠 있다",
+      "createdAt": "2026-12-01",
+      "updatedAt": "2026-12-01",
+      "characters": 11304,
+      "readMinutes": 21,
+      "video": {
+        "type": "youtube",
+        "url": "https://youtu.be/Ma1r0TYRDeQ?si=n-vlQ_J_xZld-0x9"
       }
     }
   ],

@@ -7,7 +7,7 @@
   "status": "ongoing",
   "kind": "diary",
   "createdAt": "2026-11-11",
-  "updatedAt": "2026-11-20",
+  "updatedAt": "2026-12-01",
   "lectures": [
     {
       "id": "01",
@@ -59,6 +59,32 @@
       "video": {
         "type": "youtube",
         "url": "https://youtu.be/2YAzUC6LzNk?si=Qu1maKnZRlS5nEn2"
+      }
+    },
+    {
+      "id": "05",
+      "file": "05.md",
+      "title": "Dvořák — Serenade for Strings, Op. 22: 아무 일도 일어나지 않아도 좋은 오후",
+      "createdAt": "2026-12-01",
+      "updatedAt": "2026-12-01",
+      "characters": 4149,
+      "readMinutes": 8,
+      "video": {
+        "type": "youtube",
+        "url": "https://youtu.be/7psI60ZCOdw?si=jb0mT4vIIXKHCSzj"
+      }
+    },
+    {
+      "id": "06",
+      "file": "06.md",
+      "title": "Beethoven — Piano Sonata No. 1 in F minor, Op. 2 No. 1: 아직 거인이 되기 전의 불온함",
+      "createdAt": "2026-12-01",
+      "updatedAt": "2026-12-01",
+      "characters": 4821,
+      "readMinutes": 9,
+      "video": {
+        "type": "youtube",
+        "url": "https://youtu.be/o5dL-65mKe0?si=7eUxskkBVRd4UaNM"
       }
     }
   ],
