@@ -34,6 +34,9 @@
     <loc>https://tlgres.github.io/nocturne-library/shelf.html?category=science</loc>
   </url>
   <url>
+    <loc>https://tlgres.github.io/nocturne-library/shelf.html?category=soc-edu</loc>
+  </url>
+  <url>
     <loc>https://tlgres.github.io/nocturne-library/auxiliary.html?view=diary</loc>
   </url>
   <url>
@@ -102,30 +105,42 @@
   </url>
   <url>
     <loc>https://tlgres.github.io/nocturne-library/book.html?series=vocaloid</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://tlgres.github.io/nocturne-library/book.html?series=hifuu</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://tlgres.github.io/nocturne-library/book.html?series=revelation</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://tlgres.github.io/nocturne-library/book.html?series=science-and-religion</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://tlgres.github.io/nocturne-library/book.html?series=low-resolution-language</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://tlgres.github.io/nocturne-library/book.html?series=pacific-war</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://tlgres.github.io/nocturne-library/book.html?series=temple-of-bits</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://tlgres.github.io/nocturne-library/book.html?series=educational-epistemology</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://tlgres.github.io/nocturne-library/book.html?series=eve-and-the-closed-paradise</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://tlgres.github.io/nocturne-library/book.html?series=history-of-the-genome</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
 </urlset>

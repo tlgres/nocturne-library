@@ -100,6 +100,18 @@
     {
       "path": "content/math-cs/temple-of-bits",
       "meta": "content/math-cs/temple-of-bits/meta.json"
+    },
+    {
+      "path": "content/soc-edu/educational-epistemology",
+      "meta": "content/soc-edu/educational-epistemology/meta.json"
+    },
+    {
+      "path": "content/philosophy/eve-and-the-closed-paradise",
+      "meta": "content/philosophy/eve-and-the-closed-paradise/meta.json"
+    },
+    {
+      "path": "content/basic-med/history-of-the-genome",
+      "meta": "content/basic-med/history-of-the-genome/meta.json"
     }
   ]
 }

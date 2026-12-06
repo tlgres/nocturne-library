@@ -3,11 +3,11 @@
   "id": "vocaloid",
   "title": "노래하는 오토마타의 꿈 : Vocaloid",
   "category": "culture",
-  "description": "",
+  "description": "인간은 왜, 반복적으로 노래하는 오토마타를 꿈꾸었는가. 그리고 그 꿈은 무엇을 드러냈는가.",
   "language": "ko",
   "status": "ongoing",
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-06",
   "lectures": [
     {
       "id": "01",
@@ -64,5 +64,7 @@
       "readMinutes": 14
     }
   ],
-  "publish": "public"
+  "publish": "public",
+  "prologue": "노래는 오랫동안 생명의 증거였으니, \n살아 있다는 것은 숨을 쉰다는 뜻이요, \n노래한다는 것은 그 숨을 낭비할 여유가 있다는 뜻이었다. \n\n그러나 노래하는 기계가 등장했을 때, 이 등식은 흔들리기 시작했다. \n살아 있지 않은 것이 노래할 수 있다면, \n노래는 더 이상 생명의 특권이 아니다. \n\n​그렇다면 우리는 왜 여전히 그 소리에 감정을 느끼는가. \n왜 그 목소리에 슬픔과 고백, 심지어 소멸의 이미지를 덧씌우는가.\n\n​'보컬로이드'는 이 질문이 기술의 외피를 쓰고 나타난 사건이었다.",
+  "cover": "assets/cover.png"
 }

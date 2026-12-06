@@ -177,6 +177,7 @@
     const root=$('#gameArchiveList'); if(!archive||!root)return;
     const items=archive.load();
     root.innerHTML=items.length?items.map(item=>`<article class="game-archive-item ${item.battle?'active':''}" data-archive-id="${escapeHtml(item.id)}"><blockquote>「${escapeHtml(item.text)}」</blockquote><small>${escapeHtml(ARCHIVE_CATEGORY_LABEL[item.category]||item.category)} · ${escapeHtml(ARCHIVE_ESSENCE_LABEL[item.essence]||item.essence)}${item.battle?' · ✦ 출전 중':''}</small><button type="button" data-archive-toggle>${item.battle?'출전 해제':'출전 지정'}</button></article>`).join(''):'<div class="game-archive-empty">Reader에서 아직 채집한 문장이 없습니다.</div>';
+    renderArenaHome();
   }
 
   function loadArchiveTeam(quiet=false){
@@ -193,6 +194,48 @@
     });
     resetBattleDisplay();
     return true;
+  }
+
+
+  function renderArenaHome(){
+    const archive=window.NocturnSentenceArchive;
+    const items=archive?.load?.() || [];
+    const team=archive?.team?.() || [];
+    const squadRoot=$('#homeSquadCards');
+    if(squadRoot){
+      const slots=[0,1,2].map(i=>{
+        const item=team[i];
+        if(!item)return `<article class="home-party-card empty"><div><b>EMPTY SLOT ${i+1}</b><br><small>문장 서고에서 출전 문장을 지정하세요.</small></div></article>`;
+        const origin=ORIGIN_BY_CATEGORY[item.category] || 'WORLD';
+        const syntax=detectSyntax(item.text);
+        return `<article class="home-party-card"><div><div class="party-top"><span>P${i+1}</span><span>${escapeHtml(origin)}</span></div><blockquote>「${escapeHtml(item.text)}」</blockquote></div><div class="party-meta"><span class="essence">${escapeHtml(ARCHIVE_ESSENCE_LABEL[item.essence]||item.essence)}</span><span>${escapeHtml(ARCHIVE_CATEGORY_LABEL[item.category]||item.category)}</span>${syntax.slice(0,2).map(x=>`<span>${escapeHtml(x.label)}</span>`).join('')}</div></article>`;
+      });
+      squadRoot.innerHTML=slots.join('');
+    }
+    const count=$('#homeCollectionCount'); if(count)count.textContent=`${items.length} / ${archive?.MAX_ITEMS||20}`;
+    const recent=$('#homeRecentSentences');
+    if(recent){
+      const shown=items.slice(0,3);
+      recent.innerHTML=shown.length?shown.map(item=>`<div class="home-recent-item"><span class="source-mark">${item.source?.acquisition==='battle'?'⚔':'✦'}</span><q>${escapeHtml(item.text)}</q><small>${escapeHtml(ARCHIVE_CATEGORY_LABEL[item.category]||item.category)} · ${escapeHtml(ARCHIVE_ESSENCE_LABEL[item.essence]||item.essence)}</small></div>`).join(''):'<div class="home-recent-empty">아직 수집한 문장이 없습니다. Reader에서 마음에 드는 문장을 드래그해 보세요.</div>';
+    }
+  }
+
+  function showHomeNotice(text){
+    const el=$('#homeNotice'); if(!el)return; el.textContent=text; el.hidden=false;
+  }
+
+  function openArenaHome(){
+    $('#arenaHome').hidden=false; $('#duelView').hidden=true; document.body.classList.remove('duel-open');
+    $('#dungeonPreview').hidden=true; renderArenaHome(); window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  function openDuelView(target){
+    $('#arenaHome').hidden=true; $('#duelView').hidden=false; document.body.classList.add('duel-open');
+    renderGameArchive(); loadArchiveTeam(true);
+    requestAnimationFrame(()=>{
+      if(target){const el=$(target); if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
+      else window.scrollTo({top:0,behavior:'smooth'});
+    });
   }
 
   function randomizeSamples(){
@@ -865,6 +908,16 @@
   function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
   function resetBattleDisplay(){currentBattle=null;$('#battleStage').innerHTML='';$('#battleLog').innerHTML='<p class="placeholder">문장을 수정한 뒤 <b>3 vs 3 전투</b>를 눌러보세요.</p>';$('#battleTitle').textContent='아직 전투가 시작되지 않았습니다.';$('#commentaryPanel').hidden=true;$('#battleSummary').hidden=true;}
 
+  $('#duelBtn')?.addEventListener('click',()=>openDuelView());
+  $('#arenaHomeBtn')?.addEventListener('click',openArenaHome);
+  $('#dungeonBtn')?.addEventListener('click',()=>{ $('#dungeonPreview').hidden=false; $('#dungeonPreview').scrollIntoView({behavior:'smooth',block:'center'}); });
+  $('#closeDungeonPreview')?.addEventListener('click',()=>{ $('#dungeonPreview').hidden=true; });
+  const openArchive=()=>openDuelView('.archive-panel');
+  $('#homeArchiveBtn')?.addEventListener('click',openArchive);
+  $('#homeArchiveNav')?.addEventListener('click',openArchive);
+  $('#homeSquadEdit')?.addEventListener('click',openArchive);
+  $('#homeLabNav')?.addEventListener('click',()=>openDuelView('.lab-panel'));
+  $('#homeRecordNav')?.addEventListener('click',()=>showHomeNotice('전적 화면은 아직 비어 있습니다. 전투 기록이 쌓이기 시작하면 이 자리에 연결됩니다.'));
   $('#loadArchiveTeam')?.addEventListener('click',()=>loadArchiveTeam(false));
   $('#gameArchiveList')?.addEventListener('click',e=>{
     const row=e.target.closest('[data-archive-id]'); if(!row||!e.target.closest('[data-archive-toggle]'))return;
@@ -893,4 +946,5 @@
   $('#labCategoryMatrix').addEventListener('click',()=>runMatchupMatrix('category'));
   setWatchFactor(watchRange.value);
   renderCards();
+  renderArenaHome();
 })();

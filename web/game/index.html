@@ -5,22 +5,84 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sentence Arena · Nocturn Library</title>
   <link rel="stylesheet" href="../theme.css?v=0.30">
-  <link rel="stylesheet" href="game.css?v=0.34">
+  <link rel="stylesheet" href="game.css?v=0.39">
 </head>
 <body>
   <header class="game-header">
     <div>
       <a class="home-link" href="../index.html">← LIBRARY</a>
-      <h1>Sentence Arena <span>prototype</span></h1>
-      <p>문장을 고르고, 읽고, 해석한 뒤 서로 싸우게 둡니다.</p>
+      <h1>Sentence Arena</h1>
+      <p>읽고 모은 문장들이 싸우는 작은 경기장.</p>
     </div>
-    <div class="header-actions">
-      <button id="randomizeBtn" type="button">샘플 다시 섞기</button>
-      <button id="battleBtn" class="primary" type="button">3 vs 3 전투</button>
+    <div class="header-actions home-only-action">
+      <button id="homeArchiveBtn" type="button">문장 서고</button>
     </div>
   </header>
 
   <main>
+    <section id="arenaHome" class="arena-home" aria-label="Sentence Arena home">
+      <div class="home-hero">
+        <span class="eyebrow">SENTENCE ARENA</span>
+        <h2>어떤 문장을 데려갈 것인가?</h2>
+        <p>Reader에서 모은 문장 셋을 골라, 책과 사상 속의 문장들과 맞섭니다.</p>
+      </div>
+
+      <section class="home-squad">
+        <div class="home-section-head">
+          <div><span class="eyebrow">CURRENT PARTY</span><h3>오늘의 출전</h3></div>
+          <button id="homeSquadEdit" type="button">문장 서고에서 바꾸기</button>
+        </div>
+        <div id="homeSquadCards" class="home-squad-cards"></div>
+      </section>
+
+      <section class="home-modes">
+        <button id="dungeonBtn" class="mode-card dungeon-card" type="button">
+          <span class="mode-kicker">MAIN</span>
+          <strong>DUNGEON</strong>
+          <b>서고 탐사</b>
+          <small>책과 저자가 남긴 문장들에 도전합니다.</small>
+          <i>ENTER →</i>
+        </button>
+        <button id="duelBtn" class="mode-card duel-card" type="button">
+          <span class="mode-kicker">PRACTICE</span>
+          <strong>DUEL</strong>
+          <b>연습전</b>
+          <small>원하는 문장과 자유롭게 싸우고 결과를 관찰합니다.</small>
+          <i>OPEN →</i>
+        </button>
+      </section>
+
+      <section id="dungeonPreview" class="dungeon-preview" hidden>
+        <div><span class="eyebrow">DUNGEON · PROTOTYPE</span><h3>고전 100선</h3><p>책마다 대표 문장들이 기다리는 던전. 실제 encounter 데이터는 다음 단계에서 연결합니다.</p></div>
+        <div class="dungeon-door" aria-hidden="true"><span>Ⅰ</span><b>?</b><small>LOCKED SHELF</small></div>
+        <button id="closeDungeonPreview" type="button">돌아가기</button>
+      </section>
+
+      <section class="home-collection">
+        <div class="home-section-head">
+          <div><span class="eyebrow">COLLECTION</span><h3>최근의 문장</h3></div>
+          <span id="homeCollectionCount" class="collection-count">0 / 20</span>
+        </div>
+        <div id="homeRecentSentences" class="home-recent"></div>
+      </section>
+
+      <nav class="home-utilities" aria-label="Arena utilities">
+        <button id="homeArchiveNav" type="button">문장 서고</button>
+        <button id="homeRecordNav" type="button">전적</button>
+        <button id="homeLabNav" type="button">Battle Lab <span>⚙</span></button>
+      </nav>
+      <p id="homeNotice" class="home-notice" hidden></p>
+    </section>
+
+    <section id="duelView" class="duel-view" hidden>
+      <div class="duel-toolbar">
+        <button id="arenaHomeBtn" type="button">← Arena Home</button>
+        <div>
+          <button id="randomizeBtn" type="button">샘플 다시 섞기</button>
+          <button id="battleBtn" class="primary" type="button">3 vs 3 전투</button>
+        </div>
+      </div>
+
     <section class="rule-strip" aria-label="system summary">
       <div><b>Origin</b><span>카테고리 → 직업·기본기</span></div>
       <div><b>Essence</b><span>유저가 선택한 문장의 본질</span></div>
@@ -96,6 +158,7 @@
         <p class="placeholder">문장을 수정한 뒤 <b>3 vs 3 전투</b>를 눌러보세요.</p>
       </div>
     </section>
+    </section>
   </main>
 
   <template id="sentenceCardTemplate">
@@ -115,7 +178,7 @@
     </article>
   </template>
 
-  <script src="../sentence-archive.js?v=0.38"></script>
-  <script src="game.js?v=0.38"></script>
+  <script src="../sentence-archive.js?v=0.39"></script>
+  <script src="game.js?v=0.39"></script>
 </body>
 </html>
