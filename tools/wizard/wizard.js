@@ -1,9 +1,9 @@
 (() => {
   const repo = new WizardRepository.Repository();
   const $ = id => document.getElementById(id);
-  const state = { series:null, existingLecture:null, validation:null, speakerDrafts:{}, dirty:false, pendingCoverFile:null, coverCleared:false, pendingBookIntroFile:null, bookIntroCleared:false, expandedCats:new Set(), expandedSeries:new Set() };
+  const state = { series:null, existingLecture:null, validation:null, speakerDrafts:{}, dirty:false, pendingCoverFile:null, coverCleared:false, pendingBookIntroFile:null, bookIntroCleared:false, expandedCats:new Set(), expandedSeries:new Set(), cleanupReview:null };
   const el = {};
-  const ids = ['repoState','reconnectBtn','chooseRepoBtn','newSeriesBtn','libraryTree','categorySelect','seriesSelect','newPrologueBtn','newLectureBtn','modeBanner','lectureTitle','lectureId','lectureFile','lectureVideoUrl','sourceInput','analyzeBtn','clearBtn','speakerPanel','speakerList','validationSummary','stats','issues','preview','saveMessage','saveBtn','seriesDialog','seriesForm','newSeriesCategory','newSeriesId','newSeriesTitle','newSeriesDescription','newSeriesKind','newSeriesCategoryField','createSeriesBtn','editSeriesBtn','seriesEditDialog','seriesEditForm','editSeriesTitle','editSeriesDescription','editSeriesPrologue','prologueCount','coverPreview','coverPath','pickCoverBtn','clearCoverBtn','bookIntroPath','pickBookIntroBtn','clearBookIntroBtn','refreshVoiceIndexBtn','saveSeriesMetaBtn','insertImageBtn','replaceToolBtn','stripLinksBtn','stripBoldBtn','deleteLectureBtn','replaceDialog','replaceFind','replaceWith','replaceCount','replaceAllBtn'];
+  const ids = ['repoState','reconnectBtn','chooseRepoBtn','newSeriesBtn','libraryTree','categorySelect','seriesSelect','newPrologueBtn','newLectureBtn','modeBanner','lectureTitle','lectureId','lectureFile','lectureVideoUrl','lecturePublish','sourceInput','analyzeBtn','clearBtn','speakerPanel','speakerList','validationSummary','stats','issues','preview','saveMessage','saveBtn','seriesDialog','seriesForm','newSeriesCategory','newSeriesId','newSeriesTitle','newSeriesDescription','newSeriesPublish','newSeriesKind','newSeriesCategoryField','createSeriesBtn','editSeriesBtn','seriesEditDialog','seriesEditForm','editSeriesTitle','editSeriesDescription','editSeriesPublish','editSeriesPrologue','prologueCount','coverPreview','coverPath','pickCoverBtn','clearCoverBtn','bookIntroPath','pickBookIntroBtn','clearBookIntroBtn','pageIntroBtn','pageIntroDialog','pageIntroForm','pageLibraryTitle','pageLibraryDescription','pageAuthor','pageEntranceNotice','pageBio','pageManifesto','savePageIntroBtn','refreshVoiceIndexBtn','saveSeriesMetaBtn','insertImageBtn','paragraphCleanupBtn','replaceToolBtn','stripLinksBtn','stripBoldBtn','deleteLectureBtn','paragraphCleanupDialog','paragraphCleanupForm','cleanupLineSpacing','cleanupShortLimit','cleanupTargetLimit','cleanupRebuildBtn','cleanupSummary','cleanupReview','cleanupApplyBtn','replaceDialog','replaceFind','replaceWith','replaceCount','replaceAllBtn'];
 
   function initEls() { ids.forEach(id => el[id] = $(id)); }
   function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
@@ -40,8 +40,8 @@
       if (!group.items.length) return `<div class="tree-category empty-cat">${catHead}</div>`;
       const seriesHtml = catOpen ? group.items.map(item => {
         const seriesOpen = state.expandedSeries.has(item.meta.id);
-        const lectures = seriesOpen ? `<div class="tree-lectures">${(item.meta.lectures||[]).map(l=>`<button data-series="${esc(item.meta.id)}" data-lecture="${esc(l.id)}"><span>${esc(l.id)}</span>${esc(l.title)}</button>`).join('')}</div>` : '';
-        return `<div class="tree-series"><button data-series="${esc(item.meta.id)}"><span class="tree-chevron">${seriesOpen?'▾':'▸'}</span>${esc(item.meta.title)}</button>${lectures}</div>`;
+        const lectures = seriesOpen ? `<div class="tree-lectures">${(item.meta.lectures||[]).map(l=>`<button data-series="${esc(item.meta.id)}" data-lecture="${esc(l.id)}"><span>${esc(l.id)}</span>${esc(l.title)}${l.publish==='draft'?'<small class="draft-mark">DRAFT</small>':''}</button>`).join('')}</div>` : '';
+        return `<div class="tree-series"><button data-series="${esc(item.meta.id)}"><span class="tree-chevron">${seriesOpen?'▾':'▸'}</span>${esc(item.meta.title)}${item.meta.publish==='draft'?'<small class="draft-mark">DRAFT</small>':''}</button>${lectures}</div>`;
       }).join('') : '';
       return `<div class="tree-category ${catOpen?'open':''}">${catHead}${seriesHtml}</div>`;
     }).join('');
@@ -67,6 +67,7 @@
     el.modeBanner.textContent = '새 강의'; el.modeBanner.dataset.mode = 'new';
     el.lectureTitle.value = ''; suggestLecture();
     if (el.lectureVideoUrl) el.lectureVideoUrl.value = '';
+    if (el.lecturePublish) el.lecturePublish.value = 'public';
     if (clearSource) el.sourceInput.value = '';
     if (el.deleteLectureBtn) el.deleteLectureBtn.disabled = true;
     analyze();
@@ -86,6 +87,7 @@
     el.lectureId.value = '00';
     el.lectureFile.value = '00.md';
     if (el.lectureVideoUrl) el.lectureVideoUrl.value = '';
+    if (el.lecturePublish) el.lecturePublish.value = 'public';
     el.sourceInput.value = `# 프롤로그\n\n[[NORMAL]]\n\n[[END]]\n`;
     analyze();
     el.sourceInput.focus();
@@ -102,6 +104,7 @@
     el.lectureTitle.value = lecture.title || '';
     el.lectureId.value = lecture.id; el.lectureFile.value = lecture.file;
     if (el.lectureVideoUrl) el.lectureVideoUrl.value = typeof lecture.video === 'string' ? lecture.video : (lecture.video?.url || '');
+    if (el.lecturePublish) el.lecturePublish.value = lecture.publish === 'draft' ? 'draft' : 'public';
     el.sourceInput.value = text;
     state.speakerDrafts = structuredClone(series.meta.dialogueSpeakers || {});
     if (el.deleteLectureBtn) el.deleteLectureBtn.disabled = false;
@@ -161,6 +164,148 @@
     });
   }
 
+  function isProtectedCleanupLine(line, blockType, inFence) {
+    const t = String(line || '').trim();
+    if (!t) return true;
+    if (inFence) return true;
+    if (['DIALOGUE','QUIZ','CAST'].includes(blockType)) return true;
+    if (/^\[\[[A-Z]+(?:\|[^\]]+)?\]\]$/i.test(t) || /^\[\[END[A-Z]*\]\]$/i.test(t)) return true;
+    if (/^(#{1,6}\s|>|[-*+]\s|\d+[.)]\s|```|~~~|!\[|\||[■◆◇●○▪▫]\s*)/.test(t)) return true;
+    if (/^[^|\n]{1,30}\|/.test(t)) return true;
+    return false;
+  }
+
+  function normalizeProseLineSpacing(source) {
+    const lines = String(source || '').replace(/\r\n?/g, '\n').split('\n');
+    const out = [];
+    let blockType = '';
+    let inFence = false;
+    let added = 0;
+    const blockStart = /^\[\[([A-Z]+)(?:\|[^\]]+)?\]\]$/i;
+    const blockEnd = /^\[\[END([A-Z]*)\]\]$/i;
+    for (let i=0;i<lines.length;i++) {
+      const line = lines[i];
+      const t = line.trim();
+      if (/^(```|~~~)/.test(t)) inFence = !inFence;
+      const sm = t.match(blockStart);
+      const em = t.match(blockEnd);
+      if (sm) blockType = sm[1].toUpperCase();
+      out.push(line);
+      if (em) blockType = '';
+      if (i >= lines.length - 1) continue;
+      const next = lines[i+1];
+      if (!line.trim() || !next.trim()) continue;
+      if (!isProtectedCleanupLine(line, blockType, inFence) && !isProtectedCleanupLine(next, blockType, inFence)) {
+        out.push('');
+        added++;
+      }
+    }
+    return { source:out.join('\n'), added };
+  }
+
+  function plainParagraphLength(text) {
+    return String(text || '')
+      .replace(/\[([^\]]+)\]\([^\)]+\)/g, '$1')
+      .replace(/[*_~`>#]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim().length;
+  }
+
+  function isCleanupParagraphEligible(text) {
+    const t = String(text || '').trim();
+    if (!t || t.includes('\n')) return false;
+    if (/^\[\[|\]\]$/.test(t) || /\[\[(?:END)?(?:DIALOGUE|QUIZ|CAST|NORMAL|FAST|FOCUS|STOP|SIDE)/i.test(t)) return false;
+    if (/^(#{1,6}\s|>|[-*+]\s|\d+[.)]\s|```|~~~|!\[|\||[■◆◇●○▪▫]\s*)/.test(t)) return false;
+    if (/^[^|\n]{1,30}\|/.test(t)) return false;
+    return true;
+  }
+
+  function buildCleanupReview() {
+    const shortLimit = Math.max(10, Math.min(200, Number(el.cleanupShortLimit.value) || 50));
+    const targetLimit = Math.max(shortLimit, Math.min(500, Number(el.cleanupTargetLimit.value) || 180));
+    el.cleanupShortLimit.value = shortLimit;
+    el.cleanupTargetLimit.value = targetLimit;
+    const spaced = el.cleanupLineSpacing.checked ? normalizeProseLineSpacing(el.sourceInput.value) : {source:el.sourceInput.value, added:0};
+    const tokens = spaced.source.split(/(\n{2,})/);
+    const groups = [];
+    let run = [];
+    const flush = () => {
+      if (run.length >= 2) groups.push(run);
+      run = [];
+    };
+    for (let i=0;i<tokens.length;i+=2) {
+      const text = tokens[i] ?? '';
+      const eligible = isCleanupParagraphEligible(text) && plainParagraphLength(text) <= shortLimit;
+      if (eligible) run.push({ tokenIndex:i, text, length:plainParagraphLength(text) });
+      else flush();
+    }
+    flush();
+
+    let boundaryCount = 0;
+    for (const group of groups) {
+      let mergedLength = group[0].length;
+      group.boundaries = [];
+      for (let i=0;i<group.length-1;i++) {
+        const next = group[i+1];
+        let join = mergedLength + 1 + next.length <= targetLimit;
+        if (join && /^(그러나|하지만|한편|따라서|반면|그런데|결국|다만)\b/.test(next.text.trim())) join = false;
+        if (join) mergedLength += 1 + next.length;
+        else mergedLength = next.length;
+        const separatorTokenIndex = group[i].tokenIndex + 1;
+        group.boundaries.push({ separatorTokenIndex, join });
+        boundaryCount++;
+      }
+    }
+    state.cleanupReview = { baseSource:spaced.source, tokens, groups, lineSpacingAdded:spaced.added, shortLimit, targetLimit };
+    renderCleanupReview();
+  }
+
+  function renderCleanupReview() {
+    const review = state.cleanupReview;
+    if (!review) return;
+    const groupCount = review.groups.length;
+    const boundaryCount = review.groups.reduce((n,g)=>n+g.boundaries.length,0);
+    const joinCount = review.groups.reduce((n,g)=>n+g.boundaries.filter(b=>b.join).length,0);
+    el.cleanupSummary.textContent = `빈 줄 ${review.lineSpacingAdded}곳 보정 예정 · 짧은 문단 묶음 ${groupCount}개 · 현재 ${joinCount}/${boundaryCount}개 경계를 이어붙이도록 추천`;
+    if (!groupCount) {
+      el.cleanupReview.innerHTML = '<div class="cleanup-empty">현재 기준에 맞는 연속 짧은 문단이 없습니다. 기준 글자 수를 늘리거나 줄 간격 정리 옵션을 확인하세요.</div>';
+      return;
+    }
+    el.cleanupReview.innerHTML = review.groups.map((group, gi) => {
+      const total = group.reduce((n,p)=>n+p.length,0);
+      let body = `<div class="cleanup-group"><div class="cleanup-group-head"><b>후보 ${gi+1}</b><span>${group.length}문단 · ${total}자</span></div>`;
+      group.forEach((p, pi) => {
+        body += `<div class="cleanup-paragraph">${esc(p.text.trim())}</div>`;
+        if (pi < group.length-1) {
+          const b = group.boundaries[pi];
+          body += `<div class="cleanup-boundary"><button type="button" data-cleanup-group="${gi}" data-cleanup-boundary="${pi}" data-join="${b.join?'true':'false'}">${b.join?'이어붙임':'문단 경계'}</button></div>`;
+        }
+      });
+      return body + '</div>';
+    }).join('');
+    el.cleanupReview.querySelectorAll('[data-cleanup-boundary]').forEach(btn => btn.addEventListener('click', () => {
+      const g = Number(btn.dataset.cleanupGroup), b = Number(btn.dataset.cleanupBoundary);
+      const boundary = state.cleanupReview?.groups?.[g]?.boundaries?.[b];
+      if (!boundary) return;
+      boundary.join = !boundary.join;
+      renderCleanupReview();
+    }));
+  }
+
+  function applyCleanupReview() {
+    const review = state.cleanupReview;
+    if (!review) return;
+    const replacements = new Map();
+    for (const group of review.groups) for (const b of group.boundaries) if (b.join) replacements.set(b.separatorTokenIndex, ' ');
+    const tokens = review.tokens.slice();
+    for (const [index, replacement] of replacements) tokens[index] = replacement;
+    el.sourceInput.value = tokens.join('');
+    el.paragraphCleanupDialog.close();
+    state.cleanupReview = null;
+    analyze();
+    setMessage(`문단 정리 완료 · 빈 줄 ${review.lineSpacingAdded}곳 보정 · 짧은 문단 경계 ${replacements.size}곳 이어붙임`, 'ok');
+  }
+
   function analyze() {
     deriveTitle();
     const result = WizardValidator.validate(el.sourceInput.value, validateContext());
@@ -177,7 +322,10 @@
       populateCategorySelects(); renderTree();
       const firstSeries = repo.series.find(x => x.meta);
       if (firstSeries) { el.categorySelect.value = firstSeries.meta.kind==='diary'?'__diary':firstSeries.meta.kind==='journal'?'__journal':firstSeries.meta.category; populateSeriesSelect(firstSeries.meta.id); beginNewLecture(false); }
-      setMessage('Repository를 읽었습니다.', 'ok');
+      const sync = repo.lastIndexSync || {added:[], skipped:[]};
+      if (sync.added.length) setMessage(`Repository를 읽었습니다. · 미등록 시리즈 ${sync.added.length}개를 library.json에 자동 등록했습니다.`, 'ok');
+      else if (sync.skipped.length) setMessage(`Repository를 읽었습니다. · 자동 등록을 건너뛴 항목 ${sync.skipped.length}개가 있습니다.`, 'ok');
+      else setMessage('Repository를 읽었습니다.', 'ok');
     } catch (err) { el.repoState.textContent = '연결 실패'; setMessage(err.message, 'error'); }
   }
 
@@ -185,7 +333,7 @@
     try {
       analyze(); if (!state.validation?.valid) throw new Error('ERROR를 먼저 수정하세요.');
       const seriesBefore = state.series;
-      const result = await repo.saveLecture({ series:seriesBefore, id:el.lectureId.value, file:el.lectureFile.value, title:el.lectureTitle.value || state.validation.parsed.title, source:el.sourceInput.value, dialogueSpeakers:state.speakerDrafts, videoUrl:el.lectureVideoUrl?.value || '', existingId:state.existingLecture?.id || null });
+      const result = await repo.saveLecture({ series:seriesBefore, id:el.lectureId.value, file:el.lectureFile.value, title:el.lectureTitle.value || state.validation.parsed.title, source:el.sourceInput.value, dialogueSpeakers:state.speakerDrafts, videoUrl:el.lectureVideoUrl?.value || '', publish:el.lecturePublish?.value || 'public', existingId:state.existingLecture?.id || null });
       state.series = result;
       state.existingLecture = result.meta.lectures.find(x => x.id === el.lectureId.value) || null;
       el.modeBanner.textContent = `저장됨 · ${el.lectureId.value}`; el.modeBanner.dataset.mode = 'saved';
@@ -197,7 +345,7 @@
   async function createSeries(event) {
     event.preventDefault();
     try {
-      const series = await repo.createSeries({ category:el.newSeriesCategory.value, id:el.newSeriesId.value, title:el.newSeriesTitle.value, description:el.newSeriesDescription.value, kind:el.newSeriesKind.value });
+      const series = await repo.createSeries({ category:el.newSeriesCategory.value, id:el.newSeriesId.value, title:el.newSeriesTitle.value, description:el.newSeriesDescription.value, publish:el.newSeriesPublish?.value || 'public', kind:el.newSeriesKind.value });
       el.seriesDialog.close(); populateCategorySelects(); renderTree();
       el.categorySelect.value = series.meta.kind==='diary'?'__diary':series.meta.kind==='journal'?'__journal':series.meta.category; populateSeriesSelect(series.meta.id); state.series = series; beginNewLecture(true);
       setMessage(`새 시리즈 생성: ${series.meta.title}`, 'ok');
@@ -226,6 +374,7 @@
     state.pendingBookIntroFile = null; state.bookIntroCleared = false;
     el.editSeriesTitle.value = state.series.meta.title || '';
     el.editSeriesDescription.value = state.series.meta.description || '';
+    if (el.editSeriesPublish) el.editSeriesPublish.value = state.series.meta.publish === 'draft' ? 'draft' : 'public';
     el.editSeriesPrologue.value = state.series.meta.prologue || '';
     el.prologueCount.textContent = `${el.editSeriesPrologue.value.length} / 500`;
     renderCoverPreview(state.series);
@@ -244,7 +393,7 @@
       if (state.pendingBookIntroFile) bookIntroAudio = await repo.saveBookIntroAsset(state.series, state.pendingBookIntroFile);
       else if (state.bookIntroCleared) bookIntroAudio = null;
       else bookIntroAudio = state.series.meta.bookIntroAudio || '';
-      const updated = await repo.updateSeriesMetadata(state.series, { title:el.editSeriesTitle.value, description:el.editSeriesDescription.value, prologue:el.editSeriesPrologue.value, cover, bookIntroAudio });
+      const updated = await repo.updateSeriesMetadata(state.series, { title:el.editSeriesTitle.value, description:el.editSeriesDescription.value, publish:el.editSeriesPublish?.value || 'public', prologue:el.editSeriesPrologue.value, cover, bookIntroAudio });
       await repo.refreshVoiceIndex();
       state.series = updated;
       el.seriesEditDialog.close();
@@ -253,15 +402,42 @@
     } catch (err) { setMessage(err.message, 'error'); }
   }
 
+  async function openPageIntroEditor() {
+    try {
+      const data = await repo.loadAbout();
+      el.pageLibraryTitle.value = data.libraryTitle || '';
+      el.pageLibraryDescription.value = data.libraryDescription || '';
+      el.pageAuthor.value = data.author || '';
+      if(el.pageEntranceNotice) el.pageEntranceNotice.value = data.entranceNotice || '';
+      el.pageBio.value = data.bio || '';
+      el.pageManifesto.value = Array.isArray(data.manifesto) ? data.manifesto.join('\n') : '';
+      el.pageIntroDialog.showModal();
+    } catch (err) { setMessage(err.message, 'error'); }
+  }
+
+  async function savePageIntro(event) {
+    event.preventDefault();
+    try {
+      await repo.saveAbout({
+        libraryTitle:el.pageLibraryTitle.value, libraryDescription:el.pageLibraryDescription.value,
+        author:el.pageAuthor.value, entranceNotice:el.pageEntranceNotice?.value || '', bio:el.pageBio.value, manifesto:el.pageManifesto.value.split(/\r?\n/)
+      });
+      el.pageIntroDialog.close();
+      setMessage('페이지 소개글을 web/about.json에 저장했습니다.', 'ok');
+    } catch (err) { setMessage(err.message, 'error'); }
+  }
+
   function wire() {
     el.chooseRepoBtn.addEventListener('click', () => connect('choose'));
     el.reconnectBtn.addEventListener('click', () => connect('reconnect'));
+    el.pageIntroBtn?.addEventListener('click', () => { if (!repo.root) return setMessage('먼저 Repository를 선택하세요.', 'error'); openPageIntroEditor(); });
+    el.savePageIntroBtn?.addEventListener('click', savePageIntro);
     el.categorySelect.addEventListener('change', () => { populateSeriesSelect(); beginNewLecture(true); });
     el.seriesSelect.addEventListener('change', () => { state.series = repo.getSeriesById(el.seriesSelect.value); beginNewLecture(true); });
     el.editSeriesBtn.addEventListener('click', openSeriesEditor);
     el.newLectureBtn.addEventListener('click', () => beginNewLecture(true));
     el.newPrologueBtn.addEventListener('click', beginPrologue);
-    el.newSeriesBtn.addEventListener('click', () => { if (!repo.root) return setMessage('먼저 Repository를 선택하세요.', 'error'); el.newSeriesKind.value='lecture'; const desired=repo.categories.some(c=>c.slug===el.categorySelect.value)?el.categorySelect.value:repo.categories[0]?.slug; el.newSeriesCategory.value=desired||''; el.newSeriesCategory.disabled=false; el.newSeriesCategoryField?.classList.remove('is-disabled'); el.seriesDialog.showModal(); });
+    el.newSeriesBtn.addEventListener('click', () => { if (!repo.root) return setMessage('먼저 Repository를 선택하세요.', 'error'); el.newSeriesKind.value='lecture'; if(el.newSeriesPublish) el.newSeriesPublish.value='public'; const desired=repo.categories.some(c=>c.slug===el.categorySelect.value)?el.categorySelect.value:repo.categories[0]?.slug; el.newSeriesCategory.value=desired||''; el.newSeriesCategory.disabled=false; el.newSeriesCategoryField?.classList.remove('is-disabled'); el.seriesDialog.showModal(); });
     el.createSeriesBtn.addEventListener('click', createSeries);
     el.insertImageBtn.addEventListener('click', async () => {
       if (!state.series) return setMessage('시리즈를 먼저 선택하세요.', 'error');
@@ -281,6 +457,16 @@
         setMessage(`이미지 저장 및 Markdown 삽입: ${path}`, 'ok');
       } catch (err) { if (err.name !== 'AbortError') setMessage(err.message, 'error'); }
     });
+    el.paragraphCleanupBtn?.addEventListener('click', () => {
+      if (!el.sourceInput.value.trim()) return setMessage('정리할 본문이 없습니다.');
+      buildCleanupReview();
+      el.paragraphCleanupDialog.showModal();
+    });
+    el.cleanupRebuildBtn?.addEventListener('click', buildCleanupReview);
+    el.cleanupLineSpacing?.addEventListener('change', buildCleanupReview);
+    el.cleanupShortLimit?.addEventListener('change', buildCleanupReview);
+    el.cleanupTargetLimit?.addEventListener('change', buildCleanupReview);
+    el.cleanupApplyBtn?.addEventListener('click', applyCleanupReview);
     el.analyzeBtn.addEventListener('click', analyze);
     el.clearBtn.addEventListener('click', () => { if (el.sourceInput.value && !confirm('붙여넣은 강의를 비울까요?')) return; el.sourceInput.value=''; el.lectureTitle.value=''; analyze(); });
     el.stripLinksBtn.addEventListener('click', () => {
@@ -318,7 +504,8 @@
       try {
         const index = await repo.refreshVoiceIndex();
         const castCount = Object.values(index.cast.ED || {}).flat().length + Object.values(index.cast.MUTE || {}).flat().length;
-        setMessage(`Voice index 갱신 · transition ${index.transition.length}개 · CAST ${castCount}개`, 'ok');
+        const eventCount = Object.values(index.events?.ED || {}).flat().length + Object.values(index.events?.MUTE || {}).flat().length;
+        setMessage(`Voice index 갱신 · transition ${index.transition.length}개 · CAST ${castCount}개 · event ${eventCount}개 · Fairy ${(index.fairy||[]).length}개`, 'ok');
       } catch(err) { setMessage(err.message, 'error'); }
     });
     el.editSeriesPrologue.addEventListener('input', () => el.prologueCount.textContent = `${el.editSeriesPrologue.value.length} / 500`);

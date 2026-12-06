@@ -7,18 +7,20 @@
   "language": "ko",
   "status": "ongoing",
   "createdAt": "2026-11-27",
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-12-05",
   "lectures": [
     {
       "id": "01",
       "file": "01.md",
       "title": "1강. 산소보다 일산화탄소가 사랑받는 이유",
       "createdAt": "2026-11-27",
-      "updatedAt": "2026-11-27",
+      "updatedAt": "2026-12-03",
       "characters": 7272,
-      "readMinutes": 14
+      "readMinutes": 14,
+      "publish": "draft"
     }
   ],
   "prologue": "화학식을 오래 보다 보면 주기율표가 원소의 목록이 아니라 생태계처럼 보이기 시작한다. \n\n얌전히 팔면체를 이루는 것들이 있는가 하면, 전자를 어디에 두어야 할지 난감한 것, 금속끼리 기묘하게 달라붙는 것, 상식을 비웃는 산화수를 가진 것, 색깔부터 독성까지 지나치게 요란한 것들도 있다. \n\n이곳에서는 그런 종들을 모아본다. \n\n반드시 쓸모가 있어서가 아니다. \n자연이 원자 몇 종류만으로 어디까지 이상한 것을 만들 수 있는지 구경하는 일에는 그 자체로 충분한 가치가 있다. \n\n케이지 밖으로 손만 내밀지 말자.",
-  "cover": "assets/cover.png"
+  "cover": "assets/cover.png",
+  "publish": "draft"
 }

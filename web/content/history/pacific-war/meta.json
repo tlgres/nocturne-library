@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "id": "pacific-war",
+  "title": "태평양 전쟁의 전개 : 강철의 꿈",
+  "category": "history",
+  "description": "이성과 광기, 물량과 정신, 시스템과 도박이 충돌했던 역사적 실험. 강철의 위용 뒤에 숨겨진 제국의 오만과 붕괴를 따라가는 열여덟 번의 밤 이야기.",
+  "language": "ko",
+  "status": "completed",
+  "lectures": [
+    {
+      "id": "01",
+      "file": "01.md",
+      "title": "거함거포의 몽상과 드레드노트 쇼크",
+      "updatedAt": "2026-12-05",
+      "publish": "public",
+      "characters": 3884,
+      "readMinutes": 8
+    },
+    {
+      "id": "02",
+      "file": "02.md",
+      "title": "점감요격작전, 그 완벽하고도 무용한 시나리오",
+      "updatedAt": "2026-12-05",
+      "publish": "public",
+      "characters": 3379,
+      "readMinutes": 7
+    },
+    {
+      "id": "03",
+      "file": "03.md",
+      "title": "제로센의 날개와 산소어뢰의 항적",
+      "updatedAt": "2026-12-05",
+      "publish": "public",
+      "characters": 3569,
+      "readMinutes": 7
+    },
+    {
+      "id": "04",
+      "file": "04.md",
+      "title": "항공모함, 해전의 패러다임을 뒤집다",
+      "updatedAt": "2026-12-05",
+      "publish": "public",
+      "characters": 3488,
+      "readMinutes": 7
+    },
+    {
+      "id": "05",
+      "file": "05.md",
+      "title": "제국의 핏줄, 병참과 보급의 무시",
+      "updatedAt": "2026-12-05",
+      "publish": "public",
+      "characters": 3188,
+      "readMinutes": 6
+    },
+    {
+      "id": "06",
+      "file": "06.md",
+      "title": "진주만 공습, 잠자는 거인을 깨운 전술적 대승의 역설",
+      "updatedAt": "2026-12-05",
+      "publish": "public",
+      "characters": 2746,
+      "readMinutes": 5
+    },
+    {
+      "id": "07",
+      "file": "07.md",
+      "title": "말레이 해전과 남방 작전의 파죽지세",
+      "updatedAt": "2026-12-05",
+      "publish": "public",
+      "characters": 3487,
+      "readMinutes": 7
+    },
+    {
+      "id": "08",
+      "file": "08.md",
+      "title": "산호해 해전, 보이지 않는 적과의 첫 조우",
+      "updatedAt": "2026-12-05",
+      "publish": "public",
+      "characters": 3571,
+      "readMinutes": 7
+    },
+    {
+      "id": "09",
+      "file": "09.md",
+      "title": "미드웨이, 운명의 5분과 정보전의 승리",
+      "updatedAt": "2026-12-05",
+      "publish": "public",
+      "characters": 3574,
+      "readMinutes": 7
+    },
+    {
+      "id": "10",
+      "file": "10.md",
+      "title": "과달카날, 소모전의 늪과 기아의 섬",
+      "updatedAt": "2026-12-05",
+      "publish": "public",
+      "characters": 3423,
+      "readMinutes": 7
+    },
+    {
+      "id": "11",
+      "file": "11.md",
+      "title": "라바울 항공대와 야마모토의 추락",
+      "updatedAt": "2026-12-05",
+      "publish": "public",
+      "characters": 3128,
+      "readMinutes": 6
+    },
+    {
+      "id": "12",
+      "file": "12.md",
+      "title": "마리아나의 칠면조 사냥, 기술적 격차의 확인",
+      "updatedAt": "2026-12-05",
+      "publish": "public",
+      "characters": 3756,
+      "readMinutes": 7
+    },
+    {
+      "id": "13",
+      "file": "13.md",
+      "title": "레이테 만 해전, 사상 최대의 해전과 연합함대의 괴멸",
+      "updatedAt": "2026-12-05",
+      "publish": "public",
+      "characters": 3761,
+      "readMinutes": 7
+    },
+    {
+      "id": "14",
+      "file": "14.md",
+      "title": "잠수함 전쟁, 바다 밑의 암살자들",
+      "updatedAt": "2026-12-05",
+      "publish": "public",
+      "characters": 2737,
+      "readMinutes": 5
+    },
+    {
+      "id": "15",
+      "file": "15.md",
+      "title": "가미카제, 이성이 마비된 집단의 광기",
+      "updatedAt": "2026-12-05",
+      "publish": "public",
+      "characters": 2417,
+      "readMinutes": 5
+    },
+    {
+      "id": "16",
+      "file": "16.md",
+      "title": "야마토의 최후, 강철 신화의 수장",
+      "updatedAt": "2026-12-05",
+      "publish": "public",
+      "characters": 3420,
+      "readMinutes": 7
+    },
+    {
+      "id": "17",
+      "file": "17.md",
+      "title": "전략폭격과 원자폭탄, 전쟁의 기계화",
+      "updatedAt": "2026-12-05",
+      "publish": "public",
+      "characters": 2513,
+      "readMinutes": 5
+    },
+    {
+      "id": "18",
+      "file": "18.md",
+      "title": "항복 문서 조인식, 그리고 남겨진 유산",
+      "updatedAt": "2026-12-05",
+      "publish": "public",
+      "characters": 3358,
+      "readMinutes": 7
+    }
+  ],
+  "updatedAt": "2026-12-05",
+  "createdAt": "2026-12-05",
+  "prologue": "태평양은 거대하다. \n그리고 그만큼 깊은 침묵을 품고 있다.\n\n오늘날 우리가 휴양지로 찾는 그 푸른 바다 밑바닥에는,\n한때 아시아의 바다를 지배하려 했던 제국의 강철 뼈대와 수만 명의 젊은 영혼이 녹슬어가고 있다.\n\n이 강의는 누가 누구를 쏘아 맞췄느냐를 따지는 전사(戰史)의 기록이 아니며\n'이성'과 '광기', \n'물량'과 '정신', \n'시스템'과 '도박'이 충돌했던 \n가장 거대하고 처참한 실험에 관한 보고서다.",
+  "cover": "assets/cover.png",
+  "bookIntroAudio": "assets/book-intro.wav",
+  "publish": "public"
+}

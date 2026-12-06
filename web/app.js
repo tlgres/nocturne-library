@@ -16,7 +16,7 @@
     libraryNavToggle:$('library-navigator-toggle'), libraryNav:$('library-navigator'), libraryNavClose:$('library-navigator-close'), libraryNavBackdrop:$('library-navigator-backdrop'), libraryNavTree:$('library-navigator-tree'),
     searchToggle: $('study-search-toggle'), tocToggle:$('lecture-toc-toggle'), bookmarkToggle:$('bookmark-toggle'), noteToggle:$('lecture-note-toggle'), companionToggle: $('companion-toggle'), settingsToggle: $('reader-settings-toggle'), settingsPanel: $('reader-settings'),
     fontSelect: $('reader-font-select'), customFontWrap: $('reader-custom-font-wrap'), customFont: $('reader-custom-font'), fontSize: $('reader-font-size'), fontSizeValue: $('reader-font-size-value'),
-    lineHeight: $('reader-line-height'), lineHeightValue: $('reader-line-height-value'), alignSelect: $('reader-align-select'), widthSelect: $('reader-width-select'), wordWrap: $('reader-word-wrap'), paragraphSelect: $('reader-paragraph-select'), linkMode: $('reader-link-mode'), characterMode: $('reader-character-mode'), castMode: $('reader-cast-mode'), characterAudio: $('reader-character-audio'), bgmMode: $('reader-bgm-mode'), bgmVolume: $('reader-bgm-volume'), bgmVolumeValue: $('reader-bgm-volume-value'), settingsReset: $('reader-settings-reset'),
+    lineHeight: $('reader-line-height'), lineHeightValue: $('reader-line-height-value'), alignSelect: $('reader-align-select'), widthSelect: $('reader-width-select'), wordWrap: $('reader-word-wrap'), paragraphSelect: $('reader-paragraph-select'), linkMode: $('reader-link-mode'), themeMode:$('reader-theme-mode'), windowMode:$('reader-window-mode'), characterMode: $('reader-character-mode'), castMode: $('reader-cast-mode'), characterAudio: $('reader-character-audio'), bgmMode: $('reader-bgm-mode'), bgmVolume: $('reader-bgm-volume'), bgmVolumeValue: $('reader-bgm-volume-value'), settingsReset: $('reader-settings-reset'),
     messageDock:$('message-dock'), messageDockStatus:$('message-dock-status'), messageDockToggle:$('message-dock-toggle'), messageDockBody:$('message-dock-body'), messageQuiz:$('message-quiz'), messageCast:$('message-cast'),
     stageViewTabs:$('stage-view-tabs'), stageViewCompanions:$('stage-view-companions'), stageViewVideo:$('stage-view-video'), videoPanel:$('stage-video-panel'), videoFrame:$('stage-video-frame'), videoOpen:$('stage-video-open'),
     searchDialog:$('study-search-dialog'), searchClose:$('study-search-close'), searchInput:$('study-search-input'), searchScope:$('study-search-scope'), searchSummary:$('study-search-summary'), searchResults:$('study-search-results'), searchPager:$('study-search-pager'),
@@ -31,7 +31,7 @@
   const READER_TYPES = new Set(['normal','fast','focus','stop','side','dialogue']);
   const PREF_KEY = 'nocturne:webprefs:v1';
   const DIALOGUE_MODE_KEY = 'nocturne:dialogue-mode:v1';
-  const DEFAULT_PREFS = { font:'sans', customFont:'', fontSize:16, lineHeight:1.80, align:'left', readerWidth:'default', wordWrap:'word', paragraphSpacing:'default', interactionMode:'messages', characterMode:'off', characterAudio:false, showLinks:true, bgmEnabled:false, bgmVolume:0.18 };
+  const DEFAULT_PREFS = { font:'sans', customFont:'', fontSize:16, lineHeight:1.80, align:'left', readerWidth:'default', wordWrap:'word', paragraphSpacing:'default', theme:'nocturn', windowMode:'night', interactionMode:'messages', characterMode:'off', characterAudio:false, showLinks:true, bgmEnabled:false, bgmVolume:0.18 };
   const state = {
     categories: [], catalog: [], seriesList: [], seriesPath: '', meta: null, lectureIndex: 0,
     doc: null, slides: [], sectionIndex: 0, interaction: new Map(), animators: {}, stageMotion: {MUTE:'normal', ED:'normal'},
@@ -50,6 +50,8 @@
       // are opt-in unless they explicitly saved the new preferences.
       if (!['off','thumbnail','visual'].includes(saved.characterMode)) state.prefs.characterMode = 'off';
       if (typeof saved.characterAudio !== 'boolean') state.prefs.characterAudio = false;
+      if (!['nocturn','ivory','slate'].includes(saved.theme)) state.prefs.theme = globalThis.NocturneTheme?.get?.() || 'nocturn';
+      if (!['night','day'].includes(saved.windowMode)) state.prefs.windowMode = 'night';
     } catch { state.prefs = {...DEFAULT_PREFS}; }
   }
   function savePrefs() { localStorage.setItem(PREF_KEY, JSON.stringify(state.prefs)); }
@@ -79,6 +81,12 @@
     document.documentElement.style.setProperty('--reader-width', widths[state.prefs.readerWidth] || widths.default);
     document.documentElement.style.setProperty('--reader-word-break', state.prefs.wordWrap === 'char' ? 'normal' : 'keep-all');
     document.documentElement.style.setProperty('--reader-paragraph-gap', paragraphGaps[state.prefs.paragraphSpacing] || paragraphGaps.default);
+    state.prefs.theme = ['nocturn','ivory','slate'].includes(state.prefs.theme) ? state.prefs.theme : 'nocturn';
+    state.prefs.windowMode = state.prefs.windowMode === 'day' ? 'day' : 'night';
+    if (globalThis.NocturneTheme?.set) globalThis.NocturneTheme.set(state.prefs.theme);
+    else document.documentElement.dataset.theme = state.prefs.theme;
+    document.body.classList.toggle('window-day', state.prefs.windowMode === 'day');
+    document.body.classList.toggle('window-night', state.prefs.windowMode !== 'day');
     const preferredInteractionMode = ['companions','messages','quiet'].includes(state.prefs.interactionMode) ? state.prefs.interactionMode : 'messages';
     state.prefs.interactionMode = preferredInteractionMode;
     state.prefs.characterMode = characterMode();
@@ -102,6 +110,8 @@
     if (ui.wordWrap) ui.wordWrap.value = state.prefs.wordWrap === 'char' ? 'char' : 'word';
     if (ui.paragraphSelect) ui.paragraphSelect.value = state.prefs.paragraphSpacing || 'default';
     if (ui.linkMode) ui.linkMode.value = state.prefs.showLinks === false ? 'text' : 'show';
+    if (ui.themeMode) ui.themeMode.value = state.prefs.theme;
+    if (ui.windowMode) ui.windowMode.value = state.prefs.windowMode;
     if (ui.characterMode) ui.characterMode.value = state.prefs.characterMode;
     if (ui.characterAudio) ui.characterAudio.value = characterAudioEnabled() ? 'on' : 'off';
     if (ui.castMode) {
@@ -209,6 +219,12 @@
     if (state.lastCastVoiceEvent === eventKey) return;
     state.lastCastVoiceEvent = eventKey;
     playRandomVoice(voicePathsForCast(item.speaker, emotion), `cast:${item.speaker}:${emotion}`);
+  }
+  function maybePlayQuizVoice(correct) {
+    if (!characterAudioEnabled() || Math.random() > 0.55) return;
+    const key = correct ? 'quiz-correct' : 'quiz-wrong';
+    const paths = state.voiceIndex?.events?.ED?.[key] || [];
+    playRandomVoice(paths, `event:ED:${key}`);
   }
 
   function updatePrefs(patch) { state.prefs = {...state.prefs, ...patch}; savePrefs(); applyPrefs(); }
@@ -489,7 +505,12 @@
       else if (flowState.context.has(index)) visibility = 'is-flow-context';
       else { visibility = 'is-hidden'; hiddenAttr = ' hidden'; }
     }
-    if (entry.narrator) return `<div class="dialogue-narrator ${visibility}" data-dialogue-entry="${index}"${hiddenAttr}>${inlineMarkdown(entry.content)}</div>`;
+    if (entry.narrator) {
+      const raw = String(entry.content || '');
+      const isSectionTitle = /^\s*■\s*/.test(raw);
+      const content = isSectionTitle ? raw.replace(/^\s*■\s*/, '') : raw;
+      return `<div class="dialogue-narrator ${isSectionTitle ? 'dialogue-section-title ' : ''}${visibility}" data-dialogue-entry="${index}"${hiddenAttr}>${isSectionTitle ? '<span class="dialogue-title-mark">■</span>' : ''}${inlineMarkdown(content)}</div>`;
+    }
     const side = dialogueSideFor(entry.speaker, speakers);
     const profile = dialogueProfileFor(entry.speaker);
     return `<article class="dialogue-line ${side} ${visibility}" data-dialogue-entry="${index}" data-speaker="${esc(entry.speaker)}"${hiddenAttr}>
@@ -513,14 +534,13 @@
     const active = new Set(showAll ? entries.map((_,i)=>i) : [step, step + 1].filter(i => i < entries.length));
     const context = new Set(showAll ? [] : [step - 1, step + 2].filter(i => i >= 0 && i < entries.length));
     const flowState = {showAll, active, context};
-    const rail = speakers.length > 2 ? `<div class="dialogue-speaker-rail">${speakers.slice(2).map(sp => { const p=dialogueProfileFor(sp); return `<span class="dialogue-rail-person">${dialogueAvatar(sp)}<span>${esc(p.name)}</span></span>`; }).join('')}</div>` : '';
     const body = entries.map((entry,i) => dialogueEntryHtml(entry, speakers, i, flowState, transcript)).join('');
     const rangeLabel = showAll ? `${entries.length} / ${entries.length}` : `${entries.length ? step+1 : 0}–${Math.min(step+2, entries.length)} / ${entries.length}`;
     const controls = `<div class="dialogue-controls">
       <div class="dialogue-mode"><button type="button" data-dialogue-action="mode" data-key="${modeKey}" data-value="flow" class="${!transcript ? 'selected' : ''}">Flow</button><button type="button" data-dialogue-action="mode" data-key="${modeKey}" data-value="transcript" class="${transcript ? 'selected' : ''}">Transcript</button></div>
       ${transcript || showAll ? '' : `<div class="dialogue-step"><button type="button" data-dialogue-action="step" data-key="${stepKey}" data-value="prev" ${step <= 0 ? 'disabled' : ''}>←</button><span>${rangeLabel}</span><button type="button" data-dialogue-action="step" data-key="${stepKey}" data-value="next" ${step >= maxStep ? 'disabled' : ''}>→</button></div>`}
     </div>`;
-    return `<div class="dialogue-scene" data-dialogue-mode="${mode}">${rail}<div class="dialogue-stage">${body || '<div class="dialogue-empty">Dialogue is empty.</div>'}</div>${controls}</div>`;
+    return `<div class="dialogue-scene" data-dialogue-mode="${mode}"><div class="dialogue-stage">${body || '<div class="dialogue-empty">Dialogue is empty.</div>'}</div>${controls}</div>`;
   }
 
   function initCharacters() {
@@ -704,9 +724,15 @@
 
   function syncStageView() {
     const hasVideo = !!state.lectureVideo;
+    const canCompanions = characterMode() === 'visual';
     if (!hasVideo) state.stageView = 'companions';
+    else if (!canCompanions) state.stageView = 'video';
     if (ui.stageViewTabs) ui.stageViewTabs.hidden = !hasVideo;
-    if (ui.stageViewCompanions) ui.stageViewCompanions.classList.toggle('selected', state.stageView === 'companions');
+    if (ui.stageViewCompanions) {
+      ui.stageViewCompanions.hidden = !canCompanions;
+      ui.stageViewCompanions.disabled = !canCompanions;
+      ui.stageViewCompanions.classList.toggle('selected', canCompanions && state.stageView === 'companions');
+    }
     if (ui.stageViewVideo) ui.stageViewVideo.classList.toggle('selected', state.stageView === 'video');
     if (ui.videoPanel) ui.videoPanel.hidden = !(hasVideo && state.stageView === 'video');
     document.body.classList.toggle('video-stage-active', hasVideo && state.stageView === 'video');
@@ -738,6 +764,7 @@
 
   function setStageView(view) {
     if (view === 'video' && !state.lectureVideo) return;
+    if (view !== 'video' && characterMode() !== 'visual') { syncStageView(); return; }
     const next = view === 'video' ? 'video' : 'companions';
     if (state.stageView === 'video' && next !== 'video') pauseLectureVideo();
     state.stageView = next;
@@ -875,6 +902,14 @@
   }
 
   function currentLecture() { return state.meta?.lectures?.[state.lectureIndex] || null; }
+  window.NocturnReaderContext = () => {
+    const lecture=currentLecture();
+    return state.meta && lecture ? {
+      seriesId:state.meta.id, seriesTitle:state.meta.title||state.meta.id,
+      lectureId:lecture.id, lectureTitle:state.doc?.title||lecture.title||lecture.id,
+      category:state.meta.category||'culture', sectionIndex:state.sectionIndex||0
+    } : null;
+  };
   function lectureStorageBase(kind) {
     const lecture = currentLecture();
     return state.meta && lecture ? `nocturne:${kind}:v1:${state.meta.id}:${lecture.id}` : '';
@@ -933,6 +968,7 @@
   function saveLectureNote(){ const key=noteKey(); if(key&&ui.noteText) localStorage.setItem(key,ui.noteText.value); }
   function configureWindowConstellation(){
     if(!ui.windowConstellation) return;
+    if(state.prefs.windowMode === 'day') { ui.windowConstellation.removeAttribute('src'); ui.windowConstellation.hidden=true; return; }
     const cat=visualCategoryFor(state.meta); const name=String(cat?.constellation||'').toLowerCase();
     if(!name){ui.windowConstellation.removeAttribute('src');ui.windowConstellation.hidden=true;return;}
     ui.windowConstellation.src=`assets/constellations/${name}.svg`;
@@ -984,6 +1020,7 @@
     ui.libraryNav.classList.remove('is-open');
     ui.libraryNav.hidden = true;
     ui.libraryNavToggle?.setAttribute('aria-expanded','false');
+    const edge=ui.libraryNavToggle?.querySelector('span'); if(edge) edge.textContent='›';
     document.body.classList.remove('library-nav-open');
   }
 
@@ -992,6 +1029,7 @@
     renderLibraryNavigator();
     ui.libraryNav.hidden = false;
     ui.libraryNavToggle?.setAttribute('aria-expanded','true');
+    const edge=ui.libraryNavToggle?.querySelector('span'); if(edge) edge.textContent='‹';
     document.body.classList.add('library-nav-open');
     requestAnimationFrame(() => ui.libraryNav?.classList.add('is-open'));
   }
@@ -1020,12 +1058,12 @@
     const [cats, library, voices] = await Promise.all([
       fetchJson('categories.json'),
       fetchJson('library.json'),
-      fetchJson('audio/voice-index.json').catch(() => ({transition:[],cast:{ED:{},MUTE:{}}}))
+      fetchJson('audio/voice-index.json').catch(() => ({transition:[],cast:{ED:{},MUTE:{}},events:{ED:{},MUTE:{}}}))
     ]);
     state.categories = cats.categories || [];
     state.catalog = library.series || [];
-    state.voiceIndex = voices || {transition:[],cast:{ED:{},MUTE:{}}};
-    state.seriesList = await Promise.all(state.catalog.map(async item => ({...item, data: await fetchJson(item.meta)})));
+    state.voiceIndex = voices || {transition:[],cast:{ED:{},MUTE:{}},events:{ED:{},MUTE:{}}};
+    state.seriesList = (await Promise.all(state.catalog.map(async item => { const data=await fetchJson(item.meta); data.lectures=(data.lectures||[]).filter(l=>l.publish!=='draft').slice().sort((a,b)=>String(a.id)==='00'?-1:String(b.id)==='00'?1:0); return {...item,data}; }))).filter(item => item.data?.publish !== 'draft');
     renderLibraryNavigator();
   }
 
@@ -1033,12 +1071,16 @@
     const params = new URLSearchParams(location.search);
     const seriesId = params.get('series');
     const lectureId = params.get('lecture');
+    const sectionParam = params.get('section');
     let seriesIdx = state.seriesList.findIndex(x => x.data.id === seriesId || x.path === seriesId);
+    if (seriesId && seriesIdx < 0) throw new Error('이 책은 존재하지 않거나 아직 공개되지 않았습니다.');
     if (seriesIdx < 0) seriesIdx = 0;
+    if (!state.seriesList.length) throw new Error('공개된 책이 없습니다.');
     const meta = state.seriesList[seriesIdx]?.data;
     let lectureIdx = meta ? meta.lectures.findIndex(x => x.id === lectureId) : 0;
     if (lectureIdx < 0) lectureIdx = 0;
-    return {seriesIdx, lectureIdx};
+    const sectionIndex = sectionParam == null ? null : Number(sectionParam);
+    return {seriesIdx, lectureIdx, sectionIndex:Number.isInteger(sectionIndex)?sectionIndex:null};
   }
 
   function updateUrl() {
@@ -1047,6 +1089,7 @@
     const params = new URLSearchParams();
     params.set('series', state.meta.id);
     params.set('lecture', lecture.id);
+    if (Number.isInteger(state.sectionIndex)) params.set('section', String(state.sectionIndex));
     history.replaceState(null, '', `${location.pathname}?${params}`);
   }
 
@@ -1156,7 +1199,7 @@
       const quizTop = ui.quizMessage?.scrollTop || 0;
       const action = btn.dataset.quizAction;
       const key = btn.dataset.key;
-      if (action === 'answer') setInteraction(`${key}:result`, btn.dataset.value);
+      if (action === 'answer') { const previous=getInteraction(`${key}:result`); setInteraction(`${key}:result`, btn.dataset.value); if(previous==null){ const slide=state.slides[state.sectionIndex]; const found=quizItemsFor(slide).find(q=>`s${state.sectionIndex}:q${q.extraIndex}`===key); const quiz=found?.block?.quiz; if(quiz) maybePlayQuizVoice(btn.dataset.value===quiz.answer); } }
       if (action === 'reveal') setInteraction(`${key}:revealed`, true);
       if (action === 'self') setInteraction(`${key}:self`, btn.dataset.value);
       renderStage(state.slides[state.sectionIndex]);
@@ -1359,6 +1402,7 @@
     if (!options.preserveCompletion && state.reopenedCompleted && index > 0) clearLectureCompleted();
     state.sectionIndex = index;
     renderSection();
+    updateUrl();
     ui.reader?.scrollTo({top:0, behavior:'smooth'});
   }
 
@@ -1417,7 +1461,9 @@
   ui.wordWrap?.addEventListener('change', () => updatePrefs({wordWrap: ui.wordWrap.value}));
   ui.paragraphSelect?.addEventListener('change', () => updatePrefs({paragraphSpacing: ui.paragraphSelect.value}));
   ui.linkMode?.addEventListener('change', () => { updatePrefs({showLinks: ui.linkMode.value !== 'text'}); renderSection(); });
-  ui.characterMode?.addEventListener('change', () => { updatePrefs({characterMode: ui.characterMode.value}); renderStage(state.slides[state.sectionIndex]); bindStageEvents(); });
+  ui.themeMode?.addEventListener('change', () => updatePrefs({theme: ui.themeMode.value}));
+  ui.windowMode?.addEventListener('change', () => { updatePrefs({windowMode: ui.windowMode.value}); configureWindowConstellation(); });
+  ui.characterMode?.addEventListener('change', () => { updatePrefs({characterMode: ui.characterMode.value}); syncStageView(); renderStage(state.slides[state.sectionIndex]); bindStageEvents(); });
   ui.castMode?.addEventListener('change', () => { const next=ui.castMode.value; if(next==='companions' && characterMode()!=='visual'){ applyPrefs(); return; } updatePrefs({interactionMode:next}); renderStage(state.slides[state.sectionIndex]); bindStageEvents(); });
   ui.characterAudio?.addEventListener('change', () => { updatePrefs({characterAudio: ui.characterAudio.value === 'on'}); if (!characterAudioEnabled() && state.voiceAudio) { state.voiceAudio.pause(); state.voiceAudio.currentTime = 0; } });
   ui.bgmMode?.addEventListener('change', () => updatePrefs({bgmEnabled: ui.bgmMode.value === 'on'}));
@@ -1467,6 +1513,7 @@
       await loadBootData();
       const route = routeSelection();
       await openSeries(route.seriesIdx, route.lectureIdx);
+      if (route.sectionIndex != null) goSection(Math.min(Math.max(route.sectionIndex,0),Math.max(0,state.slides.length-1)), {preserveCompletion:true});
     } catch (error) {
       ui.status.textContent = `Load failed · ${error.message}`;
       ui.reader.innerHTML = '<article class="section"><div class="section-body"><p>정적 서버에서 열어주세요. GitHub Pages 또는 python -m http.server 환경이 필요합니다.</p></div></article>';

@@ -9,13 +9,15 @@
     panel:$('nav-panel'), panelTitle:$('nav-panel-title'), panelKicker:$('nav-panel-kicker'), searchView:$('panel-search'), recentView:$('panel-recent'), allView:$('panel-all'),
     search:$('library-search'), searchResults:$('search-results'), recentResults:$('recent-results'), allCategories:$('all-categories'),
     farStars:$('far-stars'), midStars:$('mid-stars'), nearStars:$('near-stars'),
-    portal:$('portal-panel'), portalSymbol:$('portal-panel-symbol'), portalLabel:$('portal-panel-label'), portalTitle:$('portal-panel-title'), portalContent:$('portal-panel-content'), portalMore:$('portal-panel-more')
+    portal:$('portal-panel'), portalSymbol:$('portal-panel-symbol'), portalLabel:$('portal-panel-label'), portalTitle:$('portal-panel-title'), portalContent:$('portal-panel-content'), portalMore:$('portal-panel-more'),
+    liteHome:$('lite-home'), liteCategories:$('lite-category-grid'), liteRecent:$('lite-recent-list'),
+    entrance:$('entrance-overlay'), entranceEnter:$('entrance-enter'), entranceTitle:$('entrance-title'), entranceNotice:$('entrance-notice')
   };
 
   const state = {
     categories:[], series:[], index:6, angle:0, searchPage:0, recentPage:0,
     dragging:false, dragMoved:false, dragStartX:0, dragStartAngle:0, dragStartIndex:-1, lastWheel:0,
-    constellationToken:0, parallaxRAF:0
+    constellationToken:0, parallaxRAF:0, frontMode:'full', starsReady:false
   };
 
   const descriptions = {
@@ -50,18 +52,39 @@
   const normalizedIndex = i => ((i % state.categories.length)+state.categories.length)%state.categories.length;
 
   async function boot() {
-    const [cats, library] = await Promise.all([fetchJson('categories.json'), fetchJson('library.json')]);
+    try { state.frontMode = localStorage.getItem('nocturne:front-mode:v1') === 'lite' ? 'lite' : 'full'; } catch(e) { state.frontMode = 'full'; }
+    const [cats, library, about] = await Promise.all([fetchJson('categories.json'), fetchJson('library.json'), fetchJson('about.json').catch(()=>({}))]);
     state.categories = cats.categories || [];
-    state.series = await Promise.all((library.series || []).map(async item => ({...item, data:await fetchJson(item.meta)})));
+    state.series = (await Promise.all((library.series || []).map(async item => { const data=await fetchJson(item.meta); data.lectures=(data.lectures||[]).filter(l=>l.publish!=='draft'); return {...item,data}; }))).filter(item => item.data?.publish !== 'draft');
     const saved = localStorage.getItem('nocturne:front-category:v1');
     const fromSaved = state.categories.findIndex(x => x.slug === saved);
     state.index = fromSaved >= 0 ? fromSaved : Math.max(0,state.categories.findIndex(x => x.slug === 'philosophy'));
     buildRing();
     bind();
-    setupStarLayers();
+    renderLiteHome();
+    applyFrontMode(state.frontMode, false);
     select(state.index, false);
     renderAllCategories();
     renderRecentPanel();
+    setupEntrance(about);
+  }
+
+  function setupEntrance(about={}) {
+    if(!ui.entrance) return;
+    if(ui.entranceTitle && about.libraryTitle) ui.entranceTitle.textContent=about.libraryTitle;
+    const notice=String(about.entranceNotice||'').trim();
+    if(ui.entranceNotice){ ui.entranceNotice.textContent=notice; ui.entranceNotice.hidden=!notice; }
+    let seen=false; try{seen=sessionStorage.getItem('nocturne:front-entered:v1')==='1'}catch(e){}
+    if(state.frontMode==='lite' || seen){ ui.entrance.hidden=true; return; }
+    ui.entrance.hidden=false; ui.entrance.setAttribute('aria-hidden','false');
+    const enter=()=>{
+      if(ui.entrance.classList.contains('opening')) return;
+      ui.entrance.classList.add('opening');
+      try{sessionStorage.setItem('nocturne:front-entered:v1','1')}catch(e){}
+      setTimeout(()=>{ui.entrance.hidden=true;ui.entrance.setAttribute('aria-hidden','true');},1450);
+    };
+    ui.entranceEnter?.addEventListener('click',enter,{once:true});
+    ui.entrance.addEventListener('click',e=>{if(e.target===ui.entrance || e.target.classList.contains('entrance-door')) enter();});
   }
 
   function buildRing() {
@@ -111,6 +134,52 @@
   }
   function sortedRecent(items) { return [...items].sort((a,b)=>stampOf(b)-stampOf(a) || state.series.indexOf(b)-state.series.indexOf(a)); }
 
+  function renderLiteHome() {
+    if(!ui.liteCategories || !ui.liteRecent) return;
+    ui.liteCategories.innerHTML = state.categories.map((cat,i)=>{
+      const items=seriesForCategory(cat.slug);
+      const lectures=items.reduce((sum,x)=>sum+(x.data.lectures?.length||0),0);
+      return `<a class="lite-category-card" href="shelf.html?category=${encodeURIComponent(cat.slug)}"><small>${String(i+1).padStart(2,'0')}</small><span><strong>${esc(cat.ko)}</strong><em>${esc(cat.en)}</em></span><b>${items.length} · ${lectures}</b></a>`;
+    }).join('');
+    const recent=sortedRecent(state.series.filter(s=>!['diary','journal'].includes(s.data.kind))).slice(0,8);
+    ui.liteRecent.innerHTML=recent.length?recent.map(s=>{
+      const cat=state.categories.find(c=>c.slug===s.data.category);
+      return `<a href="book.html?series=${encodeURIComponent(s.data.id)}"><span>${esc(cat?.ko||'')}</span><strong>${esc(s.data.title)}</strong><em>${s.data.lectures?.length||0}강</em></a>`;
+    }).join(''):'<div class="empty-series">아직 공개된 시리즈가 없습니다.</div>';
+  }
+
+  function clearStarLayers(){
+    [ui.farStars,ui.midStars].forEach(canvas=>{
+      if(!canvas) return;
+      const ctx=canvas.getContext?.('2d');
+      if(ctx) ctx.clearRect(0,0,canvas.width,canvas.height);
+    });
+    if(ui.nearStars) ui.nearStars.replaceChildren();
+  }
+
+  function applyFrontMode(mode, persist=true){
+    state.frontMode = mode === 'lite' ? 'lite' : 'full';
+    document.documentElement.dataset.frontMode=state.frontMode;
+    if(ui.liteHome) ui.liteHome.hidden = state.frontMode !== 'lite';
+    document.querySelectorAll('[data-front-mode]').forEach(btn=>{
+      const on=btn.dataset.frontMode===state.frontMode;
+      btn.classList.toggle('active',on);
+      btn.setAttribute('aria-pressed',on?'true':'false');
+    });
+    if(persist){ try{localStorage.setItem('nocturne:front-mode:v1',state.frontMode)}catch(e){} }
+    if(state.frontMode==='lite'){
+      if(ui.entrance) ui.entrance.hidden=true;
+      state.constellationToken++;
+      if(ui.constellation) ui.constellation.replaceChildren();
+      if(ui.satellites) ui.satellites.replaceChildren();
+      clearStarLayers();
+    }else{
+      if(!state.starsReady){ setupStarLayers(); state.starsReady=true; }
+      const cat=state.categories[state.index];
+      if(cat){ renderConstellation(cat); renderSatellites(seriesForCategory(cat.slug)); }
+    }
+  }
+
   function updateFocus() {
     const cat=state.categories[state.index]; if(!cat) return;
     const items=seriesForCategory(cat.slug);
@@ -124,12 +193,11 @@
     ui.stats.textContent=`${items.length} books · ${lectures} lectures`;
     const shelf=`shelf.html?category=${encodeURIComponent(cat.slug)}`;
     ui.enter.href=shelf;
-    renderConstellation(cat);
-    renderSatellites(items);
+    if(state.frontMode==='full'){ renderConstellation(cat); renderSatellites(items); }
   }
 
   async function renderConstellation(cat) {
-    if(!ui.constellation) return;
+    if(state.frontMode!=='full' || !ui.constellation) return;
     const token=++state.constellationToken;
     const raw=(constellationNames[cat.constellation] || String(cat.constellation||'').toLowerCase()).replace(/[^a-z-]/g,'');
     if(!raw){ ui.constellation.replaceChildren(); return; }
@@ -148,7 +216,7 @@
   }
 
   function renderSatellites(items) {
-    if(!ui.satellites) return;
+    if(state.frontMode!=='full' || !ui.satellites) return;
     const withCovers=sortedRecent(items).filter(s=>s.data.cover).slice(0,6);
     ui.satellites.innerHTML=withCovers.map((s,i)=>{
       const p=satellitePositions[i];
@@ -164,6 +232,7 @@
   }
 
   function bind() {
+    document.querySelectorAll('[data-front-mode]').forEach(btn=>btn.addEventListener('click',()=>applyFrontMode(btn.dataset.frontMode)));
     ui.prev.addEventListener('click',()=>select(state.index-1));
     ui.next.addEventListener('click',()=>select(state.index+1));
     ui.dots.addEventListener('click',e=>{ const dot=e.target.closest('.ring-dot'); if(dot) select(Number(dot.dataset.index)); });
@@ -256,7 +325,7 @@
       try{
         const data=await fetchJson('about.json');
         const manifesto=(data.manifesto||[]).map(line=>line?`<p>${esc(line)}</p>`:'<div class="manifesto-gap"></div>').join('');
-        ui.portalContent.innerHTML=`<div class="manifesto">${manifesto}</div><div class="portal-about-meta"><strong>${esc(data.author||'저자')}</strong><span>${esc(data.bio||'')}</span></div>`;
+        ui.portalContent.innerHTML=`<div class="portal-library-intro"><strong>${esc(data.libraryTitle||'해체된 의미의 서재')}</strong><span>${esc(data.libraryDescription||'')}</span></div><div class="manifesto">${manifesto}</div><div class="portal-about-meta"><strong>${esc(data.author||'저자')}</strong><span>${esc(data.bio||'')}</span></div>`;
       }catch(e){ui.portalContent.textContent=e.message;}
       return;
     }

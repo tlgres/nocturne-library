@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+  <script src="theme.js?v=0.29.0"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="index,follow">
@@ -8,10 +9,23 @@
   <title>해체된 의미의 서재</title>
   <meta name="description" content="의학, 자연과학, 수학·전산, 인문사회와 개인 기록을 아우르는 개인 디지털 서재.">
   <link rel="canonical" href="./">
-  <link rel="stylesheet" href="front.css?v=0.20.0">
+  <script>try{document.documentElement.dataset.frontMode=localStorage.getItem("nocturne:front-mode:v1")==="lite"?"lite":"full"}catch(e){document.documentElement.dataset.frontMode="full"}</script>
+  <link rel="stylesheet" href="front.css?v=0.29.0">
   <link rel="icon" type="image/png" href="assets/nata.png">
+  <link rel="stylesheet" href="theme.css?v=0.29.3">
 </head>
 <body>
+  <div id="entrance-overlay" class="entrance-overlay" hidden aria-hidden="true">
+    <div class="entrance-door entrance-door-left"></div>
+    <div class="entrance-door entrance-door-right"></div>
+    <div class="entrance-copy">
+      <strong id="entrance-title">해체된 의미의 서재</strong>
+      <span>Library of Deconstructed Meaning</span>
+      <p id="entrance-notice" hidden></p>
+      <button id="entrance-enter" type="button">— 클릭하여 입장 —</button>
+    </div>
+  </div>
+
   <div class="cosmic-stage" aria-hidden="true">
     <canvas id="far-stars" class="star-layer star-layer-far"></canvas>
     <canvas id="mid-stars" class="star-layer star-layer-mid"></canvas>
@@ -24,10 +38,31 @@
       <button type="button" data-open-panel="search">검색</button>
       <button type="button" data-open-panel="recent">최근 강의</button>
       <button type="button" data-open-panel="all">전체 서가</button>
+      <span class="front-mode-switch" role="group" aria-label="프론트 페이지 표시 모드">
+        <button type="button" data-front-mode="full" title="전체 연출">FULL</button>
+        <button type="button" data-front-mode="lite" title="가벼운 표시">LITE</button>
+      </span>
     </nav>
   </header>
 
   <main class="front-main">
+    <section class="lite-home" id="lite-home" aria-label="간소화 서가" hidden>
+      <header class="lite-intro">
+        <span class="micro">LITE MODE</span>
+        <h1>해체된 의미의 서재</h1>
+        <p>별과 궤도는 잠시 접어두고, 책과 서가만 남긴 화면.</p>
+      </header>
+      <div class="lite-category-grid" id="lite-category-grid"></div>
+      <section class="lite-recent">
+        <div class="lite-section-heading"><span>RECENT</span><strong>최근 시리즈</strong></div>
+        <div class="lite-recent-list" id="lite-recent-list"></div>
+      </section>
+      <nav class="lite-portals" aria-label="다른 공간">
+        <button type="button" data-open-portal="about">관측소 <span>이 웹과 저자</span></button>
+        <button type="button" data-open-portal="diary">유성 기록 <span>일기와 잡담</span></button>
+        <button type="button" data-open-portal="journal">궤도 문헌실 <span>논문과 저널</span></button>
+      </nav>
+    </section>
     <div class="front-layout">
     <section class="zodiac-zone" aria-labelledby="category-title">
       <div class="ring-viewport" id="ring-viewport">
@@ -104,6 +139,6 @@
   </aside>
 
   <footer class="front-footer"><span>해체된 의미의 서재</span><span>Nocturne Format 1.0</span></footer>
-  <script src="front.js?v=0.20.0"></script>
+  <script src="front.js?v=0.29.0"></script>
 </body>
 </html>

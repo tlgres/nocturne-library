@@ -13,6 +13,9 @@
     <loc>https://tlgres.github.io/nocturne-library/shelf.html?category=culture</loc>
   </url>
   <url>
+    <loc>https://tlgres.github.io/nocturne-library/shelf.html?category=history</loc>
+  </url>
+  <url>
     <loc>https://tlgres.github.io/nocturne-library/shelf.html?category=language</loc>
   </url>
   <url>
@@ -32,10 +35,6 @@
   </url>
   <url>
     <loc>https://tlgres.github.io/nocturne-library/auxiliary.html?view=diary</loc>
-  </url>
-  <url>
-    <loc>https://tlgres.github.io/nocturne-library/book.html?series=nocturne-example</loc>
-    <lastmod>2026-11-08</lastmod>
   </url>
   <url>
     <loc>https://tlgres.github.io/nocturne-library/book.html?series=AI-ethics</loc>
@@ -98,19 +97,35 @@
     <lastmod>2026-11-29</lastmod>
   </url>
   <url>
-    <loc>https://tlgres.github.io/nocturne-library/book.html?series=inorganic-chem-forfun</loc>
-    <lastmod>2026-11-29</lastmod>
-  </url>
-  <url>
     <loc>https://tlgres.github.io/nocturne-library/book.html?series=guofeng-critics</loc>
     <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://tlgres.github.io/nocturne-library/book.html?series=vocaloid</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://tlgres.github.io/nocturne-library/book.html?series=hifuu</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://tlgres.github.io/nocturne-library/book.html?series=revelation</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://tlgres.github.io/nocturne-library/book.html?series=science-and-religion</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://tlgres.github.io/nocturne-library/book.html?series=low-resolution-language</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://tlgres.github.io/nocturne-library/book.html?series=pacific-war</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://tlgres.github.io/nocturne-library/book.html?series=temple-of-bits</loc>
+    <lastmod>2026-12-05</lastmod>
   </url>
 </urlset>

@@ -9,3 +9,27 @@
 
 /* v0.21 lecture-level media */
 .lecture-video-field{grid-column:1/-1}.field-help{color:#6f7385;font-size:10px;line-height:1.45}.lecture-video-field input{width:100%}
+
+/* v0.26 publishing */
+.lecture-publish-field{grid-column:1/-1;max-width:190px}.lecture-publish-field select{font-weight:700}.lecture-publish-field select:has(option[value="draft"]:checked){color:var(--warn)}
+
+.tree-lectures .draft-mark{justify-self:end;color:var(--warn);font-size:8px;letter-spacing:.08em}
+
+
+/* v0.27.2 paragraph cleanup */
+.cleanup-dialog{width:min(760px,94vw)}
+.cleanup-form{gap:14px}
+.cleanup-check{display:flex;align-items:flex-start;gap:10px;padding:10px 11px;border:1px solid var(--line);border-radius:9px;background:#0d0f17;cursor:pointer}
+.cleanup-check input{margin-top:4px}
+.cleanup-check span{display:grid;gap:2px}.cleanup-check b{font-size:12px}.cleanup-check small{font-size:10px;color:var(--muted);font-weight:400}
+.cleanup-settings{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}.number-field{display:flex;align-items:center;gap:7px}.number-field input{width:78px}.number-field span{font-size:10px;color:var(--muted);white-space:nowrap}
+.cleanup-summary{font-size:11px}
+.cleanup-review{max-height:min(54vh,520px);overflow:auto;display:grid;gap:12px;padding-right:4px}
+.cleanup-group{border:1px solid var(--line);border-radius:10px;background:#0c0e15;padding:10px}
+.cleanup-group-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:7px;color:#8f92a4;font-size:10px}.cleanup-group-head b{color:#c9c5d3;font-size:11px}
+.cleanup-paragraph{padding:9px 10px;border-radius:7px;background:#141620;color:#d9d6df;font-size:12px;line-height:1.65;white-space:pre-wrap}
+.cleanup-boundary{display:flex;align-items:center;gap:8px;margin:5px 0}.cleanup-boundary:before,.cleanup-boundary:after{content:'';height:1px;background:#282b39;flex:1}.cleanup-boundary button{padding:4px 9px;min-width:88px;border-radius:999px;font-size:9px;letter-spacing:.04em}.cleanup-boundary button[data-join="true"]{color:#cbb7e7;border-color:#55486b;background:#221d2d}.cleanup-boundary button[data-join="false"]{color:#8f92a4;background:#11131b}
+.cleanup-empty{padding:18px;border:1px dashed var(--line);border-radius:9px;text-align:center;color:var(--muted);font-size:11px}
+@media(max-width:720px){.cleanup-settings{grid-template-columns:1fr 1fr}.cleanup-settings button{grid-column:1/-1}}
+
+.wizard-link{border:1px solid var(--line);background:transparent;color:#c6c4cf;border-radius:7px;padding:8px 11px;cursor:pointer;font:inherit;text-decoration:none;white-space:nowrap}.wizard-link:hover{border-color:#4a4d61;color:#fff}

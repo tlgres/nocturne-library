@@ -1,0 +1,1006 @@
+/* Nocturne v0.28 — central theme tokens ---------------------------------- */
+:root,
+:root[data-theme="nocturn"] {
+  color-scheme: dark;
+  --theme-bg: #07070b;
+  --theme-bg-deep: #05050a;
+  --theme-surface: #15121b;
+  --theme-surface-2: #1a1620;
+  --theme-surface-glass: rgba(20,17,26,.78);
+  --theme-text: #e8e3ec;
+  --theme-text-soft: #c7c0ce;
+  --theme-muted: #918b9c;
+  --theme-faint: #6f6a78;
+  --theme-line: rgba(203,190,220,.12);
+  --theme-line-soft: rgba(203,190,220,.075);
+  --theme-accent: #b39acb;
+  --theme-accent-2: #8193ad;
+  --theme-accent-soft: rgba(145,105,181,.14);
+  --theme-glow: rgba(138,91,181,.16);
+  --theme-reader: #100c16;
+  --theme-reader-deep: #0c0a10;
+  --theme-shadow: rgba(0,0,0,.34);
+  --theme-paper: rgba(255,255,255,.018);
+}
+
+:root[data-theme="ivory"] {
+  color-scheme: light;
+/* =========================================================
+   IVORY THEME COLOR TOKENS
+   ---------------------------------------------------------
+   대략적인 계층:
+
+   bg / bg-deep          = 화면 바깥의 큰 배경
+   surface               = UI 패널, 카드 등의 표면
+   text                  = 글자
+   line                  = 경계선
+   accent                = 강조색
+   glow / shadow         = 빛과 그림자
+   reader                = 실제 독서 영역
+   paper                 = 종이 같은 반투명 overlay
+   ========================================================= */
+
+
+/* ─────────────────────────────────────
+   1. GLOBAL BACKGROUND
+   페이지 전체의 기본적인 바탕색
+   ───────────────────────────────────── */
+
+/* 가장 기본적인 페이지 배경.
+   Ivory 테마 전체의 '환경색'이라고 생각하면 됨.
+   밝게 → 전체적으로 화사함
+   어둡게 → 낡은 종이/베이지 느낌 강화 */
+--theme-bg: #d9cdb4;
+
+/* bg보다 한 단계 깊고 어두운 배경.
+   외곽부, 깊이감 있는 영역, 어두운 층 등에 사용.
+   bg와 차이를 크게 하면 공간의 층이 뚜렷해짐. */
+--theme-bg-deep: #c0b089;
+
+
+/* ─────────────────────────────────────
+   2. SURFACES
+   카드, 패널, 버튼처럼 '무언가 놓여 있는 면'
+   ───────────────────────────────────── */
+
+/* 일반적인 UI surface.
+   카드나 패널의 기본 바탕색. */
+--theme-surface: #e7ddc8;
+
+/* surface보다 한 단계 밝거나 떠 있는 표면.
+   중첩된 카드, 강조된 영역 등에 사용.
+   surface와 비슷하게 두면 UI가 평평하고 차분해짐. */
+--theme-surface-2: #efe6d3;
+
+/* 반투명 UI surface.
+   backdrop 위에 떠 있는 패널 등에 사용.
+   마지막 .88 = 불투명도 88%.
+   낮추면 뒤가 더 비쳐 보임. */
+--theme-surface-glass: rgba(231,221,200,.88);
+
+
+/* ─────────────────────────────────────
+   3. TEXT HIERARCHY
+   중요도 순서: text → soft → muted → faint
+   ───────────────────────────────────── */
+
+/* 가장 중요한 본문/제목 글자.
+   Ivory에서 이것이 사실상의 '잉크색'. */
+--theme-text: #37332b;
+
+/* 본문보다 살짝 부드러운 글자.
+   보조 설명이나 덜 강한 제목 등에 사용. */
+--theme-text-soft: #544d40;
+
+/* metadata, breadcrumb, 부가정보 등.
+   너무 연하게 하면 가독성이 급격히 나빠짐. */
+--theme-muted: #c4b498;
+
+/* 가장 희미한 글자.
+   번호, 비활성 정보, 장식적 label 등.
+   '안 보여도 큰일 안 나는 정보'에 가까움. */
+--theme-faint: #f2efe8;
+
+
+/* ─────────────────────────────────────
+   4. LINES / BORDERS
+   패널 경계, divider 등
+   ───────────────────────────────────── */
+
+/* 일반 경계선.
+   rgba의 마지막 .18이 opacity.
+   색을 바꾸기보다 .18을 .12~.25 사이에서
+   조정하는 것만으로도 인상이 꽤 달라짐. */
+--theme-line: rgba(86,71,48,.18);
+
+/* 더 희미한 경계선.
+   아주 약한 divider나 내부 구분선. */
+--theme-line-soft: rgba(86,71,48,.11);
+
+
+/* ─────────────────────────────────────
+   5. ACCENTS
+   선택됨 / 강조 / 장식 / progress 등의 색
+   ───────────────────────────────────── */
+
+/* 주 강조색.
+   현재 Ivory에서는 antique brown/ochre 계열.
+   버튼, 선택 상태, 중요한 장식 등에 널리 사용됨.
+   테마의 '성격'에 가장 큰 영향을 주는 변수 중 하나. */
+--theme-accent: #856950;
+
+/* 보조 강조색.
+   accent와 다른 종류의 상태를 구분할 때 사용.
+   현재는 약간 회청/녹회색이라
+   Ivory가 전부 갈색이 되는 것을 막아줌. */
+--theme-accent-2: #6f7f79;
+
+/* accent의 매우 옅은 버전.
+   선택된 항목의 배경, 은은한 highlight 등에 사용.
+   .12를 올리면 선택 영역이 더 뚜렷해짐. */
+--theme-accent-soft: rgba(139,105,73,.12);
+
+
+/* ─────────────────────────────────────
+   6. LIGHT / SHADOW
+   분위기를 만드는 효과
+   ───────────────────────────────────── */
+
+/* 독서등, radial glow 같은 빛.
+   RGB = 빛의 색
+   .23 = 빛의 세기.
+   .15 정도면 매우 은은,
+   .30 이상이면 꽤 명확하게 보임. */
+--theme-glow: rgba(205,160,82,.23);
+
+/* 카드/패널 등의 그림자.
+   opacity를 높이면 UI가 종이 위에 떠 보이고,
+   낮추면 평평하고 인쇄물 같은 느낌이 됨. */
+--theme-shadow: rgba(71,53,31,.16);
+
+
+/* ─────────────────────────────────────
+   7. READER
+   실제 강의를 읽는 핵심 독서면
+   ───────────────────────────────────── */
+
+/* Reader의 주 종이색.
+   Ivory에서 가장 직접적으로 체감되는 값 중 하나.
+   '책 종이 색깔'을 바꾸고 싶으면 우선 이것부터. */
+--theme-reader: #e0d0ad;
+
+/* Reader 안에서 더 깊거나 어두운 부분.
+   독서면의 깊이/gradient 등에 사용.
+   reader와 차이가 커질수록 종이의 음영이 강해짐. */
+--theme-reader-deep: #c1a978;
+
+
+/* ─────────────────────────────────────
+   8. PAPER OVERLAY
+   종이 같은 반투명 층
+   ───────────────────────────────────── */
+
+/* 흰색에 가까운 종이빛 overlay.
+   rgba(...,.30)의 .30이 핵심.
+   올리면 크림색 종이의 밝은 막이 강해지고,
+   내리면 아래의 reader/background 색이 더 드러남. */
+--theme-paper: rgba(255,250,235,.30);
+}
+
+:root[data-theme="slate"] {
+  color-scheme: dark;
+  --theme-bg: #12181c;
+  --theme-bg-deep: #0e1316;
+  --theme-surface: #1b2328;
+  --theme-surface-2: #222c32;
+  --theme-surface-glass: rgba(25,34,39,.82);
+  --theme-text: #e1e7e9;
+  --theme-text-soft: #bec9cd;
+  --theme-muted: #91a0a6;
+  --theme-faint: #68767c;
+  --theme-line: rgba(180,201,208,.13);
+  --theme-line-soft: rgba(180,201,208,.075);
+  --theme-accent: #7f9aa4;
+  --theme-accent-2: #7b889e;
+  --theme-accent-soft: rgba(111,145,156,.13);
+  --theme-glow: rgba(91,130,143,.16);
+  --theme-reader: #182025;
+  --theme-reader-deep: #11171a;
+  --theme-shadow: rgba(0,0,0,.30);
+  --theme-paper: rgba(218,232,236,.018);
+}
+
+
+
+
+
+/* Map legacy variables into the central palette. */
+:root[data-theme] {
+  --bg-0: var(--theme-bg);
+  --bg-1: var(--theme-bg-deep);
+  --bg-2: var(--theme-surface);
+  --reader-bg: var(--theme-reader);
+  --reader-bg-deep: var(--theme-reader-deep);
+  --panel: var(--theme-surface);
+  --panel-soft: var(--theme-surface-2);
+  --line: var(--theme-line);
+  --line-soft: var(--theme-line-soft);
+  --text: var(--theme-text);
+  --text-soft: var(--theme-text-soft);
+  --muted: var(--theme-muted);
+  --muted-2: var(--theme-faint);
+  --violet: var(--theme-accent);
+  --violet-soft: var(--theme-accent-soft);
+  --violet-glow: var(--theme-glow);
+  --blue: var(--theme-accent-2);
+  --blue-soft: color-mix(in srgb, var(--theme-accent-2) 13%, transparent);
+  --bg: var(--theme-bg);
+}
+
+html[data-theme] body { color: var(--theme-text); }
+html[data-theme] a { color: inherit; }
+
+/* Study --------------------------------------------------------------- */
+html[data-theme] body {
+  background: var(--theme-bg) !important;
+}
+html[data-theme] .ambient {
+  background:
+    radial-gradient(ellipse 58% 58% at 32% 38%, var(--theme-glow), transparent 68%),
+    radial-gradient(ellipse 42% 38% at 82% 70%, color-mix(in srgb,var(--theme-accent-2) 8%,transparent), transparent 72%),
+    linear-gradient(180deg,var(--theme-reader) 0%,var(--theme-bg) 62%,var(--theme-bg-deep) 100%) !important;
+}
+html[data-theme] .topbar { border-color: var(--theme-line-soft); }
+html[data-theme] .brand, html[data-theme] h1 { color: var(--theme-text); }
+html[data-theme] .crumbs, html[data-theme] .series-description, html[data-theme] .progress-meta { color: var(--theme-muted); }
+html[data-theme] .reader-settings,
+html[data-theme] .reader-tool-card,
+html[data-theme] .study-search-card,
+html[data-theme] .lecture-note-panel,
+html[data-theme] .library-navigator-panel {
+  background: color-mix(in srgb,var(--theme-surface) 94%,transparent) !important;
+  border-color: var(--theme-line) !important;
+  color: var(--theme-text) !important;
+}
+html[data-theme] .segmented,
+html[data-theme] .chrome-button,
+html[data-theme] .settings-reset,
+html[data-theme] .dialogue-controls button,
+html[data-theme] .section-nav button,
+html[data-theme] .lecture-nav button {
+  border-color: var(--theme-line) !important;
+  background: color-mix(in srgb,var(--theme-surface-2) 58%,transparent) !important;
+  color: var(--theme-muted) !important;
+}
+html[data-theme] .segmented button.is-active,
+html[data-theme] .chrome-button.active {
+  color: var(--theme-text) !important;
+  background: var(--theme-accent-soft) !important;
+  border-color: color-mix(in srgb,var(--theme-accent) 35%,transparent) !important;
+}
+html[data-theme] .reader {
+  color: var(--theme-text-soft);
+}
+html[data-theme] .section[data-type="normal"],
+html[data-theme] .section[data-type="fast"],
+html[data-theme] .section[data-type="focus"],
+html[data-theme] .section[data-type="stop"],
+html[data-theme] .section[data-type="side"] { color: var(--theme-text-soft); }
+html[data-theme] .dialogue-stage {
+  border-color: var(--theme-line-soft) !important;
+  background:
+    radial-gradient(ellipse 52% 50% at 50% 10%, var(--theme-accent-soft), transparent 72%),
+    linear-gradient(180deg,color-mix(in srgb,var(--theme-surface) 25%,transparent),color-mix(in srgb,var(--theme-bg) 10%,transparent)) !important;
+}
+html[data-theme] .dialogue-bubble {
+  border-color: var(--theme-line) !important;
+  background: color-mix(in srgb,var(--theme-surface-2) 68%,transparent) !important;
+  box-shadow: 0 10px 25px var(--theme-shadow) !important;
+}
+html[data-theme] .dialogue-text { color: var(--theme-text-soft) !important; }
+html[data-theme] .dialogue-narrator { color: var(--theme-muted) !important; border-color: var(--theme-line-soft) !important; }
+html[data-theme] .dialogue-narrator.dialogue-section-title { color: var(--theme-text) !important; }
+html[data-theme] .message-dock,
+html[data-theme] .quiz-card,
+html[data-theme] .cast-card { border-color: var(--theme-line) !important; background: color-mix(in srgb,var(--theme-surface) 92%,transparent) !important; }
+
+/* Front --------------------------------------------------------------- */
+html[data-theme] .front-header { color: var(--theme-text-soft); }
+html[data-theme] .wordmark, html[data-theme] .wordmark strong,
+html[data-theme] .category-focus h1,
+html[data-theme] .ring-item strong,
+html[data-theme] .portal-copy strong { color: var(--theme-text) !important; }
+html[data-theme] .category-description,
+html[data-theme] .category-en,
+html[data-theme] .series-card p,
+html[data-theme] .portal-copy em,
+html[data-theme] .lite-category-card p { color: var(--theme-muted) !important; }
+html[data-theme] .ring-item,
+html[data-theme] .series-card,
+html[data-theme] .portal-tile,
+html[data-theme] .lite-category-card,
+html[data-theme] .nav-panel-card,
+html[data-theme] .portal-panel-card {
+  border-color: var(--theme-line) !important;
+  background: color-mix(in srgb,var(--theme-surface) 86%,transparent) !important;
+  color: var(--theme-text) !important;
+  box-shadow: 0 20px 60px var(--theme-shadow) !important;
+}
+html[data-theme="ivory"] .star-canvas { opacity:.16 !important; filter:invert(1) sepia(.2); }
+html[data-theme="ivory"] .cosmic-haze { opacity:.35 !important; filter:blur(18px) sepia(.22); }
+html[data-theme="ivory"] .ring-item.is-focus { box-shadow:0 20px 55px rgba(107,80,46,.13),inset 0 0 30px rgba(255,248,225,.22) !important; }
+html[data-theme="slate"] .cosmic-haze { opacity:.42 !important; filter:blur(16px) saturate(.55); }
+
+/* Shelf / book / auxiliary ------------------------------------------- */
+html[data-theme] .shelf-header,
+html[data-theme] .book-header,
+html[data-theme] header { border-color:var(--theme-line) !important; }
+html[data-theme] .book-card,
+html[data-theme] .series-entry,
+html[data-theme] .aux-card {
+  border-color: var(--theme-line) !important;
+  background: color-mix(in srgb,var(--theme-surface) 88%,transparent) !important;
+  color: var(--theme-text) !important;
+}
+html[data-theme] .book-card-copy h2,
+html[data-theme] .book-copy h1,
+html[data-theme] .shelf-hero h1,
+html[data-theme] .aux-copy h1,
+html[data-theme] .aux-card h2 { color:var(--theme-text) !important; }
+html[data-theme] .book-card-copy p,
+html[data-theme] .description,
+html[data-theme] .prologue,
+html[data-theme] .shelf-hero #shelf-description,
+html[data-theme] .aux-copy p,
+html[data-theme] .aux-card p { color:var(--theme-muted) !important; }
+html[data-theme] .lecture-link { border-color:var(--theme-line-soft) !important; }
+html[data-theme] .cover,
+html[data-theme] .book-card-cover { border-color:var(--theme-line) !important; background:var(--theme-surface-2) !important; }
+html[data-theme] .shelf-stars,
+html[data-theme] .book-stars { opacity:var(--theme-star-opacity,.25) !important; }
+:root[data-theme="ivory"] { --theme-star-opacity:.08; }
+:root[data-theme="slate"] { --theme-star-opacity:.16; }
+:root[data-theme="nocturn"] { --theme-star-opacity:.35; }
+
+/* Ivory is intentionally paper-like rather than white. */
+html[data-theme="ivory"] body,
+html[data-theme="ivory"] .ambient {
+  background:
+    radial-gradient(ellipse 52% 50% at 31% 34%, rgba(224,183,103,.24), transparent 64%),
+    radial-gradient(ellipse 38% 44% at 78% 82%, rgba(142,119,81,.08), transparent 70%),
+    linear-gradient(180deg,#e7ddc8 0%,#ddd1b8 62%,#d4c6aa 100%) !important;
+}
+html[data-theme="ivory"] .md-link { color:#6f5946 !important; }
+html[data-theme="ivory"] code { color:#765c48 !important; }
+
+/* Slate is quiet, cool and low-chroma. */
+html[data-theme="slate"] body,
+html[data-theme="slate"] .ambient {
+  background:
+    radial-gradient(ellipse 52% 54% at 30% 36%, rgba(91,124,134,.14), transparent 68%),
+    linear-gradient(180deg,#1a2227 0%,#141b1f 55%,#0f1518 100%) !important;
+}
+
+/* Companion room: theme changes the room subtly; Window mode owns the sky. */
+html[data-theme="ivory"] .character-stage { filter:saturate(.85) sepia(.08); }
+html[data-theme="slate"] .character-stage { filter:saturate(.70) hue-rotate(-8deg); }
+
+/* Day window ---------------------------------------------------------- */
+body.window-day .night-window {
+  background:
+    radial-gradient(circle at 72% 22%, rgba(255,244,197,.78) 0 5%, rgba(255,229,151,.24) 6%, transparent 16%),
+    linear-gradient(180deg,#8fb7cf 0%,#b8ced6 42%,#d8d2bc 76%,#a9a28c 100%) !important;
+  box-shadow:
+    0 0 0 1.5px rgba(111,119,119,.42),
+    0 0 22px rgba(175,201,205,.18),
+    inset 0 0 34px rgba(255,248,217,.20),
+    inset 0 -28px 38px rgba(95,92,77,.08) !important;
+}
+body.window-day .night-window::after {
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.11),transparent 36%),
+    linear-gradient(180deg,transparent 62%,rgba(88,91,86,.05)) !important;
+}
+body.window-day .night-window .star,
+body.window-day .window-constellation { display:none !important; }
+
+/* =====================================================================
+   v0.28.1 · theme polish
+   Ivory is a material theme: walnut frame + faded paper reading surface.
+   Slate and Nocturn keep their existing identities while sharing the same
+   semantic contrast hierarchy.
+   ===================================================================== */
+
+/* Extra semantic material tokens. */
+:root[data-theme="nocturn"] {
+  --theme-frame: #09070d;
+  --theme-frame-2: #130f18;
+  --theme-paper-solid: #100c16;
+  --theme-paper-2: #15101c;
+  --theme-title: #eee8f2;
+  --theme-subtitle: #bdb4c7;
+  --theme-ui-text: #9b93a5;
+  --theme-constellation: #bba4d1;
+  --theme-constellation-star: #edf3f9;
+  --theme-constellation-halo: rgba(171,132,205,.14);
+}
+:root[data-theme="ivory"] {
+  --theme-bg: #c1ad84;
+  --theme-bg-deep: #cdbf9f;
+  --theme-frame: #49331f;
+  --theme-frame-2: #654a31;
+  --theme-surface: #e9dfc9;
+  --theme-surface-2: #dfd1b7;
+  --theme-surface-glass: rgba(239,229,207,.94);
+  --theme-text: #33281c;
+  --theme-text-soft: #403224;
+  --theme-muted: #6f604b;
+  --theme-faint: #8a7960;
+  --theme-line: rgba(83,58,34,.22);
+  --theme-line-soft: rgba(83,58,34,.13);
+  --theme-accent: #8f6c3f;
+  --theme-accent-2: #667872;
+  --theme-accent-soft: rgba(139,101,57,.12);
+  --theme-glow: rgba(217,174,96,.15);
+  --theme-reader: #dfd3b9;
+  --theme-reader-deep: #e5d8bd;
+  --theme-paper-solid: #f1e7d0;
+  --theme-paper-2: #e8dbc0;
+  --theme-title: #2f2418;
+  --theme-subtitle: #554431;
+  --theme-ui-text: #6d5d48;
+  --theme-shadow: rgba(49,31,17,.23);
+  --theme-paper: rgba(255,250,236,.50);
+  --theme-constellation: #826a50;
+  --theme-constellation-star: #6e5942;
+  --theme-constellation-halo: rgba(125,94,57,.08);
+}
+:root[data-theme="slate"] {
+  --theme-frame: #0c1114;
+  --theme-frame-2: #151d21;
+  --theme-paper-solid: #182126;
+  --theme-paper-2: #202b31;
+  --theme-title: #e7ecee;
+  --theme-subtitle: #bac6ca;
+  --theme-ui-text: #94a3a9;
+  --theme-constellation: #8ca8b2;
+  --theme-constellation-star: #d8e4e8;
+  --theme-constellation-halo: rgba(114,157,171,.12);
+}
+
+/* Global hierarchy: prevent old hard-coded cool greys from washing out on Ivory. */
+html[data-theme] .compact-lecture > strong,
+html[data-theme] #lecture-title,
+html[data-theme] .lite-intro h1,
+html[data-theme] .lite-category-card strong,
+html[data-theme] .lite-section-heading strong,
+html[data-theme] .lite-recent-list strong,
+html[data-theme] .portal-library-intro strong,
+html[data-theme] .portal-panel-card h2,
+html[data-theme] .portal-panel-content .manifesto p:last-child {
+  color: var(--theme-title) !important;
+}
+html[data-theme] .compact-lecture > span,
+html[data-theme] .lite-intro p,
+html[data-theme] .lite-category-card em,
+html[data-theme] .lite-category-card > b,
+html[data-theme] .lite-category-card > small,
+html[data-theme] .lite-section-heading span,
+html[data-theme] .lite-recent-list span,
+html[data-theme] .lite-recent-list em,
+html[data-theme] .lite-portals button span,
+html[data-theme] .portal-library-intro span,
+html[data-theme] .panel-pager,
+html[data-theme] .result-row small,
+html[data-theme] .result-row span,
+html[data-theme] .category-mini small,
+html[data-theme] .micro,
+html[data-theme] .ring-kicker {
+  color: var(--theme-muted) !important;
+}
+html[data-theme] .lite-portals button,
+html[data-theme] .front-mode-switch button,
+html[data-theme] .plain-nav button,
+html[data-theme] .portal-close {
+  color: var(--theme-ui-text) !important;
+}
+html[data-theme] .front-mode-switch,
+html[data-theme] .lite-category-card,
+html[data-theme] .lite-section-heading,
+html[data-theme] .lite-recent-list > a,
+html[data-theme] .lite-portals button {
+  border-color: var(--theme-line) !important;
+}
+html[data-theme] .front-mode-switch {
+  background: color-mix(in srgb,var(--theme-surface) 28%,transparent) !important;
+}
+html[data-theme] .front-mode-switch button.active {
+  color: var(--theme-title) !important;
+  background: var(--theme-accent-soft) !important;
+}
+html[data-theme] .lite-category-card,
+html[data-theme] .lite-portals button {
+  background: color-mix(in srgb,var(--theme-surface) 58%,transparent) !important;
+}
+html[data-theme] .lite-category-card:hover,
+html[data-theme] .lite-portals button:hover {
+  border-color: color-mix(in srgb,var(--theme-accent) 38%,transparent) !important;
+  background: color-mix(in srgb,var(--theme-surface-2) 72%,transparent) !important;
+}
+html[data-theme] .lite-recent-list > a:hover strong { color:var(--theme-accent) !important; }
+
+/* Study shell -------------------------------------------------------- */
+html[data-theme] .study-grid {
+  border-color: var(--theme-line) !important;
+  box-shadow: 0 28px 90px var(--theme-shadow), inset 0 1px color-mix(in srgb,var(--theme-text) 3%,transparent) !important;
+}
+html[data-theme] .section-body,
+html[data-theme] .section-body p,
+html[data-theme] .section-body li,
+html[data-theme] .section-body blockquote {
+  color: var(--theme-text-soft) !important;
+}
+html[data-theme] .section-body strong { color:var(--theme-title) !important; }
+html[data-theme] .section-body em { color:var(--theme-subtitle) !important; }
+html[data-theme] .compact-lecture > strong { font-weight:650; }
+
+/* Ivory: walnut perimeter, paper reading field. */
+html[data-theme="ivory"] body.study-page {
+  background:
+    radial-gradient(ellipse 70% 72% at 28% 18%, rgba(151,108,62,.19), transparent 68%),
+    repeating-linear-gradient(91deg, transparent 0 150px, rgba(255,255,255,.018) 151px, transparent 152px),
+    repeating-linear-gradient(179deg, transparent 0 76px, rgba(30,18,8,.035) 77px, transparent 78px),
+    linear-gradient(180deg,#5b422b 0%,#4a3423 50%,#39281c 100%) !important;
+}
+html[data-theme="ivory"] .ambient {
+  background:
+    radial-gradient(ellipse 58% 62% at 33% 37%, rgba(239,205,139,.12), transparent 70%),
+    linear-gradient(180deg,rgba(91,65,43,.72),rgba(59,41,28,.84)) !important;
+}
+html[data-theme="ivory"] .ambient::before { opacity:.10; }
+html[data-theme="ivory"] .ambient::after {
+  background:linear-gradient(90deg,rgba(38,24,14,.16),transparent 12%,transparent 88%,rgba(31,19,11,.22)) !important;
+}
+html[data-theme="ivory"] .topbar {
+  color:#eadfc9;
+  border-color:rgba(239,218,179,.16) !important;
+}
+html[data-theme="ivory"] .topbar .brand,
+html[data-theme="ivory"] .topbar .crumbs,
+html[data-theme="ivory"] .topbar .compact-lecture > span,
+html[data-theme="ivory"] .topbar .compact-lecture > strong {
+  color:#eadfc9 !important;
+}
+html[data-theme="ivory"] .topbar .crumbs { color:#cbbca3 !important; }
+html[data-theme="ivory"] .study-grid {
+  background:
+    linear-gradient(90deg, rgba(47,31,19,.32) 0 10px, transparent 10px calc(100% - 10px), rgba(47,31,19,.25) calc(100% - 10px)),
+    linear-gradient(180deg,#efe4cc 0%,#eadfc7 58%,#e4d6ba 100%) !important;
+  border-color:rgba(73,49,28,.36) !important;
+  box-shadow:0 30px 85px rgba(30,18,9,.30), inset 0 0 0 1px rgba(255,248,229,.34) !important;
+}
+html[data-theme="ivory"] .study-column {
+  background:
+    radial-gradient(ellipse 68% 74% at 34% 34%, rgba(255,250,235,.36), transparent 68%),
+    linear-gradient(180deg,var(--theme-paper-solid),var(--theme-paper-2)) !important;
+}
+html[data-theme="ivory"] .study-column::before {
+  background:
+    repeating-linear-gradient(0deg,rgba(83,58,34,.010) 0 1px,transparent 1px 5px),
+    radial-gradient(ellipse 72% 52% at 31% 16%,rgba(255,255,255,.20),transparent 74%) !important;
+}
+html[data-theme="ivory"] .reader::before {
+  background:radial-gradient(ellipse 70% 76% at 34% 40%,rgba(255,251,240,.32),rgba(229,202,153,.05) 50%,transparent 78%) !important;
+}
+html[data-theme="ivory"] .reader { color:var(--theme-text-soft) !important; }
+html[data-theme="ivory"] .section-body { text-shadow:0 1px rgba(255,255,255,.18); }
+html[data-theme="ivory"] .dialogue-stage {
+  background:linear-gradient(180deg,rgba(224,210,182,.48),rgba(238,228,207,.56)) !important;
+  border-color:rgba(82,59,35,.18) !important;
+}
+html[data-theme="ivory"] .dialogue-bubble,
+html[data-theme="ivory"] .quiz-card,
+html[data-theme="ivory"] .cast-card,
+html[data-theme="ivory"] .message-dock {
+  background:rgba(224,211,185,.72) !important;
+  border-color:rgba(83,58,34,.19) !important;
+  box-shadow:0 10px 24px rgba(67,45,25,.10) !important;
+}
+html[data-theme="ivory"] .dialogue-text,
+html[data-theme="ivory"] .quiz-question,
+html[data-theme="ivory"] .cast-content,
+html[data-theme="ivory"] .message-chat-text { color:#3c2e20 !important; }
+html[data-theme="ivory"] .dialogue-narrator { color:#75624a !important; }
+html[data-theme="ivory"] .dialogue-narrator.dialogue-section-title { color:#342719 !important; }
+html[data-theme="ivory"] .progress::before { background:rgba(73,49,28,.16) !important; }
+html[data-theme="ivory"] .progress::after {
+  background:linear-gradient(90deg,#7c6042,#a27b4c 72%,#b79461) !important;
+  box-shadow:none !important;
+}
+html[data-theme="ivory"] .progress button::before,
+html[data-theme="ivory"] .progress button[data-type="focus"]::before,
+html[data-theme="ivory"] .progress button[data-type="stop"]::before {
+  background:#e1d2b5 !important;
+  box-shadow:0 0 0 3px #efe5cf !important;
+  border-color:rgba(87,61,35,.22) !important;
+}
+html[data-theme="ivory"] .progress button:not([data-type="focus"]):not([data-type="stop"]).active::before { background:#7f6244 !important; }
+html[data-theme="ivory"] .progress button.active::before { box-shadow:0 0 0 3px #efe5cf,0 0 0 1px rgba(80,54,31,.18) !important; }
+html[data-theme="ivory"] .reader-settings,
+html[data-theme="ivory"] .reader-tool-card,
+html[data-theme="ivory"] .study-search-card,
+html[data-theme="ivory"] .lecture-note-panel,
+html[data-theme="ivory"] .library-navigator-panel {
+  background:rgba(239,229,207,.975) !important;
+  border-color:rgba(83,58,34,.22) !important;
+  box-shadow:0 18px 50px rgba(42,28,16,.18) !important;
+}
+
+/* Full front constellation: theme-aware, visible on bright Ivory. */
+html[data-theme] .constellation-host {
+  color:var(--theme-constellation) !important;
+}
+html[data-theme] .constellation-host .constellation-lines {
+  stroke:currentColor !important;
+}
+html[data-theme] .constellation-host .star {
+  fill:var(--theme-constellation-star) !important;
+}
+html[data-theme] .constellation-host .halo {
+  fill:var(--theme-constellation-halo) !important;
+}
+html[data-theme="ivory"] .constellation-host {
+  opacity:.80 !important;
+  filter:none !important;
+}
+html[data-theme="ivory"] .constellation-host.is-visible { opacity:.88 !important; }
+html[data-theme="ivory"] .constellation-host .constellation-lines { opacity:.34 !important; stroke-width:1.45 !important; }
+html[data-theme="ivory"] .constellation-host .star { opacity:.56 !important; }
+html[data-theme="ivory"] .constellation-host .star.major { opacity:.86 !important; filter:none !important; }
+html[data-theme="ivory"] .constellation-host .halo { opacity:.08 !important; }
+html[data-theme="ivory"] .star-canvas { opacity:.09 !important; filter:sepia(.55) saturate(.50) contrast(1.2) !important; }
+html[data-theme="ivory"] .near-stars i {
+  background:#6f5b45 !important;
+  box-shadow:none !important;
+  opacity:calc(var(--a) * .48) !important;
+}
+html[data-theme="ivory"] .cosmic-haze {
+  opacity:.12 !important;
+  filter:blur(20px) sepia(.45) saturate(.55) !important;
+}
+html[data-theme="ivory"] .book-satellite::before { opacity:.16 !important; }
+html[data-theme="ivory"] .book-satellite span {
+  background:rgba(70,48,28,.90) !important;
+  color:#efe4ce !important;
+  border-color:rgba(239,222,188,.12) !important;
+}
+
+/* Ivory front surfaces are parchment; avoid the old pale-blue washed text. */
+html[data-theme="ivory"] .front-header,
+html[data-theme="ivory"][data-front-mode="lite"] .front-header {
+  background:rgba(229,216,188,.72) !important;
+  border-bottom-color:rgba(81,58,35,.16) !important;
+}
+html[data-theme="ivory"] .lite-home,
+html[data-theme="ivory"] .front-layout { color:var(--theme-text) !important; }
+html[data-theme="ivory"] .lite-category-card {
+  background:rgba(239,229,207,.72) !important;
+  border-color:rgba(83,58,34,.18) !important;
+  box-shadow:0 8px 22px rgba(68,47,28,.06) !important;
+}
+html[data-theme="ivory"] .lite-category-card:hover { background:rgba(245,236,216,.88) !important; }
+html[data-theme="ivory"] .lite-portals button { background:rgba(239,229,207,.44) !important; }
+html[data-theme="ivory"] .category-en,
+html[data-theme="ivory"] .category-description,
+html[data-theme="ivory"] .category-stats,
+html[data-theme="ivory"] .ring-item em { color:var(--theme-muted) !important; }
+html[data-theme="ivory"] .ring-arrow {
+  background:rgba(232,219,192,.78) !important;
+  border-color:rgba(84,59,35,.18) !important;
+  color:#57442f !important;
+}
+html[data-theme="ivory"] .ring-dot { border-color:rgba(91,63,38,.28) !important; }
+html[data-theme="ivory"] .ring-dot.active { background:#8f6c3f !important; box-shadow:none !important; }
+
+/* Slate: slightly more readable than the first pass, without becoming blue. */
+html[data-theme="slate"] .study-grid {
+  background:
+    radial-gradient(ellipse 68% 76% at 31% 39%,rgba(91,126,137,.115),transparent 72%),
+    linear-gradient(180deg,#1b2429 0%,#161e22 58%,#11171a 100%) !important;
+}
+html[data-theme="slate"] .study-column {
+  background:linear-gradient(180deg,#1c252a,#151d21) !important;
+}
+html[data-theme="slate"] .lite-category-card { background:rgba(27,35,40,.72) !important; }
+
+
+/* =====================================================================
+   v0.29 · final reader/theme polish
+   ===================================================================== */
+html[data-theme="ivory"] .compact-brand,
+html[data-theme="ivory"] #category-name,
+html[data-theme="ivory"] #series-name,
+html[data-theme="ivory"] .compact-dot,
+html[data-theme="ivory"] .sep{color:#ccbda9!important}
+html[data-theme="ivory"] #lecture-title{color:#d2c1b0!important}
+html[data-theme="ivory"] #lecture-index{color:#d4c6b6!important}
+html[data-theme="ivory"] .chapter{
+  color:#3a2b1d!important;border-color:rgba(111,78,43,.17)!important;
+  background:linear-gradient(90deg,rgba(142,103,60,.13),rgba(169,137,92,.055) 62%,transparent 100%)!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.28)!important;
+}
+html[data-theme="ivory"] .chapter::before{color:#9b7445!important;text-shadow:none!important}
+html[data-theme="ivory"] .chapter::after{background:linear-gradient(90deg,rgba(139,98,54,.35),rgba(139,98,54,.08),transparent 86%)!important}
+html[data-theme="ivory"] .section-body strong{color:#2e2115!important}
+html[data-theme="ivory"] .section-body em{color:#70583e!important}
+html[data-theme="ivory"] .section[data-type="fast"] .section-body,
+html[data-theme="ivory"] .section[data-type="side"] .section-body{color:#685947!important}
+html[data-theme="ivory"] .section[data-type="focus"] .section-body,
+html[data-theme="ivory"] .section[data-type="stop"] .section-body{color:#3f3022!important}
+html[data-theme="ivory"] .dialogue-narrator.dialogue-section-title{color:#3a2a1c!important}
+html[data-theme="ivory"] .dialogue-title-mark{color:#9b7445!important}
+
+/* Day mode should feel like daylight entering the room, not a night room with a blue window. */
+body.window-day .character-stage{
+  filter:saturate(.82) brightness(1.18)!important;
+  background:linear-gradient(180deg,#34373a 0%,#2b2c2c 58%,#44392e 100%)!important;
+}
+body.window-day .character-stage::before{
+  opacity:.28!important;
+  background:radial-gradient(ellipse 70% 72% at 74% 19%,rgba(255,238,190,.25),transparent 62%)!important;
+}
+body.window-day .character-stage::after{opacity:.12!important}
+body.window-day .wood-floor{opacity:.9!important;filter:brightness(1.16) saturate(.82)!important}
+body.window-day .night-window{filter:brightness(1.08) saturate(.88)!important}
+body.window-day .stage-status{opacity:.62!important}
+body.window-day .character-layer{filter:brightness(1.08) saturate(.9)!important}
+
+/* Ivory drawer deliberately belongs to the walnut outer frame, not the paper. */
+html[data-theme="ivory"] .library-navigator-panel,
+html[data-theme="ivory"] .library-edge-toggle{
+  --theme-text:#c0a372;--theme-text-soft:#a08458;--theme-muted:#97703b;--theme-faint:#68471e;--theme-ui-text:#3a3328;
+  --theme-accent:#a57d44;--theme-paper-solid:#e2ceab;
+}
+body.window-day .room-vignette{
+  opacity:.34!important;
+  background:
+    linear-gradient(90deg,rgba(20,18,14,.035),transparent 24%,transparent 84%,rgba(20,18,14,.04)),
+    radial-gradient(ellipse 72% 64% at 56% 25%,rgba(255,239,194,.18),transparent 70%)!important;
+}
+body.window-day .stage-message,
+body.window-day .stage-video-shell{box-shadow:0 14px 36px rgba(0,0,0,.22)!important}
+
+/* =====================================================================
+   v0.29.1 · final Ivory hard-coded color cleanup
+   These overrides exist only because several legacy page styles still keep
+   literal dark-theme colors in book.css / shelf.css / front.css / styles.css.
+   Nocturn and Slate are intentionally untouched.
+   ===================================================================== */
+
+/* Book TOC -------------------------------------------------------------
+   Legacy book.css uses cool blue-grey literals (#768b9d etc.).
+   On Ivory, pull the whole TOC hierarchy back into dark brown ink. */
+html[data-theme="ivory"] .toc-head span,
+html[data-theme="ivory"] .lecture-link small,
+html[data-theme="ivory"] .lecture-link span,
+html[data-theme="ivory"] .lecture-link .lecture-read,
+html[data-theme="ivory"] .lecture-link .lecture-date,
+html[data-theme="ivory"] .lecture-link .lecture-time {
+  color:#65523d !important;
+}
+html[data-theme="ivory"] .lecture-link strong {
+  color:#33281c !important;
+}
+html[data-theme="ivory"] .lecture-link .lecture-time {
+  border-color:rgba(83,58,34,.22) !important;
+  background:rgba(255,250,236,.18) !important;
+}
+
+/* Shelf top bar --------------------------------------------------------
+   shelf.css historically pins this to rgba(7,9,20,.72), which is correct
+   for dark themes but becomes a black stripe in Ivory. */
+html[data-theme="ivory"] .shelf-header {
+  background:rgba(231,221,200,.92) !important;
+  border-bottom-color:rgba(83,58,34,.18) !important;
+  color:#3b3024 !important;
+  box-shadow:0 8px 28px rgba(65,43,24,.06) !important;
+}
+html[data-theme="ivory"] .shelf-header .back {
+  color:#594936 !important;
+}
+html[data-theme="ivory"] .shelf-header nav a,
+html[data-theme="ivory"] .shelf-header nav button {
+  color:#74614a !important;
+}
+html[data-theme="ivory"] .shelf-header nav a:hover,
+html[data-theme="ivory"] .shelf-header nav button:hover {
+  color:#3b3024 !important;
+}
+
+/* Front portal text ----------------------------------------------------
+   front.css keeps #c7d3dd for the portal body.  That pale blue-grey only
+   works over the original dark portal panel. */
+html[data-theme="ivory"] .portal-panel-content {
+  color:#493b2c !important;
+}
+html[data-theme="ivory"] .portal-panel-content .manifesto,
+html[data-theme="ivory"] .portal-series {
+  border-color:rgba(83,58,34,.15) !important;
+}
+html[data-theme="ivory"] .portal-about-meta,
+html[data-theme="ivory"] .portal-series span {
+  color:#70604d !important;
+}
+html[data-theme="ivory"] .portal-panel-content .manifesto p:last-child {
+  color:#2f2418 !important;
+}
+
+/* CAST / Message -------------------------------------------------------
+   Ivory gets two quiet material colors rather than dark translucent bubbles:
+   MUTE = pale sage (wood / leaf), ED = warm rose-beige. */
+html[data-theme="ivory"] .message-chat-row.from-mute .message-chat-bubble {
+  background:rgba(215,222,190,.90) !important;
+  border-color:rgba(116,128,78,.28) !important;
+  box-shadow:0 7px 18px rgba(65,50,31,.09) !important;
+}
+html[data-theme="ivory"] .message-chat-row.from-ed .message-chat-bubble {
+  background:rgba(225,207,194,.91) !important;
+  border-color:rgba(151,111,91,.24) !important;
+  box-shadow:0 7px 18px rgba(65,50,31,.09) !important;
+}
+html[data-theme="ivory"] .message-chat-row.from-mute .message-chat-name {
+  color:#687348 !important;
+}
+html[data-theme="ivory"] .message-chat-row.from-ed .message-chat-name {
+  color:#8b6555 !important;
+}
+html[data-theme="ivory"] .message-chat-row .message-chat-text {
+  color:#3b3025 !important;
+}
+
+/* The same palette in full Companion/CAST mode. */
+html[data-theme="ivory"] .cast-bubble[data-speaker="MUTE"] {
+  background:linear-gradient(145deg,rgba(215,222,190,.94),rgba(202,211,174,.94)) !important;
+  border-color:rgba(116,128,78,.28) !important;
+}
+html[data-theme="ivory"] .cast-bubble[data-speaker="ED"] {
+  background:linear-gradient(145deg,rgba(225,207,194,.95),rgba(214,193,181,.95)) !important;
+  border-color:rgba(151,111,91,.24) !important;
+}
+html[data-theme="ivory"] .cast-bubble[data-speaker="MUTE"]::after {
+  background:rgba(207,216,181,.96) !important;
+  border-color:rgba(116,128,78,.20) !important;
+}
+html[data-theme="ivory"] .cast-bubble[data-speaker="ED"]::after {
+  background:rgba(218,198,186,.96) !important;
+  border-color:rgba(151,111,91,.18) !important;
+}
+html[data-theme="ivory"] .cast-bubble[data-speaker="MUTE"] .cast-bubble-speaker {
+  color:#687348 !important;
+}
+html[data-theme="ivory"] .cast-bubble[data-speaker="ED"] .cast-bubble-speaker {
+  color:#8b6555 !important;
+}
+html[data-theme="ivory"] .cast-bubble .cast-bubble-line {
+  color:#3b3025 !important;
+}
+
+/* =====================================================================
+   v0.29.2 · Ivory legacy interaction cleanup
+   Final overrides for a few dark-theme literal colors that still live in
+   styles.css.  Nocturn / Slate are intentionally unchanged.
+   ===================================================================== */
+
+/* FOCUS block: replace the old violet right-edge atmosphere with warm umber. */
+html[data-theme="ivory"] .section[data-type="focus"] {
+  border-right-color: rgba(111,78,43,.16) !important;
+  background: radial-gradient(
+    ellipse 76% 74% at 108% 48%,
+    rgba(145,104,58,.14),
+    rgba(103,73,42,.035) 48%,
+    transparent 76%
+  ) !important;
+  box-shadow: inset -28px 0 46px rgba(83,58,34,.035) !important;
+}
+
+/* Quiz/message chrome: old lavender literals become quiet brown ink. */
+html[data-theme="ivory"] .message-dock[data-kind="quiz"] .message-dock-status {
+  color:#5d4934 !important;
+  text-shadow:none !important;
+}
+html[data-theme="ivory"] .message-quiz-person strong {
+  color:#3c2f22 !important;
+}
+html[data-theme="ivory"] .message-quiz-person small {
+  color:#80694e !important;
+}
+html[data-theme="ivory"] .quiz-choice,
+html[data-theme="ivory"] .recall-reveal,
+html[data-theme="ivory"] .recall-self button {
+  border-color:rgba(83,58,34,.18) !important;
+  background:rgba(255,250,236,.24) !important;
+  color:#3f3225 !important;
+}
+html[data-theme="ivory"] .quiz-choice > span {
+  color:#86653e !important;
+}
+html[data-theme="ivory"] .quiz-choice:hover,
+html[data-theme="ivory"] .recall-reveal:hover,
+html[data-theme="ivory"] .recall-self button:hover {
+  background:rgba(145,104,58,.10) !important;
+  border-color:rgba(111,78,43,.28) !important;
+}
+
+/* CAST dock labels/toggle: remove the remaining cyan chrome on Ivory. */
+html[data-theme="ivory"] .message-dock[data-kind="cast"] .message-dock-status {
+  color:#5d4934 !important;
+  text-shadow:none !important;
+}
+html[data-theme="ivory"] .message-dock[data-kind="cast"] .message-dock-toggle {
+  border-color:rgba(83,58,34,.20) !important;
+  color:#594531 !important;
+  background:rgba(145,104,58,.075) !important;
+}
+
+/* =====================================================================
+   v0.29.3 · Ivory interaction/state final cleanup
+   Remaining light-theme overrides for recall, quiz state, companion quiz
+   frame, and day-mode active-speaker exposure. Nocturn/Slate unchanged.
+   ===================================================================== */
+
+/* Recall answer: old lavender ink -> parchment + dark umber. */
+html[data-theme="ivory"] .recall-answer {
+  border-left-color: rgba(111,78,43,.34) !important;
+  color: #3f3022 !important;
+  background: rgba(255,250,236,.30) !important;
+}
+
+/* Ivory interaction state must beat the generic !important button surface. */
+html[data-theme="ivory"] .quiz-choice.selected,
+html[data-theme="ivory"] .recall-self button.selected {
+  background: rgba(126,91,52,.18) !important;
+  border-color: rgba(111,78,43,.34) !important;
+  color: #33261a !important;
+  box-shadow: inset 0 0 0 1px rgba(111,78,43,.055) !important;
+}
+
+/* Keep answer semantics readable after selection. */
+html[data-theme="ivory"] .quiz-choice.correct {
+  background: rgba(173,188,139,.28) !important;
+  border-color: rgba(104,125,72,.34) !important;
+  color: #334024 !important;
+}
+html[data-theme="ivory"] .quiz-choice.wrong {
+  background: rgba(190,147,132,.24) !important;
+  border-color: rgba(139,91,74,.30) !important;
+  color: #56372d !important;
+}
+
+/* Full Companion QUIZ outer tray: walnut frame instead of blue/violet chrome. */
+html[data-theme="ivory"] .character-stage.has-quiz .quiz-message {
+  border-color: rgba(111,78,43,.34) !important;
+  background: linear-gradient(180deg, rgba(105,78,53,.94), rgba(77,55,37,.95)) !important;
+  box-shadow: 0 18px 40px rgba(39,25,14,.26), inset 0 1px rgba(255,239,207,.10) !important;
+}
+html[data-theme="ivory"] .character-stage.has-quiz .quiz-message .quiz-card {
+  background: rgba(232,219,193,.96) !important;
+  border-color: rgba(83,58,34,.20) !important;
+}
+
+/* Day mode: the room may brighten, but active characters should not blow out.
+   The stage already carries daylight brightness, so character layers themselves
+   stay near neutral. Active/listener distinction comes mostly from opacity. */
+body.window-day .character-layer {
+  filter: saturate(.90) brightness(.98) !important;
+}
+body.window-day .character-layer.is-active-speaker {
+  filter: saturate(.92) brightness(.94) !important;
+  opacity: 1 !important;
+}
+body.window-day .character-layer.is-listener {
+  filter: saturate(.82) brightness(.88) !important;
+  opacity: .64 !important;
+}
+body.window-day .character-stage.has-quiz .character-layer.is-listener {
+  opacity: .58 !important;
+}

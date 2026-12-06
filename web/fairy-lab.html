@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko" data-theme="slate">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fairy Speech Lab · 해체된 의미의 서재</title>
+  <link rel="stylesheet" href="theme.css?v=0.30">
+  <link rel="stylesheet" href="fairy-lab.css?v=0.30">
+</head>
+<body>
+  <main class="lab-shell">
+    <header class="lab-head">
+      <div>
+        <div class="eyebrow">NOCTURN EXPERIMENT</div>
+        <h1>Fairy Speech Lab</h1>
+        <p>짧은 단음절 음원을 hash로 조합해, 의미 없는 작은 언어처럼 문장을 읽습니다.</p>
+      </div>
+      <a class="back" href="index.html">← Library</a>
+    </header>
+
+    <section class="card sentence-card">
+      <label for="sentence">문장</label>
+      <textarea id="sentence" rows="3">캐릭터 스피치 이펙트를 구현하자.</textarea>
+      <div class="play-row">
+        <button id="playBtn" class="primary">▶ 요정어 재생</button>
+        <button id="stopBtn">■ 정지</button>
+        <span id="status" class="status">index를 읽는 중…</span>
+      </div>
+      <div id="sequence" class="sequence"></div>
+    </section>
+
+    <section class="card controls-card">
+      <div class="section-title"><div><span class="eyebrow">VOICE SHAPE</span><h2>발화 조절</h2></div><button id="resetControls">기본값</button></div>
+      <div class="controls-grid">
+        <label>몇 글자마다 한 음 <output id="densityOut"></output><input id="density" type="range" min="1" max="4" step="1" value="2"></label>
+        <label>재생 속도 <output id="speedOut"></output><input id="speed" type="range" min="0.70" max="1.55" step="0.05" value="1.10"></label>
+        <label>기본 pitch <output id="pitchOut"></output><input id="pitch" type="range" min="0.75" max="1.35" step="0.01" value="1.05"></label>
+        <label>pitch 흔들림 <output id="spreadOut"></output><input id="spread" type="range" min="0" max="7" step="1" value="3"></label>
+        <label>한 음 최대 길이 <output id="durationOut"></output><input id="duration" type="range" min="60" max="320" step="10" value="150"></label>
+        <label>음 사이 간격 <output id="gapOut"></output><input id="gap" type="range" min="0" max="120" step="5" value="35"></label>
+        <label>앞부분 잘라내기 <output id="trimOut"></output><input id="trim" type="range" min="0" max="180" step="5" value="0"></label>
+      </div>
+      <p class="hint">UTAU 샘플에 앞 silence가 있으면 ‘앞부분 잘라내기’를 조금 올리면 됩니다. 마침표·물음표·쉼표는 자동으로 pause를 만듭니다.</p>
+    </section>
+
+    <section class="card bank-card">
+      <div class="section-title">
+        <div><span class="eyebrow">PHONEME BANK</span><h2>음원 고르기</h2><p><b id="selectedCount">0</b> / <span id="totalCount">0</span> 선택</p></div>
+        <div class="bank-actions">
+          <button id="selectAll">전체</button>
+          <button id="selectNone">해제</button>
+          <button id="selectRandom">랜덤 16</button>
+          <label class="file-add">+ 로컬 음원 <input id="localFiles" type="file" accept="audio/*,.wav,.mp3,.ogg,.m4a,.aac" multiple></label>
+        </div>
+      </div>
+      <input id="filter" class="filter" placeholder="파일명 필터…">
+      <div id="sampleGrid" class="sample-grid"></div>
+      <p class="hint">chip을 클릭하면 bank 포함/제외, ▶를 누르면 해당 음원만 들어볼 수 있습니다. 선택 상태는 이 브라우저에 저장됩니다.</p>
+    </section>
+  </main>
+  <script src="fairy-lab.js?v=0.30"></script>
+</body>
+</html>

@@ -80,6 +80,26 @@
     {
       "path": "content/religion/hifuu",
       "meta": "content/religion/hifuu/meta.json"
+    },
+    {
+      "path": "content/religion/revelation",
+      "meta": "content/religion/revelation/meta.json"
+    },
+    {
+      "path": "content/science/science-and-religion",
+      "meta": "content/science/science-and-religion/meta.json"
+    },
+    {
+      "path": "content/philosophy/low-resolution-language",
+      "meta": "content/philosophy/low-resolution-language/meta.json"
+    },
+    {
+      "path": "content/history/pacific-war",
+      "meta": "content/history/pacific-war/meta.json"
+    },
+    {
+      "path": "content/math-cs/temple-of-bits",
+      "meta": "content/math-cs/temple-of-bits/meta.json"
     }
   ]
 }

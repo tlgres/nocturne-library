@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "revelation",
+  "title": "일곱 번째 침묵 : 요한계시록과 종말의 미학",
+  "category": "religion",
+  "description": "",
+  "language": "ko",
+  "status": "ongoing",
+  "createdAt": "2026-12-04",
+  "updatedAt": "2026-12-04",
+  "lectures": [
+    {
+      "id": "01",
+      "file": "01.md",
+      "title": "1강. 밧모섬에서 세계의 끝을 보다",
+      "createdAt": "2026-12-04",
+      "updatedAt": "2026-12-04",
+      "publish": "public",
+      "characters": 23563,
+      "readMinutes": 43
+    },
+    {
+      "id": "02",
+      "file": "02.md",
+      "title": "2강. 장막 너머의 세계 — 묵시문학의 계보",
+      "createdAt": "2026-12-04",
+      "updatedAt": "2026-12-04",
+      "publish": "public",
+      "characters": 29708,
+      "readMinutes": 55
+    },
+    {
+      "id": "03",
+      "file": "03.md",
+      "title": "3강. 말할 수 없는 것을 말하는 기술",
+      "createdAt": "2026-12-04",
+      "updatedAt": "2026-12-04",
+      "publish": "public",
+      "characters": 30921,
+      "readMinutes": 57
+    },
+    {
+      "id": "04",
+      "file": "04.md",
+      "title": "4강. 보좌와 어린양 — 초월의 미학",
+      "createdAt": "2026-12-04",
+      "updatedAt": "2026-12-04",
+      "publish": "public",
+      "characters": 30022,
+      "readMinutes": 55
+    },
+    {
+      "id": "05",
+      "file": "05.md",
+      "title": "5강. 일곱 인봉과 네 기사 — 파국의 미학",
+      "createdAt": "2026-12-04",
+      "updatedAt": "2026-12-04",
+      "publish": "public",
+      "characters": 35999,
+      "readMinutes": 66
+    }
+  ]
+}

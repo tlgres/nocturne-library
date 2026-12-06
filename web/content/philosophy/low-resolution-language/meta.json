@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "low-resolution-language",
+  "title": "저해상도 언어론 : 해체된 의미의 서재",
+  "category": "philosophy",
+  "description": "왜 『해체된 의미의 서재』인가?",
+  "language": "ko",
+  "status": "completed",
+  "lectures": [
+    {
+      "id": "01",
+      "file": "01.md",
+      "title": "정보의 병목과 기호의 탄생"
+    },
+    {
+      "id": "02",
+      "file": "02.md",
+      "title": "범주화의 폭력과 통계적 평균"
+    },
+    {
+      "id": "03",
+      "file": "03.md",
+      "title": "의미론적 미결정과 맥락의 상실"
+    },
+    {
+      "id": "04",
+      "file": "04.md",
+      "title": "예측하는 뇌와 가공된 지각"
+    },
+    {
+      "id": "05",
+      "file": "05.md",
+      "title": "개념적 은유와 신체의 소외"
+    },
+    {
+      "id": "06",
+      "file": "06.md",
+      "title": "계산주의 언어관과 벡터의 환상"
+    },
+    {
+      "id": "07",
+      "file": "07.md",
+      "title": "설명의 간극과 퀄리아의 고립"
+    },
+    {
+      "id": "08",
+      "file": "08.md",
+      "title": "지시의 불확정성과 번역의 불가능성"
+    },
+    {
+      "id": "09",
+      "file": "09.md",
+      "title": "서사적 왜곡과 선형적 시간의 함정"
+    },
+    {
+      "id": "10",
+      "file": "10.md",
+      "title": "침묵의 기술과 고해상도의 회복"
+    },
+    {
+      "id": "00",
+      "file": "00.md",
+      "title": "프롤로그",
+      "createdAt": "2026-12-05",
+      "updatedAt": "2026-12-05",
+      "publish": "public",
+      "characters": 900,
+      "readMinutes": 2
+    }
+  ],
+  "updatedAt": "2026-12-05",
+  "createdAt": "2026-12-05",
+  "prologue": "언어라는 매체가 지닌 낮은 해상도,\n그렇기에 필연적으로 뒤따르는 무력감, 소외감.\n끊임없이 지연되는 실재에 대한 갈망은 내 삶의 전제이며\n그렇기에 나는 이 불완전한 공간을 『해체된 의미의 서재』로 불러왔다.\n\n무릇 언어 위에 노니는 자는\n오랜 봄꿈을 꾸는 탓이다",
+  "cover": "assets/cover.png",
+  "bookIntroAudio": "assets/book-intro.wav",
+  "publish": "public"
+}

@@ -7,7 +7,7 @@
   "language": "ko",
   "status": "ongoing",
   "createdAt": "2026-12-01",
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-05",
   "lectures": [
     {
       "id": "01",
@@ -40,104 +40,112 @@
       "file": "03.md",
       "title": "3강. 가장 일본적인 풍경은 지하에 있었다 — 『卯酉東海道』",
       "createdAt": "2026-12-02",
-      "updatedAt": "2026-12-02",
-      "characters": 10903,
+      "updatedAt": "2026-12-05",
+      "characters": 10789,
       "readMinutes": 20,
       "video": {
         "type": "youtube",
         "url": "https://youtu.be/npUfi3pizMc?si=OTTHKc_5IpCo4YK6"
-      }
+      },
+      "publish": "public"
     },
     {
       "id": "04",
       "file": "04.md",
       "title": "4강. 달에 도착해도 달은 남아 있는가 — 『大空魔術』",
       "createdAt": "2026-12-02",
-      "updatedAt": "2026-12-02",
-      "characters": 14940,
-      "readMinutes": 28,
+      "updatedAt": "2026-12-05",
+      "characters": 14761,
+      "readMinutes": 27,
       "video": {
         "type": "youtube",
         "url": "https://youtu.be/OwPQpUKZVoY?si=nt0HnNa3VHXnmJJT"
-      }
+      },
+      "publish": "public"
     },
     {
       "id": "05",
       "file": "05.md",
       "title": "5강. 관리가 실패한 뒤에야 숲은 자랐다 — 『鳥船遺跡』",
       "createdAt": "2026-12-02",
-      "updatedAt": "2026-12-02",
-      "characters": 16965,
+      "updatedAt": "2026-12-05",
+      "characters": 16739,
       "readMinutes": 31,
       "video": {
         "type": "youtube",
         "url": "https://youtu.be/Ucy-YIvtkNI?si=fIX1_qw4WwOfe4io"
-      }
+      },
+      "publish": "public"
     },
     {
       "id": "06",
       "file": "06.md",
       "title": "6강. 신들은 어디에 묻혔는가 — 『伊弉諾物質』",
       "createdAt": "2026-12-02",
-      "updatedAt": "2026-12-02",
-      "characters": 15536,
+      "updatedAt": "2026-12-05",
+      "characters": 15535,
       "readMinutes": 29,
       "video": {
         "type": "youtube",
         "url": "https://youtu.be/z2bGsWoSFHE?si=Te6T7euxX4yfc1ju"
-      }
+      },
+      "publish": "public"
     },
     {
       "id": "07",
       "file": "07.md",
       "title": "7강. 괴이는 기록되는 순간 무엇이 되는가 — 『燕石博物誌』",
       "createdAt": "2026-12-02",
-      "updatedAt": "2026-12-02",
-      "characters": 19638,
+      "updatedAt": "2026-12-05",
+      "characters": 19404,
       "readMinutes": 36,
       "video": {
         "type": "youtube",
         "url": "https://youtu.be/VCXQsXRvQb4?si=Sic1dyIeuLZmkOTZ"
-      }
+      },
+      "publish": "public"
     },
     {
       "id": "08",
       "file": "08.md",
       "title": "8강. 믿을 수 없는 이야기를 믿는 사람들 — 『旧約酒場』",
       "createdAt": "2026-12-02",
-      "updatedAt": "2026-12-02",
-      "characters": 17437,
+      "updatedAt": "2026-12-05",
+      "characters": 17436,
       "readMinutes": 32,
       "video": {
         "type": "youtube",
         "url": "https://youtu.be/pnVe8N5kDbk?si=jKgY6nTDSHnzSois"
-      }
+      },
+      "publish": "public"
     },
     {
       "id": "09",
       "file": "09.md",
       "title": "9강. 금기를 잊은 사람은 문을 열 수 없다 — 『七夕坂夢幻能』",
       "createdAt": "2026-12-02",
-      "updatedAt": "2026-12-02",
-      "characters": 20752,
+      "updatedAt": "2026-12-05",
+      "characters": 20537,
       "readMinutes": 38,
       "video": {
         "type": "youtube",
         "url": "https://youtu.be/prPSIalBRUg?si=4u0CHHXVokyNGx99"
-      }
+      },
+      "publish": "public"
     },
     {
       "id": "10",
       "file": "10.md",
       "title": "10강. 실패할 수 없는 유토피아는 무엇을 잃는가 — 『霊長新益京』",
       "createdAt": "2026-12-02",
-      "updatedAt": "2026-12-02",
-      "characters": 18965,
+      "updatedAt": "2026-12-05",
+      "characters": 18728,
       "readMinutes": 35,
       "video": {
         "type": "youtube",
         "url": "https://youtu.be/WFui3bs7Z0c?si=5PfKrdFiB84uN7Jy"
-      }
+      },
+      "publish": "public"
     }
   ]
 }

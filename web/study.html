@@ -1,21 +1,22 @@
 <!doctype html>
 <html lang="ko">
 <head>
+  <script src="theme.js?v=0.29.0"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,follow">
   <meta name="theme-color" content="#09090e">
   <title>Study · 해체된 의미의 서재</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <link rel="stylesheet" href="styles.css?v=0.25.0">
+  <link rel="stylesheet" href="styles.css?v=0.29.0">
   <link rel="icon" type="image/png" href="assets/nata.png">
+  <link rel="stylesheet" href="theme.css?v=0.29.3">
 </head>
-<body>
+<body class="study-page">
   <div class="ambient" aria-hidden="true"></div>
   <main class="shell">
     <header class="topbar compact-topbar">
       <div class="nav-cluster">
-        <button id="library-navigator-toggle" class="chrome-button chrome-icon-button" type="button" title="서재 탐색" aria-label="서재 탐색" aria-expanded="false">☷</button>
         <a class="chrome-button chrome-icon-button library-home-link" href="index.html" title="홈으로 돌아가기" aria-label="홈으로 돌아가기">🏠</a>
         <div class="compact-context" aria-live="polite">
           <div class="compact-context-meta"><span class="compact-brand">해체된 의미의 서재</span><span class="compact-dot">·</span><span id="category-name">서재</span><span class="sep">/</span><a id="series-name" class="series-book-link" href="#">Loading…</a></div>
@@ -28,6 +29,7 @@
         <button id="lecture-toc-toggle" class="chrome-button chrome-icon-button" type="button" title="이 강의의 목차" aria-label="강의 목차">≡</button>
         <button id="bookmark-toggle" class="chrome-button chrome-icon-button" type="button" title="책갈피" aria-label="책갈피">☆</button>
         <button id="lecture-note-toggle" class="chrome-button chrome-icon-button" type="button" title="이 강의의 개인 메모" aria-label="개인 메모">📝</button>
+        <button id="sentence-archive-toggle" class="chrome-button chrome-icon-button" type="button" title="문장 서고" aria-label="문장 서고">✦</button>
         <button id="companion-toggle" class="chrome-button chrome-icon-button" type="button" aria-pressed="true" title="상호작용 표시 방식" aria-label="상호작용 표시 방식">💬</button>
         <button id="reader-settings-toggle" class="chrome-button" type="button" aria-expanded="false" title="읽기 설정">Aa</button>
       </div>
@@ -37,6 +39,8 @@
       <div class="progress-meta"><span id="progress-label">0 / 0</span><span id="block-state">NORMAL</span></div>
       <div id="progress" class="progress" aria-label="강의 진행도"></div>
     </section>
+
+    <button id="library-navigator-toggle" class="library-edge-toggle" type="button" title="서재 탐색" aria-label="서재 탐색" aria-expanded="false"><span>›</span></button>
 
     <aside id="library-navigator" class="library-navigator" hidden aria-label="서재 탐색">
       <button id="library-navigator-backdrop" class="library-navigator-backdrop" type="button" aria-label="서재 탐색 닫기"></button>
@@ -78,6 +82,8 @@
       <div class="setting-group"><span class="setting-label">Korean wrap</span><select id="reader-word-wrap" class="setting-native" aria-hidden="true" tabindex="-1"><option value="word">어절</option><option value="char">글자</option></select><div class="segmented" data-setting-for="reader-word-wrap"><button type="button" data-value="word" title="어절 단위 줄바꿈">어절</button><button type="button" data-value="char" title="한글 단어 내부 줄바꿈 허용">글자</button></div></div>
       <div class="setting-group"><span class="setting-label">Paragraph</span><select id="reader-paragraph-select" class="setting-native" aria-hidden="true" tabindex="-1"><option value="compact">촘촘</option><option value="default">기본</option><option value="wide">넓게</option></select><div class="segmented compact" data-setting-for="reader-paragraph-select"><button type="button" data-value="compact" title="촘촘">T</button><button type="button" data-value="default" title="기본">N</button><button type="button" data-value="wide" title="넓게">W</button></div></div>
       <div class="setting-group"><span class="setting-label">Links</span><select id="reader-link-mode" class="setting-native" aria-hidden="true" tabindex="-1"><option value="show">링크 표시</option><option value="text">텍스트만</option></select><div class="segmented compact" data-setting-for="reader-link-mode"><button type="button" data-value="show" title="링크 표시">↗</button><button type="button" data-value="text" title="텍스트만">TXT</button></div></div>
+      <div class="setting-group setting-theme"><span class="setting-label">Theme</span><select id="reader-theme-mode" class="setting-native" aria-hidden="true" tabindex="-1"><option value="nocturn">Nocturn</option><option value="ivory">Ivory</option><option value="slate">Slate</option></select><div class="segmented" data-setting-for="reader-theme-mode"><button type="button" data-value="nocturn" title="Nocturn · 밤">☾</button><button type="button" data-value="ivory" title="Ivory · 오래된 종이">Iv</button><button type="button" data-value="slate" title="Slate · 차분한 회청색">Sl</button></div></div>
+      <div class="setting-group"><span class="setting-label">Window</span><select id="reader-window-mode" class="setting-native" aria-hidden="true" tabindex="-1"><option value="night">Night</option><option value="day">Day</option></select><div class="segmented compact" data-setting-for="reader-window-mode"><button type="button" data-value="night" title="밤 창문">☾</button><button type="button" data-value="day" title="낮 창문">☀</button></div></div>
 
       <div class="setting-group"><span class="setting-label">Characters</span><select id="reader-character-mode" class="setting-native" aria-hidden="true" tabindex="-1"><option value="off">All off</option><option value="thumbnail">Thumbnail only</option><option value="visual">Visual</option></select><div class="segmented" data-setting-for="reader-character-mode"><button type="button" data-value="off" title="All off">E·M</button><button type="button" data-value="thumbnail" title="Thumbnail only">◉</button><button type="button" data-value="visual" title="Visual">✦</button></div></div>
       <div class="setting-group"><span class="setting-label">CAST</span><select id="reader-cast-mode" class="setting-native" aria-hidden="true" tabindex="-1"><option value="messages">Message</option><option value="companions">Companions</option><option value="quiet">Quiet</option></select><div class="segmented" data-setting-for="reader-cast-mode"><button type="button" data-value="messages" title="Message">MSG</button><button type="button" data-value="companions" title="Companions">CMP</button><button type="button" data-value="quiet" title="Quiet">—</button></div></div>
@@ -155,6 +161,34 @@
       </div>
     </aside>
 
+
+    <button id="sentence-capture-button" class="sentence-capture-button" type="button" hidden>✦ 문장 채집</button>
+
+    <dialog id="sentence-capture-dialog" class="sentence-capture-dialog">
+      <div class="sentence-capture-card">
+        <header><div><small>SENTENCE CAPTURE</small><strong>이 문장에서 무엇을 가져갈 것인가?</strong></div><button id="sentence-capture-close" type="button" aria-label="닫기">×</button></header>
+        <blockquote id="sentence-capture-text"></blockquote>
+        <div class="sentence-essence-grid" id="sentence-essence-grid">
+          <button type="button" data-essence="logic"><b>논리</b><span>정확성 · 관통</span></button>
+          <button type="button" data-essence="pathos"><b>감성</b><span>화력 · 폭발</span></button>
+          <button type="button" data-essence="arcane"><b>신비</b><span>상태 · 변칙</span></button>
+          <button type="button" data-essence="memory"><b>기억</b><span>생존 · 회복</span></button>
+          <button type="button" data-essence="will"><b>의지</b><span>속도 · 행동</span></button>
+          <button type="button" data-essence="void"><b>관조</b><span>회피 · 대응</span></button>
+        </div>
+        <p id="sentence-capture-status" class="sentence-capture-status"></p>
+      </div>
+    </dialog>
+
+    <dialog id="sentence-archive-dialog" class="sentence-archive-dialog">
+      <div class="sentence-archive-card">
+        <header><div><small>SENTENCE ARCHIVE</small><strong>문장 서고 <span id="sentence-archive-count">0 / 20</span></strong></div><button id="sentence-archive-close" type="button" aria-label="닫기">×</button></header>
+        <p class="sentence-archive-help">최대 20개를 모으고, 그중 3개를 출전시킬 수 있습니다.</p>
+        <div id="sentence-archive-list" class="sentence-archive-list"></div>
+        <footer><a class="chrome-button" href="game/">Sentence Arena ↗</a></footer>
+      </div>
+    </dialog>
+
     <dialog id="study-search-dialog" class="study-search-dialog">
       <div class="study-search-card">
         <header><div><small>TEXT SEARCH</small><strong>본문 검색</strong></div><button id="study-search-close" type="button" aria-label="닫기">×</button></header>
@@ -210,6 +244,8 @@
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script src="core.js?v=0.21.1"></script>
   <script src="character.js?v=0.24.1"></script>
-  <script src="app.js?v=0.25.0"></script>
+  <script src="sentence-archive.js?v=0.38"></script>
+  <script src="app.js?v=0.38"></script>
+  <script src="sentence-capture.js?v=0.38"></script>
 </body>
 </html>

@@ -17,3 +17,6 @@
   .lecture-link .lecture-title-meta strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   .lecture-link>.lecture-link-tail{display:flex!important;}
 }
+
+/* v0.26 reading progress */
+.book-progress{margin:12px 0 24px;max-width:520px}.book-progress-copy{display:flex;justify-content:space-between;align-items:center;color:#777b88;font-size:10px;letter-spacing:.05em}.book-progress-copy strong{color:#aaa0b5;font-weight:700}.book-progress-track{height:3px;margin-top:7px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden}.book-progress-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,rgba(167,143,195,.52),rgba(211,190,226,.78))}.lecture-link.is-completed{opacity:.82}.lecture-done{font-style:normal;color:#b9a4ce;font-weight:800;font-size:12px;margin-right:4px}

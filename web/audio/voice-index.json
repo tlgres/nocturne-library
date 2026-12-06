@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 1,
-  "generatedAt": "2026-11-29T16:00:03.650Z",
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T11:13:54.457Z",
   "transition": [
     "audio/transition/t_01.wav",
     "audio/transition/t_02.wav",
@@ -85,5 +85,9 @@
         "audio/Mute/serious/06.wav"
       ]
     }
+  },
+  "events": {
+    "ED": {},
+    "MUTE": {}
   }
 }

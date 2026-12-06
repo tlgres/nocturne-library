@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "id": "science-and-religion",
+  "title": "과학과 종교의 대화 : 신은 어디까지 물러났는가",
+  "category": "science",
+  "description": "창세기에서 갈릴레오와 Darwin, 유전체와 신정론까지. 진화생물학자 Adam과 보수적 기독교 신학자 Bertrand가 과학이 바꾼 세계에서 창조의 의미를 묻는 18강의 지적 대담.",
+  "language": "ko",
+  "status": "completed",
+  "lectures": [
+    {
+      "id": "01",
+      "file": "01.md",
+      "title": "1강. 태초에 세계를 어떻게 읽었는가 — 창세기와 고대의 우주",
+      "updatedAt": "2026-12-05",
+      "publish": "public",
+      "characters": 6483,
+      "readMinutes": 12
+    },
+    {
+      "id": "02",
+      "file": "02.md",
+      "title": "2강. 성경은 언제부터 과학교과서였는가 — 교부에서 종교개혁까지",
+      "updatedAt": "2026-12-05",
+      "publish": "public",
+      "characters": 7360,
+      "readMinutes": 14
+    },
+    {
+      "id": "03",
+      "file": "03.md",
+      "title": "3강. 지구를 중심에서 밀어내다 — Copernicus와 Galileo"
+    },
+    {
+      "id": "04",
+      "file": "04.md",
+      "title": "4강. 돌이 시간을 갖기 시작하다 — 지질학과 깊은 시간"
+    },
+    {
+      "id": "05",
+      "file": "05.md",
+      "title": "5강. 신이 만든 생물이 사라질 수 있는가 — 화석과 멸종"
+    },
+    {
+      "id": "06",
+      "file": "06.md",
+      "title": "6강. 종은 변하지 않는가 — Darwin 이전의 진화론"
+    },
+    {
+      "id": "07",
+      "file": "07.md",
+      "title": "7강. 위험한 책 한 권 — Darwin과 자연선택"
+    },
+    {
+      "id": "08",
+      "file": "08.md",
+      "title": "8강. 당신의 조상은 원숭이입니까 — 인간진화와 특별창조"
+    },
+    {
+      "id": "09",
+      "file": "09.md",
+      "title": "9강. Darwin이 몰랐던 유전자 — Mendel에서 현대종합설까지"
+    },
+    {
+      "id": "10",
+      "file": "10.md",
+      "title": "10강. 몸 안에 쓰인 계통수 — 분자생물학과 게놈의 증언"
+    },
+    {
+      "id": "11",
+      "file": "11.md",
+      "title": "11강. 세계는 정말 6천 살인가 — 젊은지구 창조론과 홍수지질학"
+    },
+    {
+      "id": "12",
+      "file": "12.md",
+      "title": "12강. 반쪽짜리 눈은 무슨 소용인가 — 복잡성과 지적설계"
+    },
+    {
+      "id": "13",
+      "file": "13.md",
+      "title": "13강. 진화론은 단지 이론일 뿐인가 — 과학이 안다고 말하는 법"
+    },
+    {
+      "id": "14",
+      "file": "14.md",
+      "title": "14강. Adam은 어디에 있었는가 — 집단유전학과 원죄"
+    },
+    {
+      "id": "15",
+      "file": "15.md",
+      "title": "15강. 죽음은 죄보다 먼저 있었다 — 진화와 고통의 신정론"
+    },
+    {
+      "id": "16",
+      "file": "16.md",
+      "title": "16강. 인간은 무엇으로 특별한가 — 영혼·의식·도덕"
+    },
+    {
+      "id": "17",
+      "file": "17.md",
+      "title": "17강. 과학은 신을 죽였는가 — 자연주의의 두 얼굴"
+    },
+    {
+      "id": "18",
+      "file": "18.md",
+      "title": "18강. 신은 어디까지 물러났는가 — 창조 이후의 창조",
+      "updatedAt": "2026-12-05",
+      "publish": "public",
+      "characters": 9967,
+      "readMinutes": 19
+    }
+  ],
+  "dialogueSpeakers": {
+    "A": {
+      "name": "Adam",
+      "thumbnail": "assets/a.webp",
+      "side": "right"
+    },
+    "B": {
+      "name": "Bertrand",
+      "thumbnail": "assets/b.webp",
+      "side": "left"
+    },
+    "미리암": {
+      "name": "미리암",
+      "thumbnail": "assets/guest.webp",
+      "side": ""
+    },
+    "테오도라": {
+      "name": "테오도라",
+      "thumbnail": "assets/guest.webp"
+    },
+    "로렌초": {
+      "name": "로렌초",
+      "thumbnail": "assets/guest.webp"
+    },
+    "엘리너": {
+      "name": "엘리너",
+      "thumbnail": "assets/guest.webp"
+    },
+    "클레르": {
+      "name": "클레르",
+      "thumbnail": "assets/guest.webp"
+    },
+    "앙투안": {
+      "name": "앙투안",
+      "thumbnail": "assets/guest.webp"
+    },
+    "헨리": {
+      "name": "헨리",
+      "thumbnail": "assets/guest.webp"
+    },
+    "소피아": {
+      "name": "소피아",
+      "thumbnail": "assets/guest.webp"
+    },
+    "에밀리": {
+      "name": "에밀리",
+      "thumbnail": "assets/guest.webp"
+    },
+    "유진": {
+      "name": "유진",
+      "thumbnail": "assets/guest.webp"
+    },
+    "요나단": {
+      "name": "요나단",
+      "thumbnail": "assets/guest.webp"
+    },
+    "레이철": {
+      "name": "레이철",
+      "thumbnail": "assets/guest.webp"
+    },
+    "이사벨": {
+      "name": "이사벨",
+      "thumbnail": "assets/guest.webp"
+    },
+    "마티아스": {
+      "name": "마티아스",
+      "thumbnail": "assets/guest.webp"
+    },
+    "헬레나": {
+      "name": "헬레나",
+      "thumbnail": "assets/guest.webp"
+    },
+    "나오미": {
+      "name": "나오미",
+      "thumbnail": "assets/guest.webp"
+    },
+    "사무엘": {
+      "name": "사무엘",
+      "thumbnail": "assets/guest.webp"
+    },
+    "N": {
+      "name": "N",
+      "thumbnail": "",
+      "side": ""
+    },
+    "Nㅁ": {
+      "name": "Nㅁ",
+      "thumbnail": "",
+      "side": ""
+    },
+    "Nㅁㄲ": {
+      "name": "Nㅁㄲ",
+      "thumbnail": "",
+      "side": ""
+    },
+    "NA": {
+      "name": "NA",
+      "thumbnail": "",
+      "side": ""
+    },
+    "NAA": {
+      "name": "NAA",
+      "thumbnail": "",
+      "side": ""
+    }
+  },
+  "updatedAt": "2026-12-05",
+  "createdAt": "2026-12-05",
+  "prologue": "갈릴레오의 저서 『대화』에 착안한 3부작의 희곡적 대담이다. \n\n진화생물학·유전체학자 Adam과 보수적 기독교 신학자 Bertrand가 탁자를 사이에 두고 마주 앉는다. \n탁자 위에 망원경과 화석, 완두콩과 염색체를 하나씩 올려놓으며, 과학이 가져간 것과 신학이 버린 것, 끝내 어느 쪽도 가져가지 못한 것을 헤아린다. \n\n세계의 역사를 자연의 언어로 읽을 수 있게 된 뒤에도 우리는 그 세계를 창조라고 부를 수 있는가.",
+  "cover": "assets/cover.png",
+  "bookIntroAudio": "assets/book-intro.wav",
+  "publish": "public"
+}

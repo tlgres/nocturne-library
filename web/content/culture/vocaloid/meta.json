@@ -7,7 +7,7 @@
   "language": "ko",
   "status": "ongoing",
   "createdAt": "2026-11-29",
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-12-05",
   "lectures": [
     {
       "id": "01",
@@ -63,5 +63,6 @@
       "characters": 7319,
       "readMinutes": 14
     }
-  ]
+  ],
+  "publish": "public"
 }

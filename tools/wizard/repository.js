@@ -71,6 +71,14 @@
     return value;
   }
 
+  function normalizeLectureOrder(meta) {
+    if (!meta || !Array.isArray(meta.lectures)) return meta;
+    const prologues = meta.lectures.filter(x => String(x?.id || '') === '00');
+    const rest = meta.lectures.filter(x => String(x?.id || '') !== '00');
+    meta.lectures = [...prologues, ...rest];
+    return meta;
+  }
+
   class Repository {
     constructor() {
       this.root = null;
@@ -100,6 +108,8 @@
       this.root = handle;
       await this.verify();
       await this.reload();
+      this.lastIndexSync = await this.syncLibraryIndex();
+      if (this.lastIndexSync.added.length) await this.reload();
       await this.refreshVoiceIndex();
       await this.refreshSeoFiles();
     }
@@ -174,10 +184,59 @@
       return this.series;
     }
 
+    async syncLibraryIndex() {
+      const result = { added: [], skipped: [] };
+      const rows = Array.isArray(this.library?.series) ? this.library.series : [];
+      this.library.series = rows;
+      const knownMeta = new Set(rows.map(x => String(x?.meta || '').replace(/^web\//, '')));
+      const knownPath = new Set(rows.map(x => String(x?.path || '').replace(/^web\//, '').replace(/\/$/, '')));
+      const knownIds = new Set(this.series.map(x => x.meta?.id).filter(Boolean));
+      let contentDir;
+      try { contentDir = await this.getDirectory('web/content', false); }
+      catch (_) { return result; }
+
+      const visit = async (dir, relParts, depth = 0) => {
+        if (depth > 6) return;
+        let metaHandle = null;
+        try { metaHandle = await dir.getFileHandle('meta.json', { create:false }); } catch (_) {}
+        if (metaHandle) {
+          const baseRel = `content/${relParts.join('/')}`.replace(/\/$/, '');
+          const metaRel = `${baseRel}/meta.json`;
+          if (!knownMeta.has(metaRel) && !knownPath.has(baseRel)) {
+            try {
+              const file = await metaHandle.getFile();
+              const meta = JSON.parse(await file.text());
+              if (!meta || typeof meta.id !== 'string' || !meta.id.trim() || !Array.isArray(meta.lectures)) {
+                result.skipped.push({ path: baseRel, reason: 'meta.json 형식 불일치' });
+              } else if (knownIds.has(meta.id)) {
+                result.skipped.push({ path: baseRel, reason: `Series ID 중복: ${meta.id}` });
+              } else {
+                rows.push({ path: baseRel, meta: metaRel });
+                knownMeta.add(metaRel); knownPath.add(baseRel); knownIds.add(meta.id);
+                result.added.push({ id: meta.id, title: meta.title || meta.id, path: baseRel });
+              }
+            } catch (error) {
+              result.skipped.push({ path: baseRel, reason: `meta.json 읽기 실패: ${error.message}` });
+            }
+          }
+          return; // A series directory is a leaf for index discovery.
+        }
+        for await (const entry of dir.values()) {
+          if (entry.kind === 'directory' && !entry.name.startsWith('.')) await visit(entry, [...relParts, entry.name], depth + 1);
+        }
+      };
+
+      for await (const entry of contentDir.values()) {
+        if (entry.kind === 'directory' && !entry.name.startsWith('.')) await visit(entry, [entry.name], 1);
+      }
+      if (result.added.length) await this.writeJson('web/library.json', this.library);
+      return result;
+    }
+
     async refreshVoiceIndex() {
       // Static web pages cannot enumerate server directories. The Wizard has
       // repository access, so it builds a tiny manifest from web/audio/*.wav.
-      const index = { schemaVersion: 1, generatedAt: new Date().toISOString(), transition: [], cast: { ED: {}, MUTE: {} } };
+      const index = { schemaVersion: 2, generatedAt: new Date().toISOString(), transition: [], cast: { ED: {}, MUTE: {} }, events: { ED: {}, MUTE: {} } };
       let audioDir;
       try { audioDir = await this.getDirectory('web/audio', false); }
       catch (_) {
@@ -208,6 +267,15 @@
         for await (const emotionDir of entry.values()) {
           if (emotionDir.kind !== 'directory') continue;
           const emotion = emotionDir.name.toLowerCase();
+          if (emotion === 'events') {
+            for await (const eventDir of emotionDir.values()) {
+              if (eventDir.kind !== 'directory') continue;
+              const eventName = eventDir.name.toLowerCase();
+              const names = await wavNames(eventDir);
+              if (names.length) index.events[speaker][eventName] = names.map(name => `audio/${entry.name}/${emotionDir.name}/${eventDir.name}/${name}`);
+            }
+            continue;
+          }
           const names = await wavNames(emotionDir);
           if (names.length) index.cast[speaker][emotion] = names.map(name => `audio/${entry.name}/${emotionDir.name}/${name}`);
         }
@@ -215,7 +283,22 @@
 
       index.transition.sort((a,b) => a.localeCompare(b));
       await this.writeJson('web/audio/voice-index.json', index);
-      return index;
+
+      // Fairy speech prototype: build a flat manifest from web/audio/fairy.
+      // The public static site cannot enumerate directories by itself, so the
+      // Wizard does it whenever the regular voice index is refreshed.
+      const fairyIndex = { schemaVersion: 1, generatedAt: new Date().toISOString(), files: [] };
+      try {
+        const fairyDir = await audioDir.getDirectoryHandle('fairy', { create:false });
+        for await (const entry of fairyDir.values()) {
+          if (entry.kind !== 'file') continue;
+          if (!/\.(wav|mp3|ogg|m4a|aac)$/i.test(entry.name)) continue;
+          fairyIndex.files.push(`audio/fairy/${entry.name}`);
+        }
+        fairyIndex.files.sort((a,b) => a.localeCompare(b, undefined, { numeric:true, sensitivity:'base' }));
+      } catch (_) {}
+      await this.writeJson('web/audio/fairy-index.json', fairyIndex);
+      return { ...index, fairy: fairyIndex.files };
     }
 
     async refreshSeoFiles() {
@@ -229,7 +312,7 @@
       const usedCategories = new Set();
       let hasDiary = false, hasJournal = false;
       for (const item of this.series) {
-        const meta = item.meta; if (!meta) continue;
+        const meta = item.meta; if (!meta || meta.publish === 'draft') continue;
         if (meta.kind === 'diary') hasDiary = true;
         else if (meta.kind === 'journal') hasJournal = true;
         else if (meta.category) usedCategories.add(meta.category);
@@ -238,7 +321,7 @@
       if (hasDiary) urls.push({ loc: `${base}auxiliary.html?view=diary` });
       if (hasJournal) urls.push({ loc: `${base}auxiliary.html?view=journal` });
       for (const item of this.series) {
-        const meta = item.meta; if (!meta?.id) continue;
+        const meta = item.meta; if (!meta?.id || meta.publish === 'draft') continue;
         urls.push({ loc: `${base}book.html?series=${encodeURIComponent(meta.id)}`, lastmod: meta.updatedAt || meta.createdAt || '' });
       }
       const lines = ['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'];
@@ -282,6 +365,7 @@
         title: String(data.title || id).trim(),
         category: kind === 'lecture' ? category : undefined,
         description: String(data.description || '').trim(),
+        publish: data.publish === 'draft' ? 'draft' : 'public',
         prologue: String(data.prologue || '').trim() || undefined,
         language: 'ko',
         status: 'ongoing',
@@ -302,7 +386,7 @@
       return this.getSeriesById(id);
     }
 
-    async saveLecture({ series, id, file, title, source, dialogueSpeakers, videoUrl = '', existingId = null }) {
+    async saveLecture({ series, id, file, title, source, dialogueSpeakers, videoUrl = '', publish = 'public', existingId = null }) {
       if (!series?.meta) throw new Error('시리즈가 선택되지 않았습니다.');
       const lectureId = String(id || '').trim();
       const filename = String(file || '').trim();
@@ -326,6 +410,7 @@
         entry.title = String(title || lectureId).trim();
       }
       entry.updatedAt = today;
+      entry.publish = publish === 'draft' ? 'draft' : 'public';
       entry.characters = source.trim().length;
       entry.readMinutes = Math.max(1, Math.ceil(entry.characters / 550));
       const normalizedVideoUrl = normalizeYoutubeUrl(videoUrl);
@@ -334,6 +419,7 @@
       series.meta.updatedAt = today;
       if (!series.meta.createdAt) series.meta.createdAt = today;
       if (dialogueSpeakers && Object.keys(dialogueSpeakers).length) series.meta.dialogueSpeakers = dialogueSpeakers;
+      normalizeLectureOrder(series.meta);
       await this.writeJson(`${series.base}/meta.json`, series.meta);
       await this.reload();
       await this.refreshSeoFiles();
@@ -350,6 +436,7 @@
       await dir.removeEntry(lecture.file);
       series.meta.lectures.splice(index, 1);
       series.meta.updatedAt = new Date().toISOString().slice(0, 10);
+      normalizeLectureOrder(series.meta);
       await this.writeJson(`${series.base}/meta.json`, series.meta);
       await this.reload();
       await this.refreshSeoFiles();
@@ -357,10 +444,28 @@
     }
 
 
+    async loadAbout() {
+      try { return await this.readJson('web/about.json'); }
+      catch (_) { return { author:'저자', bio:'', libraryTitle:'해체된 의미의 서재', libraryDescription:'', manifesto:[] }; }
+    }
+
+    async saveAbout(data) {
+      const payload = {
+        author: String(data.author || '저자').trim(),
+        bio: String(data.bio || '').trim(),
+        libraryTitle: String(data.libraryTitle || '해체된 의미의 서재').trim(),
+        libraryDescription: String(data.libraryDescription || '').trim(),
+        manifesto: Array.isArray(data.manifesto) ? data.manifesto.map(x => String(x)) : []
+      };
+      await this.writeJson('web/about.json', payload);
+      return payload;
+    }
+
     async updateSeriesMetadata(series, data) {
       if (!series?.meta) throw new Error('시리즈가 선택되지 않았습니다.');
       series.meta.title = String(data.title || series.meta.title || series.meta.id).trim();
       series.meta.description = String(data.description || '').trim();
+      series.meta.publish = data.publish === 'draft' ? 'draft' : 'public';
       const prologue = String(data.prologue || '').trim();
       if (prologue.length > 500) throw new Error('프롤로그는 500자 이하로 작성하세요.');
       if (prologue) series.meta.prologue = prologue; else delete series.meta.prologue;
@@ -369,6 +474,7 @@
       if (data.bookIntroAudio === null) delete series.meta.bookIntroAudio;
       else if (typeof data.bookIntroAudio === 'string' && data.bookIntroAudio) series.meta.bookIntroAudio = data.bookIntroAudio;
       series.meta.updatedAt = new Date().toISOString().slice(0, 10);
+      normalizeLectureOrder(series.meta);
       await this.writeJson(`${series.base}/meta.json`, series.meta);
       await this.reload();
       await this.refreshSeoFiles();

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>해체된 의미의 서재 · Authoring Wizard</title>
-  <link rel="stylesheet" href="wizard.css?v=0.24.2">
+  <link rel="stylesheet" href="wizard.css?v=0.27.2">
 </head>
 <body>
   <header class="topbar">
@@ -15,7 +15,9 @@
     <div class="repo-strip">
       <span id="repoState" class="repo-state">Repository 미선택</span>
       <button id="reconnectBtn" class="ghost">최근 폴더 다시 연결</button>
+      <button id="pageIntroBtn" class="ghost">페이지 소개</button>
       <button id="refreshVoiceIndexBtn" class="ghost">Voice index 갱신</button>
+      <a class="wizard-link" href="../../web/fairy-lab.html" target="_blank" rel="noopener">Fairy Lab ↗</a>
       <button id="chooseRepoBtn" class="primary">Repository 폴더 선택</button>
     </div>
   </header>
@@ -42,12 +44,13 @@
         <div class="field wide"><label>강의 제목</label><input id="lectureTitle" placeholder="붙여넣으면 H1 제목을 자동 추출합니다"></div>
         <div class="field"><label>Lecture ID</label><input id="lectureId" placeholder="03"></div>
         <div class="field"><label>파일</label><input id="lectureFile" placeholder="03.md"></div>
+        <div class="field lecture-publish-field"><label>공개 상태</label><select id="lecturePublish"><option value="public">Public</option><option value="draft">Draft</option></select><small class="field-help">Draft는 공개 서고와 Reader에서 숨겨집니다.</small></div>
         <div class="field lecture-video-field"><label>YouTube 보조 영상 <span class="muted">선택</span></label><input id="lectureVideoUrl" type="url" placeholder="https://www.youtube.com/watch?v=..."><small class="field-help">강의 전체를 읽는 동안 오른쪽 Video 탭에서 유지됩니다.</small></div>
       </div>
 
       <div class="paste-head">
         <div><span class="eyebrow">SOURCE</span><h2>Nocturne 강의</h2></div>
-        <div class="source-actions"><button id="insertImageBtn" class="ghost">이미지 삽입</button><button id="replaceToolBtn" class="ghost">문자열 정리</button><button id="stripLinksBtn" class="ghost">링크 제거</button><button id="stripBoldBtn" class="ghost">** 제거</button><button id="analyzeBtn" class="ghost">다시 분석</button><button id="clearBtn" class="ghost danger">비우기</button></div>
+        <div class="source-actions"><button id="insertImageBtn" class="ghost">이미지 삽입</button><button id="paragraphCleanupBtn" class="ghost">문단 정리</button><button id="replaceToolBtn" class="ghost">문자열 정리</button><button id="stripLinksBtn" class="ghost">링크 제거</button><button id="stripBoldBtn" class="ghost">** 제거</button><button id="analyzeBtn" class="ghost">다시 분석</button><button id="clearBtn" class="ghost danger">비우기</button></div>
       </div>
       <textarea id="sourceInput" spellcheck="false" placeholder="# 강의 제목\n\n[[NORMAL]]\n...\n[[END]]"></textarea>
 
@@ -82,6 +85,7 @@
       <div class="field"><label>Series ID</label><input id="newSeriesId" placeholder="topology-theology" required></div>
       <div class="field"><label>제목</label><input id="newSeriesTitle" required></div>
       <div class="field"><label>설명</label><textarea id="newSeriesDescription" rows="3"></textarea></div>
+      <div class="field"><label>공개 상태</label><select id="newSeriesPublish"><option value="public">Public</option><option value="draft">Draft</option></select><small class="field-help">Draft 시리즈는 공개 Library에서 숨겨집니다.</small></div>
       <div class="field"><label>종류</label><select id="newSeriesKind"><option value="lecture">강의</option><option value="diary">유성 기록</option><option value="journal">궤도 문헌실</option></select></div>
       <div class="dialog-actions"><button value="cancel" class="ghost">취소</button><button id="createSeriesBtn" value="default" class="primary">생성</button></div>
     </form>
@@ -93,6 +97,7 @@
       <div class="section-head"><div><span class="eyebrow">BOOK METADATA</span><h2>책 정보</h2></div><button value="cancel" class="icon-btn">×</button></div>
       <div class="field"><label>제목</label><input id="editSeriesTitle" required></div>
       <div class="field"><label>짧은 설명</label><textarea id="editSeriesDescription" rows="3"></textarea></div>
+      <div class="field"><label>공개 상태</label><select id="editSeriesPublish"><option value="public">Public</option><option value="draft">Draft</option></select><small class="field-help">Draft로 두면 책/강의 시리즈 전체가 공개 Library, 검색, 서고, Reader에서 숨겨집니다.</small></div>
       <div class="field"><label>프롤로그 <span id="prologueCount" class="muted">0 / 500</span></label><textarea id="editSeriesPrologue" rows="7" maxlength="500" placeholder="선택 사항 · 500자 이하"></textarea></div>
       <div class="cover-editor">
         <div id="coverPreview" class="cover-preview"><span>표지 없음</span></div>
@@ -108,11 +113,41 @@
     </form>
   </dialog>
 
+
+  <dialog id="pageIntroDialog">
+    <form method="dialog" id="pageIntroForm" class="dialog-form">
+      <div class="section-head"><div><span class="eyebrow">LIBRARY PAGE</span><h2>페이지 소개</h2></div><button value="cancel" class="icon-btn">×</button></div>
+      <div class="field"><label>서재 제목</label><input id="pageLibraryTitle"></div>
+      <div class="field"><label>짧은 소개</label><textarea id="pageLibraryDescription" rows="3"></textarea></div>
+      <div class="field"><label>저자 표기</label><input id="pageAuthor"></div>
+      <div class="field"><label>대문 공지 <span class="muted">선택 · 한 줄</span></label><input id="pageEntranceNotice" maxlength="160" placeholder="예: 오늘도 서재는 천천히 증축 중입니다."><small class="field-help">FULL 모드에서 세션 최초 Front 진입 시 대문에 표시됩니다. 비워두면 표시하지 않습니다.</small></div>
+      <div class="field"><label>저자 소개</label><textarea id="pageBio" rows="3"></textarea></div>
+      <div class="field"><label>타이틀 화면 소개문 <span class="muted">한 줄씩 저장</span></label><textarea id="pageManifesto" rows="10" placeholder="빈 줄도 그대로 유지됩니다."></textarea></div>
+      <div class="dialog-actions"><button value="cancel" class="ghost">취소</button><button id="savePageIntroBtn" value="default" class="primary">페이지 소개 저장</button></div>
+    </form>
+  </dialog>
+
   <script src="../../web/core.js"></script>
-  <script src="repository.js?v=0.24.2"></script>
-  <script src="validator.js?v=0.24.2"></script>
-  <script src="preview.js?v=0.24.2"></script>
-  <script src="wizard.js?v=0.24.2"></script>
+  <script src="repository.js?v=0.27.2"></script>
+  <script src="validator.js?v=0.27.2"></script>
+  <script src="preview.js?v=0.27.2"></script>
+  <script src="wizard.js?v=0.29.0"></script>
+
+
+  <dialog id="paragraphCleanupDialog" class="cleanup-dialog">
+    <form method="dialog" class="dialog-form cleanup-form" id="paragraphCleanupForm">
+      <div class="section-head"><div><span class="eyebrow">TEXT CLEANUP</span><h2>문단 정리</h2></div><button value="cancel" class="icon-btn">×</button></div>
+      <label class="cleanup-check"><input id="cleanupLineSpacing" type="checkbox" checked><span><b>붙은 줄 사이 빈 줄 확보</b><small>일반 산문만 정리합니다. DIALOGUE · QUIZ · CAST · 코드 · 목록은 건드리지 않습니다.</small></span></label>
+      <div class="cleanup-settings">
+        <label class="field"><span>짧은 문단 기준</span><div class="number-field"><input id="cleanupShortLimit" type="number" min="10" max="200" value="50"><span>자 이하</span></div></label>
+        <label class="field"><span>합친 문단 최대</span><div class="number-field"><input id="cleanupTargetLimit" type="number" min="40" max="500" value="180"><span>자</span></div></label>
+        <button id="cleanupRebuildBtn" type="button" class="ghost">자동 추천 다시 계산</button>
+      </div>
+      <div id="cleanupSummary" class="cleanup-summary muted">후보를 계산합니다.</div>
+      <div id="cleanupReview" class="cleanup-review"></div>
+      <div class="dialog-actions"><button value="cancel" class="ghost">취소</button><button id="cleanupApplyBtn" type="button" class="primary">정리 적용</button></div>
+    </form>
+  </dialog>
 
   <dialog id="replaceDialog">
     <form method="dialog" class="dialog-form" id="replaceForm">
