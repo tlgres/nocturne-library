@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "id": "kmle-axis",
+  "title": "KMLE Axis 공부법",
+  "category": "clin-med",
+  "description": "",
+  "publish": "public",
+  "language": "ko",
+  "status": "ongoing",
+  "createdAt": "2026-12-08",
+  "updatedAt": "2026-12-08",
+  "lectures": [
+    {
+      "id": "01",
+      "file": "01.md",
+      "title": "[영양] 1강. 태어나서 무엇을 먹일 것인가 — 수유, 특수분유, 선천대사질환",
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08",
+      "publish": "public",
+      "characters": 24098,
+      "readMinutes": 44
+    },
+    {
+      "id": "02",
+      "file": "02.md",
+      "title": "[식이] 2강. 무엇을 먹지 말아야 하는가 — 소화기, 간, 신장, 대사질환의 식이 처방",
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08",
+      "publish": "public",
+      "characters": 23038,
+      "readMinutes": 42
+    },
+    {
+      "id": "03",
+      "file": "03.md",
+      "title": "[식이] 3강. 먹일 것인가, 굶길 것인가 — 외과·중환자·특수상황의 영양 처방",
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08",
+      "publish": "public",
+      "characters": 23213,
+      "readMinutes": 43
+    },
+    {
+      "id": "04",
+      "file": "04.md",
+      "title": "[벌칙] 1강. 의사에게 내려지는 벌 — 면허취소, 자격정지, 징역과 벌금",
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08",
+      "publish": "public",
+      "characters": 20085,
+      "readMinutes": 37
+    },
+    {
+      "id": "05",
+      "file": "05.md",
+      "title": "[벌칙] 2강. 병원에 내려지는 벌 — 개설, 광고, 신고의무와 행정처분",
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08",
+      "publish": "public",
+      "characters": 23407,
+      "readMinutes": 43
+    },
+    {
+      "id": "06",
+      "file": "06.md",
+      "title": "[벌칙] 3강. 법률을 가로지르는 벌 — 감염병, 응급의료, 마약류, 혈액관리와 공중보건",
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08",
+      "publish": "public",
+      "characters": 27646,
+      "readMinutes": 51
+    },
+    {
+      "id": "07",
+      "file": "07.md",
+      "title": "[다장기 상호작용] 1강. 간이 무너지면 — 간신증후군, 간폐증후군, 문맥폐고혈압과 간성뇌증",
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08",
+      "publish": "public",
+      "characters": 27382,
+      "readMinutes": 50
+    },
+    {
+      "id": "08",
+      "file": "08.md",
+      "title": "[다장기 상호작용] 2강. 심장이 무너지면 — 심신증후군, 울혈간병증, 폐심장증과 정맥울혈의 생리학",
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08",
+      "publish": "public",
+      "characters": 33398,
+      "readMinutes": 61
+    },
+    {
+      "id": "09",
+      "file": "09.md",
+      "title": "[다장기 상호작용] 3강. 폐와 신장이 함께 무너지면 — 폐신증후군, 미세혈관염과 다장기부전",
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08",
+      "publish": "public",
+      "characters": 29452,
+      "readMinutes": 54
+    }
+  ]
+}

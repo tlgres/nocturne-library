@@ -8,7 +8,7 @@
   "status": "ongoing",
   "kind": "diary",
   "createdAt": "2026-11-01",
-  "updatedAt": "2026-11-20",
+  "updatedAt": "2026-12-08",
   "lectures": [
     {
       "id": "01",
@@ -29,9 +29,50 @@
       "file": "03.md",
       "title": "언젠가 들은 이야기",
       "createdAt": "2026-11-20",
-      "updatedAt": "2026-11-20",
+      "updatedAt": "2026-12-08",
       "characters": 12441,
-      "readMinutes": 23
+      "readMinutes": 23,
+      "publish": "draft"
+    },
+    {
+      "id": "04",
+      "file": "04.md",
+      "title": "2026 상하이앨리스관악단 정기회지 기고문 ① - 환상향에는 바다가 없다",
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08",
+      "publish": "public",
+      "characters": 19978,
+      "readMinutes": 37
+    },
+    {
+      "id": "05",
+      "file": "05.md",
+      "title": "2026 상하이앨리스관악단 정기회지 기고문 ② - 탄막예찬",
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08",
+      "publish": "public",
+      "characters": 31403,
+      "readMinutes": 58
+    },
+    {
+      "id": "06",
+      "file": "06.md",
+      "title": "2026 상하이앨리스관악단 정기회지 기고문 ③ - 인형이 돌아가는 곳",
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08",
+      "publish": "public",
+      "characters": 6614,
+      "readMinutes": 13
+    },
+    {
+      "id": "07",
+      "file": "07.md",
+      "title": "흉부외과 실습 보고서 - 홀로 선 존재는 어디에도 없이",
+      "createdAt": "2026-12-08",
+      "updatedAt": "2026-12-08",
+      "publish": "public",
+      "characters": 5682,
+      "readMinutes": 11
     }
   ]
 }

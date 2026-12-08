@@ -112,6 +112,14 @@
     {
       "path": "content/basic-med/history-of-the-genome",
       "meta": "content/basic-med/history-of-the-genome/meta.json"
+    },
+    {
+      "path": "content/diary/mikan-diary",
+      "meta": "content/diary/mikan-diary/meta.json"
+    },
+    {
+      "path": "content/clin-med/kmle-axis",
+      "meta": "content/clin-med/kmle-axis/meta.json"
     }
   ]
 }

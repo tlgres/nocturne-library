@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "id": "mikan-diary",
+  "title": "밀감일기",
+  "description": "2026년, 교토에서 보낸 한 달의 기록",
+  "publish": "public",
+  "language": "ko",
+  "status": "completed",
+  "kind": "diary",
+  "lectures": [
+    {
+      "id": "00",
+      "file": "00.md",
+      "title": "Prologue"
+    },
+    {
+      "id": "01",
+      "file": "01.md",
+      "title": "6/27 - 교토 첫날"
+    },
+    {
+      "id": "02",
+      "file": "02.md",
+      "title": "6/28 - 교토 동부 1차 정찰"
+    },
+    {
+      "id": "03",
+      "file": "03.md",
+      "title": "6/29 - 실습 첫날"
+    },
+    {
+      "id": "04",
+      "file": "04.md",
+      "title": "6/30 - 실습 2일차"
+    },
+    {
+      "id": "05",
+      "file": "05.md",
+      "title": "7/1 - 실습 3일차 + 세미나"
+    },
+    {
+      "id": "06",
+      "file": "06.md",
+      "title": "7/2 - 실습 4일차"
+    },
+    {
+      "id": "07",
+      "file": "07.md",
+      "title": "7/3 - 실습 첫째주 마무리"
+    },
+    {
+      "id": "08",
+      "file": "08.md",
+      "title": "7/4 - 우지 원정 & 타나바타 축제"
+    },
+    {
+      "id": "09",
+      "file": "09.md",
+      "title": "7/5 - 두 개의 산 (★)",
+      "updatedAt": "2026-12-08",
+      "publish": "public",
+      "characters": 3327,
+      "readMinutes": 7
+    },
+    {
+      "id": "10",
+      "file": "10.md",
+      "title": "7/6 - 일탈"
+    },
+    {
+      "id": "11",
+      "file": "11.md",
+      "title": "7/7 - 포도찌개"
+    },
+    {
+      "id": "12",
+      "file": "12.md",
+      "title": "7/8 - 칠석 다음날"
+    },
+    {
+      "id": "13",
+      "file": "13.md",
+      "title": "7/9 - 니와토리 증후군"
+    },
+    {
+      "id": "14",
+      "file": "14.md",
+      "title": "7/10 - 투명한 껍질 너머"
+    },
+    {
+      "id": "15",
+      "file": "15.md",
+      "title": "7/11 - 신앙은 덧없는 인간을 위해 (★)",
+      "updatedAt": "2026-12-08",
+      "publish": "public",
+      "characters": 5903,
+      "readMinutes": 11
+    },
+    {
+      "id": "16",
+      "file": "16.md",
+      "title": "7/12 - 연잎 위에 앉은 이슬 (★)",
+      "updatedAt": "2026-12-08",
+      "publish": "public",
+      "characters": 6667,
+      "readMinutes": 13
+    },
+    {
+      "id": "17",
+      "file": "17.md",
+      "title": "7/13 - 흰 얼굴의 동자"
+    },
+    {
+      "id": "18",
+      "file": "18.md",
+      "title": "7/14 - Be of good cheer!"
+    },
+    {
+      "id": "19",
+      "file": "19.md",
+      "title": "7/15 - 홍과 백의 조계지"
+    },
+    {
+      "id": "20",
+      "file": "20.md",
+      "title": "7/16 - Reincarnation (★)",
+      "updatedAt": "2026-12-08",
+      "publish": "public",
+      "characters": 4457,
+      "readMinutes": 9
+    },
+    {
+      "id": "21",
+      "file": "21.md",
+      "title": "7/17 - 츠쿠요미"
+    },
+    {
+      "id": "22",
+      "file": "22.md",
+      "title": "7/18 - 순환경제"
+    },
+    {
+      "id": "23",
+      "file": "23.md",
+      "title": "7/19 - 종이 연꽃은 정토의 꿈을 꾸는가 (★★)",
+      "updatedAt": "2026-12-08",
+      "publish": "public",
+      "characters": 5627,
+      "readMinutes": 11
+    },
+    {
+      "id": "24",
+      "file": "24.md",
+      "title": "7/20 - 바다는 한 손에 담긴 채로 (★)",
+      "updatedAt": "2026-12-08",
+      "publish": "public",
+      "characters": 4635,
+      "readMinutes": 9
+    },
+    {
+      "id": "25",
+      "file": "25.md",
+      "title": "7/21 - 현미경으로 내려다본 도시 (★★)",
+      "updatedAt": "2026-12-08",
+      "publish": "public",
+      "characters": 4677,
+      "readMinutes": 9
+    },
+    {
+      "id": "26",
+      "file": "26.md",
+      "title": "7/22 - 특별하지 않은 하루 (☆)",
+      "updatedAt": "2026-12-08",
+      "publish": "public",
+      "characters": 8234,
+      "readMinutes": 15
+    },
+    {
+      "id": "27",
+      "file": "27.md",
+      "title": "7/23 - 스피드런"
+    },
+    {
+      "id": "28",
+      "file": "28.md",
+      "title": "7/24 - 물거품은 다시 맺히고 (★★)",
+      "updatedAt": "2026-12-08",
+      "publish": "public",
+      "characters": 4970,
+      "readMinutes": 10
+    },
+    {
+      "id": "29",
+      "file": "29.md",
+      "title": "7/25 - 우상에 세계를 맡기고"
+    },
+    {
+      "id": "30",
+      "file": "30.md",
+      "title": "7/26 - 인형해방전선"
+    },
+    {
+      "id": "31",
+      "file": "31.md",
+      "title": "7/29 - 마지막 날 밤"
+    },
+    {
+      "id": "32",
+      "file": "32.md",
+      "title": "8/1 - 별편. 신익경 성지순례"
+    }
+  ],
+  "createdAt": "2026-12-08",
+  "updatedAt": "2026-12-08"
+}
