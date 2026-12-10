@@ -10,9 +10,11 @@
   <meta name="description" content="의학, 자연과학, 수학·전산, 인문사회와 개인 기록을 아우르는 개인 디지털 서재.">
   <link rel="canonical" href="./">
   <script>try{document.documentElement.dataset.frontMode=localStorage.getItem("nocturne:front-mode:v1")==="lite"?"lite":"full"}catch(e){document.documentElement.dataset.frontMode="full"}</script>
-  <link rel="stylesheet" href="front.css?v=0.29.0">
+  <link rel="stylesheet" href="front.css?v=0.48.3">
   <link rel="icon" type="image/png" href="assets/nata.png">
-  <link rel="stylesheet" href="theme.css?v=0.29.3">
+  <link rel="stylesheet" href="data-backup.css?v=0.49.0">
+  <link rel="stylesheet" href="theme.css?v=0.48.3">
+  <link rel="stylesheet" href="tutorial.css?v=0.49.1">
 </head>
 <body>
   <div id="entrance-overlay" class="entrance-overlay" hidden aria-hidden="true">
@@ -36,6 +38,7 @@
     <a class="wordmark" href="index.html"><strong>해체된 의미의 서재</strong></a>
     <nav class="plain-nav" aria-label="일반 탐색">
       <button type="button" data-open-panel="search">검색</button>
+      <button type="button" data-nocturn-backup-open title="독서 기록과 설정 백업·복원">내 기록</button>
       <button type="button" data-open-panel="recent">최근 강의</button>
       <button type="button" data-open-panel="all">전체 서가</button>
       <span class="front-mode-switch" role="group" aria-label="프론트 페이지 표시 모드">
@@ -139,6 +142,10 @@
   </aside>
 
   <footer class="front-footer"><span>해체된 의미의 서재</span><span>Nocturne Format 1.0</span></footer>
-  <script src="front.js?v=0.29.0"></script>
+  <script src="data-backup-core.js?v=0.49.0"></script>
+  <script src="data-backup.js?v=0.49.0"></script>
+  <script src="front.js?v=0.48.3"></script>
+<script src="analytics.js?v=0.48"></script>
+<script src="tutorial.js?v=0.48.1"></script>
 </body>
 </html>

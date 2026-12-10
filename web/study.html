@@ -8,9 +8,11 @@
   <meta name="theme-color" content="#09090e">
   <title>Study · 해체된 의미의 서재</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <link rel="stylesheet" href="styles.css?v=0.29.0">
+  <link rel="stylesheet" href="styles.css?v=0.47">
   <link rel="icon" type="image/png" href="assets/nata.png">
-  <link rel="stylesheet" href="theme.css?v=0.29.3">
+  <link rel="stylesheet" href="data-backup.css?v=0.49.0">
+  <link rel="stylesheet" href="theme.css?v=0.41.0">
+  <link rel="stylesheet" href="nata-clock.css?v=0.49.1">
 </head>
 <body class="study-page">
   <div class="ambient" aria-hidden="true"></div>
@@ -90,6 +92,7 @@
       <div class="setting-group"><span class="setting-label">Character audio</span><select id="reader-character-audio" class="setting-native" aria-hidden="true" tabindex="-1"><option value="off">끄기</option><option value="on">재생</option></select><div class="segmented compact" data-setting-for="reader-character-audio"><button type="button" data-value="off" title="끄기">×</button><button type="button" data-value="on" title="재생">♪</button></div></div>
       <div class="setting-group"><span class="setting-label">BGM</span><select id="reader-bgm-mode" class="setting-native" aria-hidden="true" tabindex="-1"><option value="off">끄기</option><option value="on">재생</option></select><div class="segmented compact" data-setting-for="reader-bgm-mode"><button type="button" data-value="off" title="끄기">×</button><button type="button" data-value="on" title="재생">♫</button></div></div>
       <label class="setting-range setting-bgm-volume"><span>BGM volume</span><div class="range-line"><input id="reader-bgm-volume" type="range" min="0" max="100" step="1"><output id="reader-bgm-volume-value"></output></div></label>
+      <button type="button" class="settings-reset" data-nocturn-backup-open>내 기록 백업·복원</button>
       <button id="reader-settings-reset" class="settings-reset" type="button">Reset</button>
     </section>
 
@@ -162,7 +165,64 @@
     </aside>
 
 
-    <button id="sentence-capture-button" class="sentence-capture-button" type="button" hidden>✦ 문장 채집</button>
+    <div id="reader-selection-tools" class="reader-selection-tools" hidden role="toolbar" aria-label="선택 영역 도구">
+      <button id="sentence-capture-button" class="sentence-capture-button" type="button">✦ <span>채집</span></button>
+      <button id="sentence-mark-button" class="reader-selection-action" type="button" title="이번 읽기 동안만 표시 (R)">▧ <span>표시</span><kbd>R</kbd></button>
+      <label class="reader-mark-color" title="표시 색상"><input id="sentence-mark-color" type="color" value="#d6b35d" aria-label="표시 색상"><span aria-hidden="true"></span></label>
+      <button id="sentence-edit-button" class="reader-selection-action is-admin-edit" type="button" title="선택 문구 수정 요청 (E)" hidden>✎ <span>수정</span><kbd>E</kbd></button>
+      <button id="sentence-image-button" class="reader-selection-action is-admin-edit" type="button" title="선택 문단 뒤에 이미지 삽입 (I)" hidden>▧ <span>이미지</span><kbd>I</kbd></button>
+      <button id="sentence-block-button" class="reader-selection-action is-admin-edit" type="button" title="현재 Nocturn 블록 유형 변경 (B)" hidden>◫ <span>블록</span><kbd>B</kbd></button>
+      <button id="sentence-annotation-button" class="reader-selection-action is-admin-edit" type="button" title="선택 문구에 영구 주석 (N)" hidden>✎ <span>주석</span><kbd>N</kbd></button>
+      <button id="sentence-cleanup-button" class="reader-selection-action is-cleanup" type="button" title="Editorial inbox에 보내고 Reader에서 숨기기 (X)" hidden>× <span>청소</span><kbd>X</kbd></button>
+    </div>
+    <div id="reader-selection-toast" class="reader-selection-toast" hidden><span id="reader-selection-toast-text"></span><button id="reader-selection-undo" type="button" hidden>실행 취소</button></div>
+
+
+    <dialog id="reader-edit-dialog" class="reader-admin-dialog">
+      <form method="dialog" class="reader-admin-card" id="reader-edit-form">
+        <header><div><small>EDITORIAL · REPLACE</small><strong>선택 문구 수정</strong></div><button value="cancel" type="submit" aria-label="닫기">×</button></header>
+        <blockquote id="reader-edit-original"></blockquote>
+        <textarea id="reader-edit-replacement" rows="5" placeholder="바꿀 문장을 입력하세요."></textarea>
+        <div class="reader-admin-actions"><button value="cancel" type="submit">취소</button><button id="reader-edit-submit" type="button">Editorial inbox에 추가</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="reader-image-dialog" class="reader-admin-dialog">
+      <form method="dialog" class="reader-admin-card" id="reader-image-form">
+        <header><div><small>EDITORIAL · IMAGE</small><strong>문단 뒤에 이미지 삽입</strong></div><button value="cancel" type="submit" aria-label="닫기">×</button></header>
+        <p class="reader-admin-help">선택한 문장이 속한 문단 바로 뒤에 direct image URL을 삽입합니다. 캡션과 fallback은 만들지 않습니다.</p>
+        <input id="reader-image-url" type="url" inputmode="url" placeholder="https://example.com/image.jpg" autocomplete="off">
+        <div class="reader-admin-actions"><button value="cancel" type="submit">취소</button><button id="reader-image-submit" type="button">Editorial inbox에 추가</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="reader-block-dialog" class="reader-admin-dialog">
+      <form method="dialog" class="reader-admin-card" id="reader-block-form">
+        <header><div><small>EDITORIAL · BLOCK</small><strong>블록 유형 변경</strong></div><button value="cancel" type="submit" aria-label="닫기">×</button></header>
+        <p class="reader-admin-help">선택한 문장이 속한 Nocturn 블록 전체의 유형을 변경합니다.</p>
+        <div class="reader-block-grid">
+          <button type="button" data-block-type="NORMAL">NORMAL</button><button type="button" data-block-type="FOCUS">FOCUS</button><button type="button" data-block-type="FAST">FAST</button><button type="button" data-block-type="SIDE">SIDE</button><button type="button" data-block-type="STOP">STOP</button>
+        </div>
+      </form>
+    </dialog>
+
+
+    <dialog id="reader-annotation-dialog" class="reader-admin-dialog reader-annotation-dialog">
+      <div class="reader-admin-card">
+        <header><div><small>ANNOTATION · LOCAL</small><strong>개인 주석</strong></div><button type="button" onclick="this.closest('dialog').close()" aria-label="닫기">×</button></header>
+        <blockquote id="reader-annotation-quote"></blockquote>
+        <textarea id="reader-annotation-input" rows="4" maxlength="10000" placeholder="읽으면서 떠오른 생각이나 보충 설명을 적어두세요."></textarea>
+        <p class="reader-admin-help">즉시 브라우저에 저장됩니다. Markdown 원고는 수정되지 않습니다.</p>
+        <div class="reader-admin-actions reader-annotation-actions">
+          <button id="reader-annotation-export" type="button">JSON 내보내기</button>
+          <label class="reader-annotation-import">JSON 가져오기<input id="reader-annotation-import" type="file" accept=".json,application/json" hidden></label>
+          <span class="reader-annotation-spacer"></span>
+          <button id="reader-annotation-delete" type="button" hidden>삭제</button>
+          <button id="reader-annotation-save" type="button">저장</button>
+        </div>
+      </div>
+    </dialog>
+    <div id="reader-annotation-tooltip" class="reader-annotation-tooltip" role="tooltip" hidden></div>
 
     <dialog id="sentence-capture-dialog" class="sentence-capture-dialog">
       <div class="sentence-capture-card">
@@ -240,12 +300,45 @@
       <span>해체된 의미의 서재 · Study View</span>
     </footer>
   </main>
+  <!-- Nata's Clock is intentionally independent of the ED/MUTE setting. -->
+  <button id="nata-clock-toggle" class="nata-clock-toggle" type="button" aria-label="Nata의 시계 열기" aria-controls="nata-clock-panel" aria-expanded="false" title="Nata의 시계"><span class="nata-clock-glyph" aria-hidden="true">⏱</span><img class="nata-clock-running-portrait" src="assets/nata.png" alt="" width="60" height="60" aria-hidden="true"></button>
+  <section id="nata-clock-panel" class="nata-clock-panel" aria-label="Nata의 시계" hidden>
+    <header class="nata-clock-heading">
+      <img class="nata-clock-portrait" src="assets/nata.png" alt="Nata" width="38" height="38">
+      <div class="nata-clock-heading-copy"><small>NATA</small><strong>Study Clock</strong></div>
+      <button id="nata-clock-close" class="nata-clock-close" type="button" aria-label="시계 접기">×</button>
+    </header>
+    <div id="nata-clock-time" class="nata-clock-time" role="timer">25:00</div>
+    <div id="nata-clock-caption" class="nata-clock-caption">집중 준비</div>
+    <div class="nata-clock-switch" role="group" aria-label="타이머 종류">
+      <button data-nata-mode="focus" type="button" class="is-active" aria-pressed="true">집중</button>
+      <button data-nata-mode="break" type="button" aria-pressed="false">휴식</button>
+    </div>
+    <div id="nata-clock-durations" class="nata-clock-durations" role="group" aria-label="시간 선택">
+      <button data-nata-minutes="15" type="button">15분</button>
+      <button data-nata-minutes="25" type="button" class="is-active">25분</button>
+      <button data-nata-minutes="50" type="button">50분</button>
+      <button data-nata-minutes="5" type="button" hidden>5분</button>
+      <button data-nata-minutes="10" type="button" hidden>10분</button>
+    </div>
+    <div class="nata-clock-controls">
+      <button id="nata-clock-start" type="button">시작</button>
+      <button id="nata-clock-pause" type="button" hidden>일시정지</button>
+      <button id="nata-clock-reset" type="button" disabled>초기화</button>
+    </div>
+    <p id="nata-clock-message" class="nata-clock-message" role="status">시간이 끝나도 자동으로 다음 단계가 시작되지는 않아.</p>
+  </section>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script src="core.js?v=0.21.1"></script>
   <script src="character.js?v=0.24.1"></script>
   <script src="sentence-archive.js?v=0.38"></script>
-  <script src="app.js?v=0.38"></script>
-  <script src="sentence-capture.js?v=0.38"></script>
+  <script src="app.js?v=0.48.3"></script>
+  <script src="sentence-capture.js?v=0.42"></script>
+  <script src="nata-clock.js?v=0.49.0"></script>
+  <script src="data-backup-core.js?v=0.49.0"></script>
+  <script src="data-backup.js?v=0.49.0"></script>
+  <script src="reader-annotations.js?v=0.45"></script>
+  <script src="analytics.js?v=0.47"></script>
 </body>
 </html>

@@ -150,12 +150,17 @@
     });
   }
 
+  // Window mode selects the soundtrack. BGM remains opt-in.
+  const bgmSource = () => state.prefs.windowMode === 'day' ? 'audio/bgm2.mp3' : 'audio/bgm.mp3';
   function ensureBgm() {
     if (state.bgm) return state.bgm;
-    const audio = new Audio('audio/bgm.mp3');
+    const audio = new Audio();
     audio.loop = true;
     audio.preload = 'none';
-    audio.addEventListener('error', () => { state.bgmNeedsGesture = false; console.warn('Nocturne BGM could not be loaded: web/audio/bgm.mp3'); });
+    audio.addEventListener('error', () => {
+      state.bgmNeedsGesture = false;
+      console.warn('Nocturn BGM file unavailable:', audio.getAttribute('src'));
+    });
     state.bgm = audio;
     return audio;
   }
@@ -166,6 +171,15 @@
       return;
     }
     const audio = ensureBgm();
+    const target = bgmSource();
+    if (audio.getAttribute('src') !== target) {
+      audio.pause();
+      // A mode change must replace the underlying media, not only the preference.
+      audio.setAttribute('src', target);
+      audio.currentTime = 0;
+      audio.load();
+      state.bgmNeedsGesture = false;
+    }
     audio.volume = Math.max(0, Math.min(1, Number(state.prefs.bgmVolume ?? .18)));
     const promise = audio.play();
     if (promise?.catch) promise.catch(() => { state.bgmNeedsGesture = true; });
@@ -808,6 +822,14 @@
     setMessageDockVisible(false);
   }
 
+  function openImageLightbox(button) {
+    if (!button || !ui.lightbox || !ui.lightboxImage) return;
+    ui.lightboxImage.src = button.dataset.imageSrc || '';
+    ui.lightboxImage.alt = button.dataset.imageAlt || '';
+    if (ui.lightboxCaption) ui.lightboxCaption.textContent = button.dataset.imageAlt || '';
+    ui.lightbox.showModal();
+  }
+
   function renderStage(slide) {
     if (!ui.stage) return;
     const mode = effectiveInteractionMode();
@@ -1116,6 +1138,7 @@
       clearTimeout(state.noteSaveTimer);
       saveLectureNote();
     }
+    const loadToken = state.lectureLoadToken = (state.lectureLoadToken || 0) + 1;
     state.lectureIndex = Math.min(Math.max(index,0), state.meta.lectures.length - 1);
     state.interaction.clear();
     state.lastCastVoiceEvent = '';
@@ -1123,6 +1146,7 @@
     localStorage.setItem(`deconstructed:lastlecture:v1:${state.meta.id}`, lecture.id);
     ui.status.textContent = 'Loading…';
     const source = await fetchText(`${state.seriesPath}/${lecture.file}`);
+    if (loadToken !== state.lectureLoadToken) return;
     state.currentSource = source;
     state.searchCache.set(lecture.id, {source, slides:null});
     const report = Core.validateDocument(source);
@@ -1139,6 +1163,7 @@
     renderProgress(); renderSection(); renderLectureNav(); updateUrl(); renderLibraryNavigator();
     playLectureTransition();
     ui.status.textContent = `Nocturne Format ${state.doc.formatVersion}${report.warnings.length ? ` · ${report.warnings.length} warning` : ''}`;
+    globalThis.NocturnAnalytics?.trackLecture(state.meta.id, lecture.id, lecture.title || state.doc.title);
   }
 
   function renderProgress() {
@@ -1149,6 +1174,7 @@
       return `<button type="button" data-index="${i}" data-type="${esc(slide.primary.type)}" data-quiz="${hasQuiz ? '1' : '0'}" data-cast="${hasCast ? '1' : '0'}" data-chapter="${hasChapter ? '1' : '0'}" aria-label="${i+1}번째 구간으로 이동"></button>`;
     }).join('');
     ui.progress.style.setProperty('--progress-edge', `${state.slides.length ? 50 / state.slides.length : 0}%`);
+    state.activeProgressButton = null;
     ui.progress.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => goSection(Number(btn.dataset.index))));
   }
 
@@ -1166,7 +1192,9 @@
     bindDialogueAvatarFallbacks();
     renderStage(slide);
     bindInteractiveEvents();
-    ui.progress.querySelectorAll('button').forEach((b,i) => b.classList.toggle('active', i === state.sectionIndex));
+    if (state.activeProgressButton) state.activeProgressButton.classList.remove('active');
+    state.activeProgressButton = ui.progress.children[state.sectionIndex] || null;
+    state.activeProgressButton?.classList.add('active');
     const progressRatio = state.slides.length <= 1 ? 1 : state.sectionIndex / (state.slides.length - 1);
     ui.progress.style.setProperty('--progress-ratio', String(progressRatio));
     document.body.dataset.activeType = primary.type;
@@ -1254,11 +1282,7 @@
 
       const imageButton = e.target.closest('[data-image-src]');
       if (imageButton && ui.reader.contains(imageButton)) {
-        if (!ui.lightbox || !ui.lightboxImage) return;
-        ui.lightboxImage.src = imageButton.dataset.imageSrc || '';
-        ui.lightboxImage.alt = imageButton.dataset.imageAlt || '';
-        if (ui.lightboxCaption) ui.lightboxCaption.textContent = imageButton.dataset.imageAlt || '';
-        ui.lightbox.showModal();
+        openImageLightbox(imageButton);
         return;
       }
 

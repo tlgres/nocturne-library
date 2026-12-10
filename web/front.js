@@ -35,6 +35,7 @@
     'culture':'교양과 취향, 생활의 기술과 처세를 가볍고 넓게 다루는 서가.'
   };
 
+  const zodiacGlyphs = ['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
   const categoryColors = ['#a9c7d6','#8eb4cf','#8aa7b6','#aa91c7','#a38fc0','#9db9ac','#9d91d2','#c5a373','#a8a0c8','#c89a9f','#829eb0','#bc92ae'];
   const constellationNames = { 'Capricorn':'capricorn', 'Scorpio':'scorpio' };
   const satellitePositions = [
@@ -139,7 +140,7 @@
     ui.liteCategories.innerHTML = state.categories.map((cat,i)=>{
       const items=seriesForCategory(cat.slug);
       const lectures=items.reduce((sum,x)=>sum+(x.data.lectures?.length||0),0);
-      return `<a class="lite-category-card" href="shelf.html?category=${encodeURIComponent(cat.slug)}"><small>${String(i+1).padStart(2,'0')}</small><span><strong>${esc(cat.ko)}</strong><em>${esc(cat.en)}</em></span><b>${items.length} · ${lectures}</b></a>`;
+      return `<a class="lite-category-card" href="shelf.html?category=${encodeURIComponent(cat.slug)}"><span class="lite-zodiac" aria-hidden="true"><span class="lite-zodiac-glyph">${zodiacGlyphs[i % zodiacGlyphs.length]}</span></span><span><strong>${esc(cat.ko)}</strong><em>${esc(cat.en)}</em></span><b>${items.length} · ${lectures}</b></a>`;
     }).join('');
     const recent=sortedRecent(state.series.filter(s=>!['diary','journal'].includes(s.data.kind))).slice(0,8);
     ui.liteRecent.innerHTML=recent.length?recent.map(s=>{
@@ -325,7 +326,9 @@
       try{
         const data=await fetchJson('about.json');
         const manifesto=(data.manifesto||[]).map(line=>line?`<p>${esc(line)}</p>`:'<div class="manifesto-gap"></div>').join('');
-        ui.portalContent.innerHTML=`<div class="portal-library-intro"><strong>${esc(data.libraryTitle||'해체된 의미의 서재')}</strong><span>${esc(data.libraryDescription||'')}</span></div><div class="manifesto">${manifesto}</div><div class="portal-about-meta"><strong>${esc(data.author||'저자')}</strong><span>${esc(data.bio||'')}</span></div>`;
+        const stats=await fetchJson('observatory-data.json').catch(()=>null);
+        const statLine=stats?`<div class="portal-census"><small>LIBRARY CENSUS</small><div><span><b>${Number(stats.books||0).toLocaleString('ko-KR')}</b> books</span><span><b>${Number(stats.lectures||0).toLocaleString('ko-KR')}</b> lectures</span></div></div>`:'';
+        ui.portalContent.innerHTML=`${statLine}<div class="portal-library-intro"><strong>${esc(data.libraryTitle||'해체된 의미의 서재')}</strong><span>${esc(data.libraryDescription||'')}</span></div><div class="manifesto">${manifesto}</div><div class="portal-about-meta"><strong>${esc(data.author||'저자')}</strong><span>${esc(data.bio||'')}</span></div>`;
       }catch(e){ui.portalContent.textContent=e.message;}
       return;
     }

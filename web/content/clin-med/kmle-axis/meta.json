@@ -8,16 +8,16 @@
   "language": "ko",
   "status": "ongoing",
   "createdAt": "2026-12-08",
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-09",
   "lectures": [
     {
       "id": "01",
       "file": "01.md",
       "title": "[영양] 1강. 태어나서 무엇을 먹일 것인가 — 수유, 특수분유, 선천대사질환",
       "createdAt": "2026-12-08",
-      "updatedAt": "2026-12-08",
+      "updatedAt": "2026-12-09",
       "publish": "public",
-      "characters": 24098,
+      "characters": 24106,
       "readMinutes": 44
     },
     {
@@ -25,10 +25,10 @@
       "file": "02.md",
       "title": "[식이] 2강. 무엇을 먹지 말아야 하는가 — 소화기, 간, 신장, 대사질환의 식이 처방",
       "createdAt": "2026-12-08",
-      "updatedAt": "2026-12-08",
+      "updatedAt": "2026-12-09",
       "publish": "public",
-      "characters": 23038,
-      "readMinutes": 42
+      "characters": 23225,
+      "readMinutes": 43
     },
     {
       "id": "03",
@@ -100,5 +100,6 @@
       "characters": 29452,
       "readMinutes": 54
     }
-  ]
+  ],
+  "bookIntroAudio": "assets/book-intro.wav"
 }

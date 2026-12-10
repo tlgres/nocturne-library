@@ -211,5 +211,7 @@
     }
   ],
   "createdAt": "2026-12-08",
-  "updatedAt": "2026-12-08"
+  "updatedAt": "2026-12-08",
+  "bookIntroAudio": "assets/book-intro.wav",
+  "prologue": "이것은 어느 귤나무의 겨울나기 이야기.\n겨울밤 얼어붙은 미리내를 건너는 귤은,\n무슨 열매의 꿈을 꾸는가?"
 }

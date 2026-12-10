@@ -7,7 +7,7 @@
   "language": "ko",
   "status": "ongoing",
   "createdAt": "2026-11-27",
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-08",
   "lectures": [
     {
       "id": "01",
@@ -115,5 +115,7 @@
     }
   ],
   "prologue": "어떤 노래는 첫 소절부터 이미 오래되었다. \n\n달은 이백이 먼저 보았고, 강남의 비는 수많은 시인이 지나갔으며, \n낙양과 장안과 양주는 노랫말에 들어오기 오래전부터 기억의 장소였다. \n\n오늘의 국풍음악은 그 오래된 어휘들을 다시 불러내어 전혀 새로운 노래를 만든다. 한 곡을 듣되 그 뒤에 숨어 있는 시 한 수, 고사 하나, 오래된 이미지 하나를 함께 읽어보자. \n\n음악은 몇 분이면 끝나지만, \n그 한 구절이 지나온 시간은 때로 천 년보다 길다.",
-  "cover": "assets/cover.png"
+  "cover": "assets/cover.png",
+  "publish": "public",
+  "bookIntroAudio": "assets/book-intro.wav"
 }

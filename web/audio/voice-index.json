@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-08T04:40:46.632Z",
+  "generatedAt": "2026-12-09T15:16:08.420Z",
   "transition": [
     "audio/transition/t_01.wav",
     "audio/transition/t_02.wav",
@@ -87,7 +87,24 @@
     }
   },
   "events": {
-    "ED": {},
+    "ED": {
+      "quiz-correct": [
+        "audio/Ed/events/quiz-correct/audio (3).wav",
+        "audio/Ed/events/quiz-correct/audio (4).wav",
+        "audio/Ed/events/quiz-correct/audio (5).wav",
+        "audio/Ed/events/quiz-correct/audio (6).wav",
+        "audio/Ed/events/quiz-correct/audio (7).wav",
+        "audio/Ed/events/quiz-correct/audio (8).wav"
+      ],
+      "quiz-wrong": [
+        "audio/Ed/events/quiz-wrong/audio (11).wav",
+        "audio/Ed/events/quiz-wrong/audio (12).wav",
+        "audio/Ed/events/quiz-wrong/audio (3).wav",
+        "audio/Ed/events/quiz-wrong/audio (4).wav",
+        "audio/Ed/events/quiz-wrong/audio (5).wav",
+        "audio/Ed/events/quiz-wrong/audio (9).wav"
+      ]
+    },
     "MUTE": {}
   }
 }

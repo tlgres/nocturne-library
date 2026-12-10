@@ -3,11 +3,47 @@
   const $ = id => document.getElementById(id);
   const state = { series:null, existingLecture:null, validation:null, speakerDrafts:{}, dirty:false, pendingCoverFile:null, coverCleared:false, pendingBookIntroFile:null, bookIntroCleared:false, expandedCats:new Set(), expandedSeries:new Set(), cleanupReview:null };
   const el = {};
-  const ids = ['repoState','reconnectBtn','chooseRepoBtn','newSeriesBtn','libraryTree','categorySelect','seriesSelect','newPrologueBtn','newLectureBtn','modeBanner','lectureTitle','lectureId','lectureFile','lectureVideoUrl','lecturePublish','sourceInput','analyzeBtn','clearBtn','speakerPanel','speakerList','validationSummary','stats','issues','preview','saveMessage','saveBtn','seriesDialog','seriesForm','newSeriesCategory','newSeriesId','newSeriesTitle','newSeriesDescription','newSeriesPublish','newSeriesKind','newSeriesCategoryField','createSeriesBtn','editSeriesBtn','seriesEditDialog','seriesEditForm','editSeriesTitle','editSeriesDescription','editSeriesPublish','editSeriesPrologue','prologueCount','coverPreview','coverPath','pickCoverBtn','clearCoverBtn','bookIntroPath','pickBookIntroBtn','clearBookIntroBtn','pageIntroBtn','pageIntroDialog','pageIntroForm','pageLibraryTitle','pageLibraryDescription','pageAuthor','pageEntranceNotice','pageBio','pageManifesto','savePageIntroBtn','refreshVoiceIndexBtn','saveSeriesMetaBtn','insertImageBtn','paragraphCleanupBtn','replaceToolBtn','stripLinksBtn','stripBoldBtn','deleteLectureBtn','paragraphCleanupDialog','paragraphCleanupForm','cleanupLineSpacing','cleanupShortLimit','cleanupTargetLimit','cleanupRebuildBtn','cleanupSummary','cleanupReview','cleanupApplyBtn','replaceDialog','replaceFind','replaceWith','replaceCount','replaceAllBtn'];
+  const ids = ['repoState','reconnectBtn','chooseRepoBtn','newSeriesBtn','libraryTree','categorySelect','seriesSelect','newPrologueBtn','newLectureBtn','modeBanner','lectureTitle','lectureId','lectureFile','lectureVideoUrl','lecturePublish','sourceInput','analyzeBtn','clearBtn','speakerPanel','speakerList','validationSummary','stats','issues','preview','saveMessage','saveBtn','seriesDialog','seriesForm','newSeriesCategory','newSeriesId','newSeriesTitle','newSeriesDescription','newSeriesPublish','newSeriesKind','newSeriesCategoryField','createSeriesBtn','editSeriesBtn','seriesEditDialog','seriesEditForm','editSeriesTitle','editSeriesDescription','editSeriesPublish','editSeriesPrologue','prologueCount','coverPreview','coverPath','pickCoverBtn','clearCoverBtn','bookIntroPath','pickBookIntroBtn','clearBookIntroBtn','pageIntroBtn','pageIntroDialog','pageIntroForm','pageLibraryTitle','pageLibraryDescription','pageAuthor','pageEntranceNotice','pageBio','pageManifesto','savePageIntroBtn','refreshVoiceIndexBtn','refreshObservatoryBtn','saveSeriesMetaBtn','insertImageBtn','paragraphCleanupBtn','replaceToolBtn','stripLinksBtn','stripBoldBtn','deleteLectureBtn','deleteSeriesBtn','smartCleanupBtn','smartCleanupDialog','smartCleanupClose','smartCleanupCancel','smartCleanupItems','smartCleanupSummary','smartCleanupApply','paragraphCleanupDialog','paragraphCleanupForm','cleanupLineSpacing','cleanupShortLimit','cleanupTargetLimit','cleanupRebuildBtn','cleanupSummary','cleanupReview','cleanupApplyBtn','replaceDialog','replaceFind','replaceWith','replaceCount','replaceAllBtn','readerAdminBtn','cleanupInboxBtn','cleanupInboxCount','cleanupInboxDialog','cleanupInboxClose','cleanupInboxList','cleanupInboxExport','cleanupInboxImport','cleanupInboxFile'];
 
   function initEls() { ids.forEach(id => el[id] = $(id)); }
+  // Header menus are layout-only; their buttons keep their existing IDs and listeners.
+  document.addEventListener('click', event => {
+    const openMenus = [...document.querySelectorAll('.wizard-toolbar-menu[open]')];
+    for (const menu of openMenus) {
+      if (!menu.contains(event.target) || event.target.closest('.wizard-menu-popover button, .wizard-menu-popover a')) menu.open=false;
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if(event.key==='Escape') document.querySelectorAll('.wizard-toolbar-menu[open]').forEach(menu=>menu.open=false);
+  });
   function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
   function setMessage(text, tone='') { el.saveMessage.textContent = text; el.saveMessage.dataset.tone = tone; }
+
+  const READER_ADMIN_KEY = 'nocturn:reader-admin:v1';
+  const CLEANUP_QUEUE_KEY = 'nocturn:cleanup-queue:v1';
+  function cleanupQueueLoad() { try { const rows=JSON.parse(localStorage.getItem(CLEANUP_QUEUE_KEY)||'[]'); return Array.isArray(rows)?rows:[]; } catch { return []; } }
+  function cleanupQueueSave(rows) { localStorage.setItem(CLEANUP_QUEUE_KEY, JSON.stringify(rows)); updateCleanupInboxCount(); }
+  function updateCleanupInboxCount() { if(el.cleanupInboxCount) el.cleanupInboxCount.textContent=String(cleanupQueueLoad().length); }
+  function updateReaderAdminButton() { if(!el.readerAdminBtn)return; const on=localStorage.getItem(READER_ADMIN_KEY)==='1'; el.readerAdminBtn.textContent=`Reader Admin: ${on?'ON':'OFF'}`; el.readerAdminBtn.dataset.active=on?'true':'false'; }
+  function renderCleanupInbox() {
+    const rows=cleanupQueueLoad(); updateCleanupInboxCount();
+    if(!el.cleanupInboxList)return;
+    const typeLabel={delete:'DELETE',replace:'REPLACE',image:'IMAGE',block:'BLOCK'};
+    const actionLabel={delete:'원문에서 삭제',replace:'문구 교체',image:'이미지 삽입',block:'블록 변경'};
+    const detail=item=>item.type==='replace'?`<div class="cleanup-inbox-detail"><b>→</b> ${esc(item.replacement||'')}</div>`:item.type==='image'?`<div class="cleanup-inbox-detail"><b>URL</b> ${esc(item.url||'')}</div>`:item.type==='block'?`<div class="cleanup-inbox-detail"><b>→</b> [[${esc(item.blockType||'NORMAL')}]]</div>`:'';
+    el.cleanupInboxList.innerHTML=rows.length?rows.map(raw=>{const item={type:'delete',...raw};return `<article class="cleanup-inbox-item" data-cleanup-id="${esc(item.id)}"><div class="cleanup-inbox-meta"><b><span class="editorial-type type-${esc(item.type)}">${typeLabel[item.type]||esc(item.type)}</span> ${esc(item.seriesTitle||item.seriesId||'?')}</b><span>${esc(item.lectureId||'?')} · ${esc(item.lectureTitle||'')}</span></div><blockquote>${esc(item.text||'')}</blockquote>${detail(item)}<div class="cleanup-inbox-context">${item.before?`…${esc(item.before)}`:''}<mark>${esc(item.text||'')}</mark>${item.after?`${esc(item.after)}…`:''}</div><div class="cleanup-inbox-row-actions"><button type="button" data-cleanup-action="open" class="ghost">원문 열기</button><button type="button" data-cleanup-action="apply" class="primary">${actionLabel[item.type]||'적용'}</button><button type="button" data-cleanup-action="dismiss" class="ghost danger">목록에서 제거</button></div></article>`}).join(''):'<div class="cleanup-empty">Editorial inbox가 비어 있습니다.</div>';
+  }
+  async function openCleanupSource(item) {
+    const series=repo.getSeriesById(item.seriesId); if(!series) throw new Error('시리즈를 찾지 못했습니다.');
+    const lecture=(series.meta.lectures||[]).find(x=>String(x.id)===String(item.lectureId)); if(!lecture) throw new Error('강의를 찾지 못했습니다.');
+    state.expandedCats.add(series.meta.kind==='diary'?'__diary':series.meta.kind==='journal'?'__journal':series.meta.category); state.expandedSeries.add(series.meta.id);
+    await loadExistingLecture(series.meta.id,lecture.id); renderTree();
+    const needle=String(item.text||'').trim(); const idx=needle?el.sourceInput.value.indexOf(needle):-1;
+    if(idx>=0){el.sourceInput.focus();el.sourceInput.setSelectionRange(idx,idx+needle.length);el.sourceInput.scrollTop=Math.max(0,(idx/el.sourceInput.value.length)*el.sourceInput.scrollHeight-100);}
+  }
+  function exportCleanupQueue(){
+    const blob=new Blob([JSON.stringify({schemaVersion:1,exportedAt:new Date().toISOString(),items:cleanupQueueLoad()},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nocturn-editorial-queue.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);
+  }
 
   function populateCategorySelects() {
     const html = repo.categories.map(c => `<option value="${esc(c.slug)}">${esc(c.ko)} · ${esc(c.en)}</option>`).join('');
@@ -134,8 +170,22 @@
     const s = result.stats;
     const items = [['문자',s.characters.toLocaleString()],['블록',s.blocks],['FOCUS',s.FOCUS||0],['STOP',s.STOP||0],['QUIZ',s.QUIZ||0],['CAST',s.CAST||0],['DIALOGUE',s.DIALOGUE||0],['CLOZE',s.CLOZE||0]];
     el.stats.innerHTML = items.map(([k,v]) => `<span><b>${esc(v)}</b>${esc(k)}</span>`).join('');
-    el.issues.innerHTML = result.issues.length ? result.issues.map(x => `<div class="issue ${x.level}"><b>${x.level.toUpperCase()}</b><span>${esc(x.message)}</span></div>`).join('') : '<div class="issue ok"><b>OK</b><span>Format 1.0 검사에서 문제를 찾지 못했습니다.</span></div>';
+    el.issues.innerHTML = result.issues.length ? result.issues.map((x,i) => `<div class="issue ${x.level}"><b>${x.level.toUpperCase()}</b><div class="issue-details"><span>${esc(x.message)}</span><small class="issue-location">${Number.isFinite(x.line) ? `${x.line}행 · ${x.column}열` : '강의 메타데이터'} · ${esc(x.code)}</small></div>${Number.isFinite(x.offset)?`<button type="button" class="ghost" data-issue-index="${i}">위치로 이동</button>`:''}</div>`).join('') : '<div class="issue ok"><b>OK</b><span>Format 1.0 검사에서 문제를 찾지 못했습니다.</span></div>';
     el.saveBtn.disabled = !repo.root || !state.series || !el.sourceInput.value.trim() || !result.valid;
+  }
+
+  function goToIssue(issue) {
+    if (!issue || !Number.isFinite(issue.offset)) return;
+    const start = Math.max(0, Math.min(el.sourceInput.value.length, issue.offset));
+    const end = Math.min(el.sourceInput.value.length, start + Math.max(1,issue.length||1));
+    el.sourceInput.focus();
+    el.sourceInput.setSelectionRange(start,end);
+    // Scroll the editor to the exact source line (not rendered preview position).
+    const line = el.sourceInput.value.slice(0,start).split('\n').length;
+    const style = getComputedStyle(el.sourceInput);
+    const lineHeight = parseFloat(style.lineHeight) || 23;
+    el.sourceInput.scrollTop = Math.max(0, (line-3) * lineHeight);
+    el.sourceInput.scrollIntoView({ block:'center', behavior:'smooth' });
   }
 
   function renderSpeakers(result) {
@@ -306,6 +356,65 @@
     setMessage(`문단 정리 완료 · 빈 줄 ${review.lineSpacingAdded}곳 보정 · 짧은 문단 경계 ${replacements.size}곳 이어붙임`, 'ok');
   }
 
+  function createSmartCleanup(source) {
+    const rows = source.split('\n');
+    const edits=[]; let fence=false;
+    const citationPattern=/(?:cite[^]*|【\d+†[^】]+】|\[cite:[^\]]+\])/g;
+    const texStart=/^\s*\\(?:\[(?!\[)|\]|\(|\)|begin\b|end\b|frac\b|sqrt\b|sum\b|int\b|prod\b|lim\b|text\b|alpha\b|beta\b|gamma\b|theta\b|pi\b)/;
+    const entityPattern=/&#(?:x[0-9a-f]+|\d+);|&(?:nbsp|amp|lt|gt|quot);/gi;
+    const entityMap={'&nbsp;':' ','&#x20;':' ','&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"'};
+    const backslashCandidates = rows.filter(row=>/^\\[^\\]/.test(row) && (!texStart.test(row) || /^\\\[\[(?:NORMAL|FAST|FOCUS|STOP|SIDE|CAST|QUIZ|DIALOGUE|END)/i.test(row))).length;
+    for (let i=0;i<rows.length;i++) {
+      const row=rows[i]; const trim=row.trim();
+      if (/^(```|~~~)/.test(trim)) { fence=!fence; continue; }
+      if (fence) continue;
+      if (backslashCandidates>=3 && /^\\[^\\]/.test(row) && (!texStart.test(row) || /^\\\[\[(?:NORMAL|FAST|FOCUS|STOP|SIDE|CAST|QUIZ|DIALOGUE|END)/i.test(row))) {
+        edits.push({line:i,kind:'이스케이프 접두사',before:row,after:row.slice(1),selected:true});
+      }
+      let next = row.replace(entityPattern, token=>{
+        const lower=token.toLowerCase();
+        if (entityMap[lower]!==undefined) return entityMap[lower];
+        const hex=/^&#x([\da-f]+);$/i.exec(token), dec=/^&#(\d+);$/.exec(token);
+        const point=hex?parseInt(hex[1],16):dec?parseInt(dec[1],10):0;
+        if(point===32 || point===160) return ' ';
+        if(point>=33 && point<=126) return String.fromCodePoint(point);
+        return token;
+      });
+      if (next!==row) edits.push({line:i,kind:'HTML 엔티티',before:row,after:next,selected:true});
+      next=row.replace(citationPattern,'');
+      if(next!==row) edits.push({line:i,kind:'AI 출처 잔해',before:row,after:next,selected:false});
+    }
+    return edits;
+  }
+  function showSmartCleanup() {
+    const edits=createSmartCleanup(el.sourceInput.value);
+    state.smartCleanup={base:el.sourceInput.value,edits};
+    el.smartCleanupSummary.textContent=edits.length ? `${edits.length}개 후보 · 체크된 것만 적용합니다. 출처 잔해는 기본 미선택.` : '정리 후보가 없습니다.';
+    el.smartCleanupItems.innerHTML=edits.map((e,i)=>`<div class="smart-cleanup-item"><input type="checkbox" data-cleanup-index="${i}" ${e.selected?'checked':''}><label><b>${e.line+1}행 · ${esc(e.kind)}</b><code>${esc(e.before.slice(0,250))}</code><small>↓ 변경 후</small><code class="after">${esc(e.after.slice(0,250))}</code></label></div>`).join('') || '<p class="muted">변경할 내용이 없습니다.</p>';
+    el.smartCleanupDialog.showModal();
+  }
+  function applySmartCleanup() {
+    const review=state.smartCleanup;
+    if(!review) return;
+    if(el.sourceInput.value!==review.base){setMessage('본문이 변경되었습니다. 정리 후보를 다시 계산하세요.','error');el.smartCleanupDialog.close();return;}
+    const checked=[...el.smartCleanupItems.querySelectorAll('input[data-cleanup-index]:checked')].map(n=>review.edits[Number(n.dataset.cleanupIndex)]);
+    const changes=new Map();
+    for(const e of checked){
+      // Apply distinct transformation kinds to the evolving original line.
+      let line=changes.get(e.line)??review.base.split('\n')[e.line];
+      if(e.kind==='이스케이프 접두사' && line.startsWith('\\')) line=line.slice(1);
+      if(e.kind==='HTML 엔티티') {
+        const first=createSmartCleanup(line).find(x=>x.kind==='HTML 엔티티');
+        if(first)line=first.after;
+      }
+      if(e.kind==='AI 출처 잔해')line=line.replace(/(?:cite[^]*|【\d+†[^】]+】|\[cite:[^\]]+\])/g,'');
+      changes.set(e.line,line);
+    }
+    const lines=review.base.split('\n');for(const [i,val] of changes)lines[i]=val;
+    el.sourceInput.value=lines.join('\n');el.smartCleanupDialog.close();state.smartCleanup=null;analyze();
+    setMessage(`AI 붙여넣기 정리 ${checked.length}개 적용 완료. 저장 전 본문을 확인하세요.`,'ok');
+  }
+
   function analyze() {
     deriveTitle();
     const result = WizardValidator.validate(el.sourceInput.value, validateContext());
@@ -435,6 +544,20 @@
     el.categorySelect.addEventListener('change', () => { populateSeriesSelect(); beginNewLecture(true); });
     el.seriesSelect.addEventListener('change', () => { state.series = repo.getSeriesById(el.seriesSelect.value); beginNewLecture(true); });
     el.editSeriesBtn.addEventListener('click', openSeriesEditor);
+    el.deleteSeriesBtn?.addEventListener('click', async () => {
+      const series=state.series;
+      if(!repo.root || !series?.meta) return setMessage('삭제할 책을 선택하세요.','error');
+      if(!confirm(`책 「${series.meta.title}」 전체를 삭제합니다.\n\n포함된 강의, 이미지, 음성 파일과 서가 등록이 모두 삭제됩니다. Git 백업 여부를 확인하세요.`))return;
+      const answer=prompt(`최종 확인: 책 ID ${series.meta.id} 를 정확히 입력하세요.`,'');
+      if(answer!==series.meta.id){setMessage('책 삭제가 취소되었습니다.','error');return;}
+      try { await repo.deleteSeries(series);state.series=null;state.existingLecture=null;state.expandedSeries.delete(series.meta.id);populateCategorySelects();populateSeriesSelect();renderTree();beginNewLecture(true);setMessage(`책 ${series.meta.id} 삭제 완료 · Git에서 복구할 수 있습니다.`,'ok'); }
+      catch(err){setMessage(err.message,'error');alert(err.message);}
+    });
+    el.issues.addEventListener('click',e=>{const btn=e.target.closest('[data-issue-index]');if(btn)goToIssue(state.validation?.issues[Number(btn.dataset.issueIndex)]);});
+    el.smartCleanupBtn?.addEventListener('click',showSmartCleanup);
+    el.smartCleanupApply?.addEventListener('click',applySmartCleanup);
+    el.smartCleanupCancel?.addEventListener('click',()=>el.smartCleanupDialog.close());
+    el.smartCleanupClose?.addEventListener('click',()=>el.smartCleanupDialog.close());
     el.newLectureBtn.addEventListener('click', () => beginNewLecture(true));
     el.newPrologueBtn.addEventListener('click', beginPrologue);
     el.newSeriesBtn.addEventListener('click', () => { if (!repo.root) return setMessage('먼저 Repository를 선택하세요.', 'error'); el.newSeriesKind.value='lecture'; if(el.newSeriesPublish) el.newSeriesPublish.value='public'; const desired=repo.categories.some(c=>c.slug===el.categorySelect.value)?el.categorySelect.value:repo.categories[0]?.slug; el.newSeriesCategory.value=desired||''; el.newSeriesCategory.disabled=false; el.newSeriesCategoryField?.classList.remove('is-disabled'); el.seriesDialog.showModal(); });
@@ -531,11 +654,27 @@ ${lec.file} 파일과 목차 항목을 삭제합니다. 계속할까요?`)) retu
     };
     el.newSeriesKind.addEventListener('change',syncSeriesKind); syncSeriesKind();
 
+    el.readerAdminBtn?.addEventListener('click',()=>{const on=localStorage.getItem(READER_ADMIN_KEY)==='1';if(on)localStorage.removeItem(READER_ADMIN_KEY);else localStorage.setItem(READER_ADMIN_KEY,'1');updateReaderAdminButton();setMessage(`Reader Admin ${on?'OFF':'ON'} · 같은 origin의 Reader에 적용됩니다.`,'ok');});
+    el.cleanupInboxBtn?.addEventListener('click',()=>{renderCleanupInbox();el.cleanupInboxDialog?.showModal();});
+    el.cleanupInboxClose?.addEventListener('click',()=>el.cleanupInboxDialog?.close());
+    el.cleanupInboxDialog?.addEventListener('click',e=>{if(e.target===el.cleanupInboxDialog)el.cleanupInboxDialog.close();});
+    el.cleanupInboxList?.addEventListener('click',async e=>{const card=e.target.closest('[data-cleanup-id]');const action=e.target.closest('[data-cleanup-action]')?.dataset.cleanupAction;if(!card||!action)return;const rows=cleanupQueueLoad();const item=rows.find(x=>x.id===card.dataset.cleanupId);if(!item)return;try{if(action==='dismiss'){cleanupQueueSave(rows.filter(x=>x.id!==item.id));renderCleanupInbox();return;}if(action==='open'){if(!repo.root)throw new Error('Repository를 먼저 연결하세요.');await openCleanupSource(item);el.cleanupInboxDialog.close();setMessage('Cleanup 후보의 원문을 열었습니다.','ok');return;}if(action==='apply'){if(!repo.root)throw new Error('Repository를 먼저 연결하세요.');const type=item.type||'delete';const labels={delete:'삭제',replace:'교체',image:'이미지 삽입',block:'블록 변경'};if(!confirm(`${labels[type]||'편집'} 작업을 원문에 적용할까요?\n\n${item.text}`))return;const result=await repo.applyEditorialItem({...item,type});cleanupQueueSave(rows.filter(x=>x.id!==item.id));renderCleanupInbox();renderTree();setMessage(`${result.file} · ${labels[type]||'편집'} 적용 완료`,'ok');}}catch(err){setMessage(err.message,'error');alert(err.message);}});
+    el.cleanupInboxExport?.addEventListener('click',exportCleanupQueue);
+    el.cleanupInboxImport?.addEventListener('click',()=>el.cleanupInboxFile?.click());
+    el.cleanupInboxFile?.addEventListener('change',async()=>{const file=el.cleanupInboxFile.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());const incoming=Array.isArray(data)?data:Array.isArray(data.items)?data.items:[];const current=cleanupQueueLoad();const ids=new Set(current.map(x=>x.id));for(const item of incoming){if(item&&item.id&&!ids.has(item.id)){current.push(item);ids.add(item.id);}}cleanupQueueSave(current);renderCleanupInbox();setMessage(`Editorial queue ${incoming.length}개 가져오기 완료`,'ok');}catch(err){setMessage(`Editorial queue 가져오기 실패: ${err.message}`,'error');}finally{el.cleanupInboxFile.value='';}});
+
+    el.refreshObservatoryBtn?.addEventListener('click', async () => {
+      if (!repo.root) { setMessage('Repository를 먼저 연결하세요.','error'); return; }
+      try {
+        const data=await repo.refreshObservatoryStats();
+        setMessage(`관측소 갱신 · ${data.books}권 / ${data.lectures}강 / ${data.characters.toLocaleString()}자`,'ok');
+      } catch(error) { setMessage(`관측소 갱신 실패: ${error.message}`,'error'); }
+    });
     el.saveBtn.addEventListener('click', save);
   }
 
   document.addEventListener('DOMContentLoaded', async () => {
-    initEls(); wire(); analyze();
+    initEls(); wire(); analyze(); updateReaderAdminButton(); updateCleanupInboxCount();
     if (!window.showDirectoryPicker) setMessage('Chrome/Edge의 localhost 환경에서 열어주세요. File System Access API가 필요합니다.', 'error');
   });
 })();

@@ -74,5 +74,7 @@
       "characters": 5682,
       "readMinutes": 11
     }
-  ]
+  ],
+  "publish": "public",
+  "bookIntroAudio": "assets/book-intro.wav"
 }

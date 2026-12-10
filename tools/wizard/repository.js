@@ -302,6 +302,7 @@
     }
 
     async refreshSeoFiles() {
+      try { await this.refreshObservatoryStats(); } catch (error) { console.warn('관측소 통계 갱신 실패:',error); }
       let config = { siteName: '해체된 의미의 서재', baseUrl: 'https://tlgres.github.io/nocturne-library/' };
       try { config = { ...config, ...(await this.readJson('web/site.json')) }; } catch (_) {}
       let base = String(config.baseUrl || '').trim();
@@ -329,6 +330,45 @@
       lines.push('</urlset>');
       await this.writeText('web/sitemap.xml', lines.join('\n') + '\n');
       await this.writeText('web/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${base}sitemap.xml\n`);
+    }
+
+    async refreshObservatoryStats() {
+      const Model = globalThis.NocturnObservatoryCore;
+      if (!Model) throw new Error('observatory-core.js를 불러오지 못했습니다.');
+      let previous = null;
+      try { previous = await this.readJson('web/observatory-data.json'); } catch (_) {}
+      const oldCache = previous?.contentCache || {};
+      const contentCache = {};
+      const items = this.series.filter(x => Model.publicSeries(x.meta)).map(x => ({meta:x.meta,base:x.base,charCounts:{}}));
+      const jobs=[];
+      for (const item of items) for (const lecture of Model.publicLectures(item.meta)) {
+        if (!lecture.file || /[\\/]/.test(lecture.file)) continue;
+        jobs.push({item,lecture,path:`${item.base}/${lecture.file}`});
+      }
+      let cursor=0;
+      let missing=0;
+      const worker=async()=>{
+        while (cursor<jobs.length) {
+          const job=jobs[cursor++];
+          try {
+            const handle=await this.getFileHandle(job.path,false);
+            const file=await handle.getFile();
+            const stamp=`${file.size}:${file.lastModified}`;
+            const old=oldCache[job.path];
+            const count=(old && old.stamp===stamp && Number.isFinite(old.chars))
+              ? old.chars : Model.visibleCharacters(await file.text());
+            contentCache[job.path]={stamp,chars:count};
+            job.item.charCounts[job.lecture.file]=count;
+          } catch (_) { missing++; }
+        }
+      };
+      await Promise.all(Array.from({length:Math.min(jobs.length,6)},()=>worker()));
+      const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'});
+      const data=Model.snapshot({items,categories:this.categories,previous,today});
+      data.contentCache=contentCache; // Reuse unchanged files on the next save.
+      if (missing) data.missingLectures=missing;
+      await this.writeJson('web/observatory-data.json',data);
+      return data;
     }
 
     getSeriesById(id) {
@@ -427,6 +467,22 @@
     }
 
 
+    async deleteSeries(series) {
+      if (!this.root || !series?.meta?.id) throw new Error('삭제할 책을 선택하세요.');
+      const entry = (this.library?.series || []).find(x => x.path === series.entry?.path);
+      if (!entry) throw new Error('서가에 등록된 책을 찾지 못했습니다.');
+      const baseParts = parts(series.base);
+      if (baseParts.length !== 4 || baseParts[0] !== 'web' || baseParts[1] !== 'content' || !['diary','journal'].includes(baseParts[2]) && !this.categories.some(c => c.slug === baseParts[2])) throw new Error('책 폴더 위치가 예상과 다릅니다. 삭제를 중단합니다.');
+      const parent = await this.getDirectory(baseParts.slice(0, -1).join('/'), false);
+      // Remove the actual folder; otherwise the automatic library indexer restores it.
+      await parent.removeEntry(baseParts.at(-1), { recursive:true });
+      this.library.series = this.library.series.filter(x => x.path !== entry.path);
+      await this.writeJson('web/library.json', this.library);
+      await this.reload();
+      await this.refreshSeoFiles();
+      return true;
+    }
+
     async deleteLecture(series, lectureId) {
       if (!series?.meta) throw new Error('시리즈가 선택되지 않았습니다.');
       const index = (series.meta.lectures || []).findIndex(x => String(x.id) === String(lectureId));
@@ -516,6 +572,147 @@
       await this.writeFile(`${series.base}/assets/${filename}`, file);
       return `assets/${filename}`;
     }
+
+    _cleanupProjection(source) {
+      const out = [];
+      const ranges = [];
+      const push = (text, start, end) => {
+        for (const ch of String(text || '')) { out.push(ch); ranges.push({ start, end }); }
+      };
+      for (let i = 0; i < source.length;) {
+        const rest = source.slice(i);
+        const link = /^!?\[([^\]\n]*)\]\(([^)\n]*)\)/.exec(rest);
+        if (link) { push(link[1], i, i + link[0].length); i += link[0].length; continue; }
+        const auto = /^<((?:https?:\/\/|mailto:)[^>]+)>/.exec(rest);
+        if (auto) { push(auto[1], i, i + auto[0].length); i += auto[0].length; continue; }
+        const entity = /^&(?:#x[0-9a-f]+|#\d+|nbsp);/i.exec(rest);
+        if (entity) { push(' ', i, i + entity[0].length); i += entity[0].length; continue; }
+        const ch = source[i];
+        if ('*_~`'.includes(ch)) { i++; continue; }
+        if ((ch === '#' || ch === '>') && (i === 0 || source[i-1] === '\n')) { i++; if (source[i] === ' ') i++; continue; }
+        push(ch, i, i + 1); i++;
+      }
+      let text = '', map = [], inSpace = false;
+      for (let i = 0; i < out.length; i++) {
+        const ch = out[i];
+        if (/\s/.test(ch)) {
+          if (!inSpace && text.length) { text += ' '; map.push(ranges[i]); }
+          inSpace = true;
+        } else { text += ch; map.push(ranges[i]); inSpace = false; }
+      }
+      if (text.endsWith(' ')) { text = text.slice(0,-1); map.pop(); }
+      return { text, map };
+    }
+
+    _cleanupProjectedMatches(source, selected) {
+      const needle = String(selected || '').replace(/\s+/g, ' ').trim();
+      if (!needle) return [];
+      const projected = this._cleanupProjection(source);
+      const matches = [];
+      for (let pos = projected.text.indexOf(needle); pos >= 0; pos = projected.text.indexOf(needle, pos + Math.max(1, needle.length))) {
+        const first = projected.map[pos], last = projected.map[pos + needle.length - 1];
+        if (first && last) matches.push({ start:first.start, end:last.end });
+      }
+      const unique=[]; const seen=new Set();
+      for(const m of matches){const key=`${m.start}:${m.end}`;if(!seen.has(key)){seen.add(key);unique.push(m);}}
+      return unique;
+    }
+
+    _editorialContextScore(source, match, item) {
+      const normalize = value => this._cleanupProjection(String(value || '')).text.replace(/\s+/g, ' ').trim();
+      const before = normalize(item?.before), after = normalize(item?.after);
+      const left = normalize(source.slice(Math.max(0, match.start - 500), match.start));
+      const right = normalize(source.slice(match.end, Math.min(source.length, match.end + 500)));
+      let score = 0;
+      if (before) {
+        const tail = before.slice(-80);
+        for (let n = Math.min(tail.length, left.length); n >= 8; n--) { if (left.endsWith(tail.slice(-n))) { score += n; break; } }
+      }
+      if (after) {
+        const head = after.slice(0, 80);
+        for (let n = Math.min(head.length, right.length); n >= 8; n--) { if (right.startsWith(head.slice(0, n))) { score += n; break; } }
+      }
+      return score;
+    }
+
+    _locateEditorialSelection(source, item) {
+      const selected = String(item?.text || '').replace(/\s+/g, ' ').trim();
+      if (!selected) throw new Error('선택 문자열이 비어 있습니다.');
+      let matches = this._cleanupProjectedMatches(source, selected);
+      if (!matches.length) {
+        const exact=[]; const raw=String(item?.text||'').trim();
+        for(let pos=source.indexOf(raw); raw && pos>=0; pos=source.indexOf(raw,pos+Math.max(1,raw.length))) exact.push({start:pos,end:pos+raw.length});
+        matches=exact;
+      }
+      if (!matches.length) throw new Error('원문에서 선택 문자열을 찾지 못했습니다. Reader 렌더링과 Markdown 원문이 다를 수 있습니다.');
+      if (matches.length === 1) return matches[0];
+      const ranked=matches.map(m=>({m,score:this._editorialContextScore(source,m,item)})).sort((a,b)=>b.score-a.score);
+      if(ranked[0]?.score>0 && (!ranked[1] || ranked[0].score>ranked[1].score)) return ranked[0].m;
+      throw new Error(`같은 후보가 ${matches.length}곳에 있어 자동 적용하지 않았습니다. 원문에서 직접 확인하세요.`);
+    }
+
+    async applyEditorialItem(item) {
+      if (!this.root) throw new Error('Repository를 먼저 연결하세요.');
+      const series = this.getSeriesById(item?.seriesId);
+      if (!series?.meta) throw new Error(`시리즈를 찾지 못했습니다: ${item?.seriesId || '?'}`);
+      const lecture = (series.meta.lectures || []).find(x => String(x.id) === String(item?.lectureId));
+      if (!lecture) throw new Error(`강의를 찾지 못했습니다: ${item?.lectureId || '?'}`);
+      const source = await this.loadLecture(series, lecture);
+      const type = item?.type || 'delete';
+      const match = this._locateEditorialSelection(source, item);
+      let next = source;
+
+      if (type === 'delete') {
+        let {start,end}=match;
+        while (start > 0 && '*_~`'.includes(source[start - 1])) start--;
+        while (end < source.length && '*_~`'.includes(source[end])) end++;
+        next = source.slice(0,start) + source.slice(end);
+        next = next.replace(/^[ \t]*(?:&#x20;|&#32;|&nbsp;)[ \t]*\r?$/gmi, '').replace(/\n[ \t]+\n/g, '\n\n').replace(/\n{4,}/g, '\n\n\n');
+      } else if (type === 'replace') {
+        const replacement=String(item?.replacement||'').trim();
+        if(!replacement) throw new Error('교체할 문장이 비어 있습니다.');
+        next=source.slice(0,match.start)+replacement+source.slice(match.end);
+      } else if (type === 'image') {
+        const url=String(item?.url||'').trim();
+        if(!/^https?:\/\//i.test(url)) throw new Error('이미지 URL이 올바르지 않습니다.');
+        const beforeBoundary=source.lastIndexOf('\n\n',match.start);
+        const markerBefore=source.lastIndexOf(']]\n',match.start);
+        const paraStart=Math.max(beforeBoundary<0?0:beforeBoundary+2,markerBefore<0?0:markerBefore+3);
+        let paraEnd=source.indexOf('\n\n',match.end);
+        const endMarker=source.indexOf('\n[[END]]',match.end);
+        if(paraEnd<0 || (endMarker>=0 && endMarker<paraEnd)) paraEnd=endMarker>=0?endMarker:source.length;
+        if(paraEnd<match.end || paraStart>match.start) throw new Error('문단 위치를 안전하게 판별하지 못했습니다. 원문에서 직접 삽입하세요.');
+        const embed=`![](${url})`;
+        next=source.slice(0,paraEnd).replace(/[ \t]+$/,'')+`\n\n${embed}`+source.slice(paraEnd);
+        next=next.replace(/\n{4,}/g,'\n\n\n');
+      } else if (type === 'block') {
+        const blockType=String(item?.blockType||'').toUpperCase();
+        const allowed=new Set(['NORMAL','FOCUS','FAST','SIDE','STOP']);
+        if(!allowed.has(blockType)) throw new Error(`지원하지 않는 블록 유형입니다: ${blockType}`);
+        const re=/\[\[([A-Z]+)(?:\|[^\]]*)?\]\]/g;
+        let last=null,m;
+        while((m=re.exec(source)) && m.index<match.start) last={index:m.index,end:m.index+m[0].length,type:m[1],raw:m[0]};
+        if(!last || last.type==='END') throw new Error('선택 문장이 Nocturn 블록 안에 있지 않습니다.');
+        const endMarker=source.indexOf('[[END]]',match.end);
+        if(endMarker<0 || endMarker<last.end) throw new Error('블록의 끝을 찾지 못했습니다.');
+        next=source.slice(0,last.index)+`[[${blockType}]]`+source.slice(last.end);
+      } else {
+        throw new Error(`알 수 없는 Editorial 작업입니다: ${type}`);
+      }
+
+      await this.writeText(`${series.base}/${lecture.file}`, next.trimEnd() + '\n');
+      const today = new Date().toISOString().slice(0, 10);
+      lecture.updatedAt = today;
+      lecture.characters = next.trim().length;
+      lecture.readMinutes = Math.max(1, Math.ceil(lecture.characters / 550));
+      series.meta.updatedAt = today;
+      await this.writeJson(`${series.base}/meta.json`, series.meta);
+      await this.reload();
+      await this.refreshSeoFiles();
+      return { seriesId: series.meta.id, lectureId: lecture.id, file: lecture.file, type };
+    }
+
+    async applyCleanupItem(item) { return this.applyEditorialItem({...item,type:item?.type||'delete'}); }
 
     async saveSpeakerAsset(series, speakerId, file) {
       const extMatch = /\.(png|jpe?g|webp|gif)$/i.exec(file.name || '');

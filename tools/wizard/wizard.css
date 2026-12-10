@@ -33,3 +33,36 @@
 @media(max-width:720px){.cleanup-settings{grid-template-columns:1fr 1fr}.cleanup-settings button{grid-column:1/-1}}
 
 .wizard-link{border:1px solid var(--line);background:transparent;color:#c6c4cf;border-radius:7px;padding:8px 11px;cursor:pointer;font:inherit;text-decoration:none;white-space:nowrap}.wizard-link:hover{border-color:#4a4d61;color:#fff}
+
+
+/* v0.40 Reader cleanup inbox */
+#readerAdminBtn[data-active="true"]{border-color:#657b69;color:#a8d2b0;background:#132019}.cleanup-inbox-dialog{width:min(820px,94vw)}.cleanup-inbox-help{margin:0}.cleanup-inbox-actions{display:flex;gap:8px;justify-content:flex-end}.cleanup-inbox-list{display:grid;gap:10px;max-height:min(62vh,620px);overflow:auto;padding-right:4px}.cleanup-inbox-item{border:1px solid var(--line);border-radius:10px;padding:11px;background:#0c0e15;display:grid;gap:8px}.cleanup-inbox-meta{display:flex;gap:8px;align-items:baseline}.cleanup-inbox-meta b{font-size:12px}.cleanup-inbox-meta span{font-size:10px;color:var(--muted)}.cleanup-inbox-item blockquote{margin:0;padding:9px 10px;border-left:2px solid #6d607f;background:#141620;color:#ddd7e4;font-size:12px;line-height:1.6}.cleanup-inbox-context{font-size:10px;line-height:1.5;color:#6f7385;white-space:pre-wrap;max-height:64px;overflow:hidden}.cleanup-inbox-context mark{background:#342b3d;color:#d9c9eb;padding:1px 3px;border-radius:3px}.cleanup-inbox-row-actions{display:flex;gap:7px;justify-content:flex-end;flex-wrap:wrap}
+
+/* v0.42 · Editorial inbox */
+.editorial-type{display:inline-block;margin-right:5px;padding:2px 5px;border:1px solid #303544;border-radius:4px;color:#9da5ba;font:700 8px/1 system-ui,sans-serif;letter-spacing:.08em}.editorial-type.type-delete{color:#c98b8b}.editorial-type.type-replace{color:#a9b8db}.editorial-type.type-image{color:#a7c9b0}.editorial-type.type-block{color:#c8b28e}.cleanup-inbox-detail{padding:7px 9px;border:1px solid #202431;border-radius:7px;background:#10131b;color:#aeb4c5;font-size:10px;line-height:1.5;overflow-wrap:anywhere}.cleanup-inbox-detail b{color:#727b91;margin-right:6px}
+
+/* v0.46: actionable validation diagnostics and safe cleanup review */
+.issue{grid-template-columns:68px minmax(0,1fr) auto;align-items:center;gap:8px}
+.issue .issue-details{display:grid;gap:3px;min-width:0}
+.issue .issue-location{color:#9a9fae;font-size:10px}
+.issue button{padding:4px 7px;font-size:11px;white-space:nowrap}
+.issue .issue-example{font-size:10px;opacity:.72;overflow-wrap:anywhere}
+.smart-cleanup-dialog{width:min(800px,94vw)}
+.smart-cleanup-items{max-height:min(55vh,490px);overflow:auto;display:grid;gap:8px}
+.smart-cleanup-item{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;padding:10px;border:1px solid var(--line);border-radius:8px;background:#161823}
+.smart-cleanup-item label{display:grid;gap:4px;min-width:0}
+.smart-cleanup-item code{white-space:pre-wrap;overflow-wrap:anywhere;color:#c3bdcb;font-size:11px}
+.smart-cleanup-item .after{color:#9bcab2}
+.smart-cleanup-item small{color:#a6a3b2}
+
+/* v0.48.3: grouped header actions; original buttons and handlers preserved */
+.repo-strip{min-width:0;flex-wrap:wrap;justify-content:flex-end}
+.wizard-menu-group{display:flex;gap:7px;align-items:center}
+.wizard-toolbar-menu{position:relative}
+.wizard-toolbar-menu>summary{list-style:none;cursor:pointer;border:1px solid var(--line);border-radius:7px;background:#171a25;color:#c7c6d2;padding:8px 11px;white-space:nowrap;user-select:none}
+.wizard-toolbar-menu>summary::-webkit-details-marker{display:none}
+.wizard-toolbar-menu[open]>summary,.wizard-toolbar-menu>summary:hover{background:#232334;border-color:#5b516e;color:#f4efff}
+.wizard-menu-popover{position:absolute;right:0;top:calc(100% + 7px);z-index:30;display:grid;gap:5px;min-width:188px;padding:8px;background:#151722;border:1px solid #434050;border-radius:10px;box-shadow:0 18px 55px #0009}
+.wizard-menu-popover button,.wizard-menu-popover a{display:block;width:100%;text-align:left;white-space:nowrap;padding:9px 11px;border-radius:6px;color:#d5d1e1;font-size:12px}
+.wizard-menu-popover button:hover,.wizard-menu-popover a:hover{background:#292639;color:#fff}
+@media(max-width:1100px){.topbar{height:auto;min-height:74px}.workspace{height:calc(100vh - 74px)}.repo-strip{gap:6px}}

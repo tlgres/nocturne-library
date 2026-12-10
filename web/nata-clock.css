@@ -1,0 +1,81 @@
+/* Nata's Clock — one small idle button, no character-stage dependency. */
+.nata-clock-toggle{
+  position:fixed;right:18px;bottom:18px;z-index:210;
+  display:grid;place-items:center;width:42px;height:42px;
+  border:1px solid var(--theme-line,rgba(200,200,210,.25));border-radius:50%;
+  background:var(--theme-surface,rgba(19,21,29,.96));color:var(--theme-text,#e5e1e9);
+  font-size:20px;cursor:pointer;box-shadow:0 8px 26px rgba(0,0,0,.2);
+  transition:transform .15s ease,border-color .15s ease;
+}
+.nata-clock-toggle:hover{transform:translateY(-2px);border-color:var(--theme-accent,#a78dc7)}
+.nata-clock-toggle.nata-is-running{border:2px solid transparent;background:linear-gradient(var(--theme-surface,#1a1c26),var(--theme-surface,#1a1c26)) padding-box,conic-gradient(var(--theme-accent,#a78dc7) var(--nata-progress,0%),var(--theme-line-soft,#45414f) 0) border-box}
+.nata-clock-toggle.nata-has-finished::after{content:'';position:absolute;right:0;top:0;width:7px;height:7px;border-radius:50%;background:var(--theme-accent,#b9a5d0)}
+.nata-clock-panel{position:fixed;right:18px;bottom:70px;z-index:210;width:min(295px,calc(100vw - 26px));box-sizing:border-box;padding:16px;
+  color:var(--theme-text,#e9e7ed);background:var(--theme-surface-glass,var(--theme-surface,#1c1b25));border:1px solid var(--theme-line,rgba(210,210,210,.2));
+  border-radius:17px;box-shadow:0 16px 55px rgba(0,0,0,.28);backdrop-filter:blur(12px);
+  font-family:var(--reader-font,system-ui,sans-serif)}
+.nata-clock-panel[hidden],.nata-clock-toggle[hidden],.nata-clock-panel button[hidden]{display:none!important}
+.nata-clock-heading{display:flex;align-items:center;gap:10px;margin-bottom:13px}
+.nata-clock-portrait{width:38px;height:38px;object-fit:contain;flex:none;border-radius:50%;background:rgba(255,255,255,.06)}
+.nata-clock-heading-copy{display:grid;gap:3px;flex:1;min-width:0}
+.nata-clock-heading-copy small{font:650 9px/1 system-ui,sans-serif;letter-spacing:.16em;color:var(--theme-muted,#aaa)}
+.nata-clock-heading-copy strong{font-size:14px;font-weight:650}
+.nata-clock-close{border:0;background:transparent;color:var(--theme-muted,#aaa);font-size:21px;cursor:pointer;line-height:1;padding:5px}
+.nata-clock-time{margin:3px 0 0;font:450 clamp(42px,5vw,49px)/1.16 ui-monospace,SFMono-Regular,Consolas,monospace;text-align:center;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.nata-clock-caption{text-align:center;margin:3px 0 14px;font-size:11px;color:var(--theme-muted,#aaa)}
+.nata-clock-switch,.nata-clock-durations,.nata-clock-controls{display:flex;gap:6px;justify-content:center}
+.nata-clock-switch{margin-bottom:9px}
+.nata-clock-panel button:not(.nata-clock-close){border:1px solid var(--theme-line-soft,rgba(210,210,210,.19));border-radius:9px;padding:8px 12px;background:var(--theme-paper,rgba(255,255,255,.04));color:var(--theme-text-soft,var(--theme-text,#eee));font:600 11px/1.25 system-ui,sans-serif;cursor:pointer}
+.nata-clock-panel button.is-active{border-color:var(--theme-accent,#b7a3d2);color:var(--theme-title,var(--theme-text,#fff));background:var(--theme-accent-soft,rgba(170,130,210,.12))}
+.nata-clock-panel button:disabled{opacity:.45;cursor:default}
+.nata-clock-durations{margin-bottom:15px}
+.nata-clock-controls button{min-width:68px}
+.nata-clock-message{font-size:11px;line-height:1.6;text-align:center;margin:14px 0 0;color:var(--theme-muted,#aaa);min-height:32px}
+@media(max-width:700px){.nata-clock-toggle{right:12px;bottom:12px}.nata-clock-panel{right:12px;bottom:64px}}
+@media(prefers-reduced-motion:reduce){.nata-clock-toggle{transition:none}}
+
+/* v0.49 - the robot replaces the clock glyph only while time is running. */
+.nata-clock-toggle.nata-is-running{
+  width:76px;height:76px;right:16px;bottom:16px;padding:5px;
+  border:5px solid transparent; background:linear-gradient(transparent,transparent) padding-box,
+  conic-gradient(var(--theme-accent,#bda4d7) var(--nata-progress,0%),var(--theme-line-soft,rgba(128,125,146,.38)) 0) border-box;
+  box-shadow:none;isolation:isolate;
+}
+.nata-clock-running-portrait{display:none;object-fit:contain;pointer-events:none}
+.nata-is-running .nata-clock-glyph{display:none}
+.nata-is-running .nata-clock-running-portrait{display:block;width:60px;height:60px}
+.nata-clock-toggle.nata-is-running:hover{filter:brightness(1.08)}
+@media(max-width:700px){.nata-clock-toggle.nata-is-running{width:67px;height:67px;right:12px;bottom:12px;border-width:4px}.nata-is-running .nata-clock-running-portrait{width:53px;height:53px}}
+
+
+/* v0.49.1: mask the progress sweep to a RING, never a filled sector. */
+.nata-clock-toggle.nata-is-running{
+  position:fixed;
+  isolation:isolate;
+  border:0;
+  padding:7px;
+  background:transparent!important;
+  box-shadow:none;
+  overflow:visible;
+}
+.nata-clock-toggle.nata-is-running::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  background:conic-gradient(var(--theme-accent,#bda4d7) var(--nata-progress,0%),var(--theme-line-soft,rgba(128,125,146,.38)) 0);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));
+  pointer-events:none;
+}
+.nata-clock-toggle.nata-is-running .nata-clock-running-portrait{
+  position:relative;
+  z-index:1;
+}
+@media(max-width:700px){
+  .nata-clock-toggle.nata-is-running{padding:6px}
+  .nata-clock-toggle.nata-is-running::before{
+    -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));
+    mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));
+  }
+}

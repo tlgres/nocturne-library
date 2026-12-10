@@ -3,3 +3,45 @@
 /* v0.11 sans/manifesto polish */
 html,body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 .manifesto-copy{line-height:1.9;color:#d8dee8}.manifesto-copy p{margin:5px 0}.manifesto-copy p:last-child{font-weight:700;letter-spacing:.08em;color:#f1f5fa}
+
+/* v0.47 - small, low-maintenance observatory dashboard */
+.aux-content{gap:13px}
+.obs-section{padding:23px 21px;border:1px solid rgba(177,169,192,.15);border-radius:14px;background:rgba(255,255,255,.023);min-width:0}
+.obs-section-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:9px;margin-bottom:17px}
+.obs-section-head small,.obs-growth>small{font:650 9px/1.5 system-ui,sans-serif;letter-spacing:.18em;color:#9c97b4}
+.obs-section-head h2{font:520 23px/1.2 serif;margin:0;color:#e6e2ee;flex:1 1 160px}
+.obs-section-head>span{font:10px/1.2 system-ui,sans-serif;color:#8c8997}
+.obs-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:22px}
+.obs-metrics>div{min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:5px;padding:14px;background:rgba(255,255,255,.03);border-radius:10px}
+.obs-metrics small{flex:0 0 100%;font:11px/1.5 system-ui,sans-serif;color:#aaa6b8}
+.obs-metrics strong{font:500 clamp(18px,2.9vw,27px)/1.25 system-ui,sans-serif;letter-spacing:-.04em;color:#f1ebfb;overflow-wrap:anywhere}
+.obs-metrics span{font:10px/1.4 system-ui,sans-serif;color:#898397}
+.obs-lower{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.obs-piece{min-width:0}.obs-piece h3{font:550 15px/1.5 serif;color:#ddd7e5;margin:0 0 13px}
+.obs-piece p{color:#908b9c;font-size:12px;line-height:1.65}
+.obs-category{margin:10px 0}.obs-category>div:first-child{display:flex;justify-content:space-between;gap:10px;font:11px/1.4 system-ui,sans-serif;color:#b7b1c2}
+.obs-category b{font-weight:500;color:#8e899a;white-space:nowrap}
+.obs-category-track{height:3px;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.08);margin-top:6px}
+.obs-category-track i{display:block;height:100%;border-radius:8px;background:#8a81b6}
+.obs-recent{display:flex;justify-content:space-between;align-items:baseline;gap:15px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06);font:12px/1.6 serif;color:#c4bece}
+.obs-recent:hover{color:#faf8ff}
+.obs-recent span{min-width:0}.obs-recent small{font:10px/1.35 system-ui,sans-serif;color:#918ba0;white-space:nowrap}
+.obs-growth{border-top:1px solid rgba(255,255,255,.07);margin-top:22px;padding-top:14px}
+.obs-change{margin-top:6px;font:12px/1.6 system-ui,sans-serif;color:#b4b0c3}.obs-change b{font-weight:600;color:#d7d0e6}
+.obs-growth p{font:10px/1.5 system-ui,sans-serif;color:#807b8d;margin:8px 0 0}
+.obs-visitor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.obs-visitor-number{padding:14px;background:rgba(255,255,255,.028);border-radius:9px}
+.obs-visitor-number small{display:block;color:#aaa5b5;font-size:11px}
+.obs-visitor-number strong{display:block;font-size:26px;font-weight:500;color:#eee9f8;margin-top:6px}
+.obs-visitor-grid>p{grid-column:1/-1;margin:0;font:10px/1.6 system-ui,sans-serif;color:#938b9d}
+.obs-visitors-empty,.obs-empty{font:12px/1.8 system-ui,sans-serif;color:#aaa6b7}.obs-visitors-empty span{display:block;color:#7c7988}
+.manifesto-gap{height:15px}
+@media(max-width:620px){main{padding-top:50px}.obs-section{padding:16px 13px}.obs-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.obs-metrics>div:last-child{grid-column:1/-1}.obs-lower{grid-template-columns:1fr;gap:18px}.obs-recent{flex-direction:column;gap:2px}.obs-visitor-grid{grid-template-columns:1fr}}
+
+/* v0.48 — Observatory introduction first, census second */
+.obs-switch{display:flex;justify-content:center;align-items:center;gap:22px;margin:0 auto 8px;grid-column:1/-1}
+.obs-switch-dot{appearance:none;display:grid;justify-items:center;gap:6px;background:none;border:0;color:#848294;padding:2px 6px;cursor:pointer;font:11px system-ui,sans-serif;transition:color .2s}
+.obs-dot-icon{display:grid;place-items:center;border:1px solid rgba(181,171,204,.32);width:42px;height:42px;border-radius:50%;font-size:22px;line-height:1;color:#9a94aa;background:rgba(255,255,255,.016);transition:all .2s}
+.obs-switch-dot.is-active{color:#e5dff4}.obs-switch-dot.is-active .obs-dot-icon{border-color:#beb1da;color:#f0e9ff;background:rgba(157,137,192,.14);box-shadow:0 0 17px rgba(156,130,185,.12)}
+.obs-switch-dot:focus-visible{outline:2px solid #d4bfee;outline-offset:4px;border-radius:8px}
+.obs-pane{display:grid;gap:13px;min-width:0}.obs-pane[hidden]{display:none!important}
