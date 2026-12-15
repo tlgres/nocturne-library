@@ -82,3 +82,6 @@
   border-color:var(--theme-line,rgba(97,80,55,.18));
   box-shadow:0 8px 24px rgba(61,47,25,.14);
 }
+
+/* Four actions along the upper-left quarter of the hub. */
+.nata-action-help{left:-105px;top:9px}.nata-action-garden{left:-89px;top:-51px}.nata-action-arena{left:-45px;top:-94px}.nata-action-doctor{left:14px;top:-109px}

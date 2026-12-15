@@ -1,0 +1,7 @@
+'use strict';
+const a=require('node:assert/strict');const c=require('../web/question-core.js');const fs=require('node:fs');
+const q={question:'Question',options:['A','B','C','D','E'],answer:2,explanation:'Explanation',kind:'next_step'};
+const input={quizSets:[{id:'one',department:'A',content:{questions:[q,q,q,{...q,answer:6}]}},{id:'two',department:'B',content:{initialPresentation:'Initial',stages:[{...q,clinicalUpdate:'Update 1'},{...q,clinicalUpdate:'Update 2'}]}}]};
+const r=c.normalize(input);a.equal(r.questions.length,5);a.equal(r.errors.length,1);a.equal(r.questions[4].question,'Initial\n\nUpdate 1\n\nUpdate 2\n\nQuestion');
+a.deepEqual(c.select(r.questions,{order:'sequential',department:'A',limit:0}),['one:q:0','one:q:1','one:q:2']);a.equal(new Set(c.select(r.questions,{limit:0})).size,5);a.deepEqual(c.select(r.questions,{filter:'wrong',limit:0},{'one:q:1':{lastCorrect:false}}),['one:q:1']);a.deepEqual(c.select(r.questions,{filter:'favorite',limit:0},{'one:q:1':{favorite:true}}),['one:q:1']);a.equal(c.select(r.questions,{filter:'new',limit:0},{'one:q:1':{attempts:1}}).length,4);a.deepEqual(c.normalize({format:'nocturn-question-bank',version:1,questions:r.questions}).questions,r.questions);
+const html=fs.readFileSync(require('node:path').join(__dirname,'../web/question-room.html'),'utf8');for(const id of ['nata-clock-toggle','nata-clock-panel','nata-clock-start','qr-file','qr-check','qr-export'])a.ok(html.includes('id="'+id+'"'));console.log('PASS Question Room: flattening, stages, validation, shuffle, filters, round trip, clock wiring');

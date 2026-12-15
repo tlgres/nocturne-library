@@ -29,6 +29,7 @@
       <button type="button" class="nata-guide-action nata-action-help" data-nata-action="tutorial" title="서재 안내 보기" aria-label="서재 안내 보기"><span aria-hidden="true">?</span><small>서재 안내</small></button>
       <button type="button" class="nata-guide-action nata-action-garden" data-nata-action="garden" title="나타의 정원 (준비 중)" aria-label="나타의 정원 (준비 중)"><span aria-hidden="true">✿</span><small>정원 · 준비 중</small></button>
       <a class="nata-guide-action nata-action-arena" href="game/" title="문장 Arena로 이동" aria-label="문장 Arena로 이동"><span aria-hidden="true">⚔</span><small>Arena</small></a>
+      <a class="nata-guide-action nata-action-doctor" href="https://tlgres2.github.io/narak-doctor/" target="_blank" rel="noopener noreferrer" title="나락닥터" aria-label="나락닥터"><span aria-hidden="true">✚</span><small>나락닥터</small></a>
     </div>`;
   nataHub.appendChild(launcher);
   document.body.appendChild(nataHub);

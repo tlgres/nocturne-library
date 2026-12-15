@@ -7,7 +7,7 @@
   "language": "ko",
   "status": "ongoing",
   "createdAt": "2026-11-26",
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-12-10",
   "lectures": [
     {
       "id": "01",
@@ -32,9 +32,10 @@
       "file": "03.md",
       "title": "3강. 막혔다고 뚫어야 하는가 — 담도폐쇄와 췌담도 중재의 역설",
       "createdAt": "2026-11-26",
-      "updatedAt": "2026-11-26",
-      "characters": 28628,
-      "readMinutes": 53
+      "updatedAt": "2026-12-10",
+      "characters": 27648,
+      "readMinutes": 51,
+      "publish": "public"
     },
     {
       "id": "04",

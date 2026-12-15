@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T15:15:37.840Z",
+  "generatedAt": "2026-12-14T14:24:44.581Z",
   "books": 28,
-  "lectures": 342,
-  "characters": 2946950,
+  "lectures": 344,
+  "characters": 2950566,
   "categories": [
     {
       "slug": "clin-med",
@@ -24,16 +24,16 @@
       "lectures": 48
     },
     {
+      "slug": "diary",
+      "name": "유성 기록",
+      "books": 3,
+      "lectures": 47
+    },
+    {
       "slug": "math-cs",
       "name": "수학·전산",
       "books": 3,
       "lectures": 46
-    },
-    {
-      "slug": "diary",
-      "name": "유성 기록",
-      "books": 3,
-      "lectures": 45
     },
     {
       "slug": "religion",
@@ -80,6 +80,27 @@
   ],
   "recent": [
     {
+      "id": "everyday-thought",
+      "title": "기계장치의 찬가",
+      "category": "diary",
+      "updated": "2026-12-13",
+      "lectures": 7
+    },
+    {
+      "id": "apopathic-meicine",
+      "title": "부정의학 : Apopathic Medicine",
+      "category": "clin-med",
+      "updated": "2026-12-10",
+      "lectures": 4
+    },
+    {
+      "id": "today-song",
+      "title": "지금 듣는 클래식",
+      "category": "diary",
+      "updated": "2026-12-10",
+      "lectures": 7
+    },
+    {
       "id": "history-of-the-genome",
       "title": "게놈의 역사 : 40억 년 생명의 수정본",
       "category": "basic-med",
@@ -113,27 +134,6 @@
       "category": "soc-edu",
       "updated": "2026-12-08",
       "lectures": 10
-    },
-    {
-      "id": "everyday-thought",
-      "title": "구체화된 상념들",
-      "category": "diary",
-      "updated": "2026-12-08",
-      "lectures": 6
-    },
-    {
-      "id": "vocaloid",
-      "title": "노래하는 오토마타의 꿈 : Vocaloid",
-      "category": "culture",
-      "updated": "2026-12-08",
-      "lectures": 6
-    },
-    {
-      "id": "mikan-diary",
-      "title": "밀감일기",
-      "category": "diary",
-      "updated": "2026-12-08",
-      "lectures": 33
     }
   ],
   "history": [
@@ -142,6 +142,18 @@
       "books": 28,
       "lectures": 342,
       "characters": 2946950
+    },
+    {
+      "date": "2026-12-10",
+      "books": 28,
+      "lectures": 343,
+      "characters": 2949909
+    },
+    {
+      "date": "2026-12-13",
+      "books": 28,
+      "lectures": 344,
+      "characters": 2950566
     }
   ],
   "contentCache": {
@@ -157,13 +169,13 @@
       "stamp": "17375:1793205020012",
       "chars": 5277
     },
-    "web/content/clin-med/test-inven/01.md": {
-      "stamp": "28637:1793243079571",
-      "chars": 10208
-    },
     "web/content/clin-med/test-inven/02.md": {
       "stamp": "26006:1793243100373",
       "chars": 10880
+    },
+    "web/content/clin-med/test-inven/01.md": {
+      "stamp": "28637:1793243079571",
+      "chars": 10208
     },
     "web/content/clin-med/test-inven/03.md": {
       "stamp": "29362:1793367546893",
@@ -173,10 +185,6 @@
       "stamp": "29672:1793546756848",
       "chars": 14195
     },
-    "web/content/clin-med/test-inven/05.md": {
-      "stamp": "26155:1793547833840",
-      "chars": 11975
-    },
     "web/content/clin-med/test-inven/06.md": {
       "stamp": "28934:1793622439044",
       "chars": 13678
@@ -184,6 +192,10 @@
     "web/content/clin-med/test-inven/07.md": {
       "stamp": "27583:1793628187132",
       "chars": 12873
+    },
+    "web/content/clin-med/test-inven/05.md": {
+      "stamp": "26155:1793547833840",
+      "chars": 11975
     },
     "web/content/clin-med/test-inven/08.md": {
       "stamp": "28148:1793696625054",
@@ -317,25 +329,25 @@
       "stamp": "39974:1794406626181",
       "chars": 19397
     },
-    "web/content/math-cs/wrong-integration/04.md": {
-      "stamp": "18028:1793258233568",
-      "chars": 8617
+    "web/content/math-cs/wrong-integration/01.md": {
+      "stamp": "16741:1793243409855",
+      "chars": 7483
     },
     "web/content/math-cs/wrong-integration/02.md": {
       "stamp": "13370:1793258182139",
       "chars": 6051
     },
-    "web/content/math-cs/wrong-integration/01.md": {
-      "stamp": "16741:1793243409855",
-      "chars": 7483
+    "web/content/math-cs/wrong-integration/03.md": {
+      "stamp": "16357:1793258203861",
+      "chars": 7533
+    },
+    "web/content/math-cs/wrong-integration/04.md": {
+      "stamp": "18028:1793258233568",
+      "chars": 8617
     },
     "web/content/math-cs/wrong-integration/05.md": {
       "stamp": "13599:1793258296359",
       "chars": 6871
-    },
-    "web/content/math-cs/wrong-integration/03.md": {
-      "stamp": "16357:1793258203861",
-      "chars": 7533
     },
     "web/content/math-cs/wrong-integration/06.md": {
       "stamp": "20823:1793258331356",
@@ -417,13 +429,13 @@
       "stamp": "26496:1793289757500",
       "chars": 8095
     },
-    "web/content/pol-econ/ukraine-war/13.md": {
-      "stamp": "27618:1793290233333",
-      "chars": 8775
-    },
     "web/content/pol-econ/ukraine-war/12.md": {
       "stamp": "30872:1793290106981",
       "chars": 9501
+    },
+    "web/content/pol-econ/ukraine-war/13.md": {
+      "stamp": "27618:1793290233333",
+      "chars": 8775
     },
     "web/content/pol-econ/ukraine-war/14.md": {
       "stamp": "30399:1793290255343",
@@ -501,6 +513,10 @@
       "stamp": "20297:1793458221889",
       "chars": 6971
     },
+    "web/content/culture/everyday-thought/00.md": {
+      "stamp": "2151:1797145931669",
+      "chars": 657
+    },
     "web/content/culture/everyday-thought/01.md": {
       "stamp": "28247:1793501627710",
       "chars": 8551
@@ -509,13 +525,13 @@
       "stamp": "5471:1794587285728",
       "chars": 1658
     },
-    "web/content/culture/everyday-thought/04.md": {
-      "stamp": "46636:1796700838711",
-      "chars": 14370
-    },
     "web/content/culture/everyday-thought/05.md": {
       "stamp": "73592:1796700847797",
       "chars": 22462
+    },
+    "web/content/culture/everyday-thought/04.md": {
+      "stamp": "46636:1796700838711",
+      "chars": 14370
     },
     "web/content/culture/everyday-thought/06.md": {
       "stamp": "15569:1796700900959",
@@ -621,6 +637,10 @@
       "stamp": "10620:1796105463105",
       "chars": 3222
     },
+    "web/content/diary/today-song/07.md": {
+      "stamp": "9928:1796876254817",
+      "chars": 3144
+    },
     "web/content/basic-med/prev-med/01.md": {
       "stamp": "45176:1794481840837",
       "chars": 14194
@@ -649,13 +669,13 @@
       "stamp": "50780:1794557698966",
       "chars": 16199
     },
-    "web/content/basic-med/prev-med/08.md": {
-      "stamp": "47717:1794491621789",
-      "chars": 15744
-    },
     "web/content/basic-med/prev-med/09.md": {
       "stamp": "50648:1794554851158",
       "chars": 16546
+    },
+    "web/content/basic-med/prev-med/08.md": {
+      "stamp": "47717:1794491621789",
+      "chars": 15744
     },
     "web/content/basic-med/prev-med/10.md": {
       "stamp": "44831:1794533170633",
@@ -673,13 +693,13 @@
       "stamp": "43964:1794555414887",
       "chars": 14734
     },
-    "web/content/basic-med/prev-med/15.md": {
-      "stamp": "46889:1794556616890",
-      "chars": 15158
-    },
     "web/content/basic-med/prev-med/14.md": {
       "stamp": "47312:1794556588387",
       "chars": 15011
+    },
+    "web/content/basic-med/prev-med/15.md": {
+      "stamp": "46889:1794556616890",
+      "chars": 15158
     },
     "web/content/basic-med/prev-med/16.md": {
       "stamp": "51722:1794557408668",
@@ -753,13 +773,13 @@
       "stamp": "56015:1794893178115",
       "chars": 18618
     },
-    "web/content/clin-med/anatomy-rare-case/06.md": {
-      "stamp": "58728:1795264626131",
-      "chars": 19385
-    },
     "web/content/clin-med/anatomy-rare-case/07.md": {
       "stamp": "60726:1795265557529",
       "chars": 20067
+    },
+    "web/content/clin-med/anatomy-rare-case/06.md": {
+      "stamp": "58728:1795264626131",
+      "chars": 19385
     },
     "web/content/clin-med/anatomy-rare-case/08.md": {
       "stamp": "58385:1795265902761",
@@ -806,8 +826,8 @@
       "chars": 16181
     },
     "web/content/clin-med/apopathic-meicine/03.md": {
-      "stamp": "59598:1795697542165",
-      "chars": 19119
+      "stamp": "58618:1796874213695",
+      "chars": 18934
     },
     "web/content/clin-med/apopathic-meicine/04.md": {
       "stamp": "52596:1795699678179",
@@ -925,13 +945,13 @@
       "stamp": "67238:1796399651223",
       "chars": 21050
     },
-    "web/content/religion/revelation/05.md": {
-      "stamp": "82880:1796400450471",
-      "chars": 25499
-    },
     "web/content/science/science-and-religion/01.md": {
       "stamp": "15023:1796446339330",
       "chars": 4626
+    },
+    "web/content/religion/revelation/05.md": {
+      "stamp": "82880:1796400450471",
+      "chars": 25499
     },
     "web/content/science/science-and-religion/02.md": {
       "stamp": "16973:1796446929631",
@@ -1305,13 +1325,13 @@
       "stamp": "14899:1796546679527",
       "chars": 5263
     },
-    "web/content/basic-med/history-of-the-genome/10.md": {
-      "stamp": "13782:1796546679568",
-      "chars": 5270
-    },
     "web/content/basic-med/history-of-the-genome/09.md": {
       "stamp": "13144:1796546679546",
       "chars": 5101
+    },
+    "web/content/basic-med/history-of-the-genome/10.md": {
+      "stamp": "13782:1796546679568",
+      "chars": 5270
     },
     "web/content/basic-med/history-of-the-genome/11.md": {
       "stamp": "13080:1796546679590",
@@ -1341,13 +1361,13 @@
       "stamp": "15965:1796546679721",
       "chars": 5856
     },
-    "web/content/basic-med/history-of-the-genome/18.md": {
-      "stamp": "18429:1796546679742",
-      "chars": 6567
-    },
     "web/content/diary/mikan-diary/00.md": {
       "stamp": "947:1796698974989",
       "chars": 285
+    },
+    "web/content/basic-med/history-of-the-genome/18.md": {
+      "stamp": "18429:1796546679742",
+      "chars": 6567
     },
     "web/content/diary/mikan-diary/01.md": {
       "stamp": "786:1796698975012",
@@ -1365,13 +1385,13 @@
       "stamp": "369:1796698975080",
       "chars": 110
     },
-    "web/content/diary/mikan-diary/05.md": {
-      "stamp": "5733:1796698975100",
-      "chars": 1790
-    },
     "web/content/diary/mikan-diary/06.md": {
       "stamp": "1371:1796698975122",
       "chars": 424
+    },
+    "web/content/diary/mikan-diary/05.md": {
+      "stamp": "5733:1796698975100",
+      "chars": 1790
     },
     "web/content/diary/mikan-diary/07.md": {
       "stamp": "5486:1796698975142",
@@ -1489,13 +1509,13 @@
       "stamp": "49273:1796705786842",
       "chars": 15835
     },
-    "web/content/clin-med/kmle-axis/04.md": {
-      "stamp": "44737:1796708990528",
-      "chars": 13447
-    },
     "web/content/clin-med/kmle-axis/05.md": {
       "stamp": "52417:1796709423632",
       "chars": 16023
+    },
+    "web/content/clin-med/kmle-axis/04.md": {
+      "stamp": "44737:1796708990528",
+      "chars": 13447
     },
     "web/content/clin-med/kmle-axis/06.md": {
       "stamp": "58623:1796709660700",

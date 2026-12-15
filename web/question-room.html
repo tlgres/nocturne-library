@@ -1,0 +1,34 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>문제은행 · 해체된 의미의 서재</title><script src="theme.js?v=0.28.1"></script><link rel="stylesheet" href="theme.css?v=0.48.3"><link rel="stylesheet" href="question-room.css?v=0.50"><link rel="stylesheet" href="nata-clock.css?v=0.49.1"><link rel="icon" href="assets/nata.png"></head><body class="question-room-page">
+<header class="qr-header"><a href="shelf.html?category=clin-med">← 임상의학 서가</a><a href="index.html">Home</a></header><main class="qr-shell"><div class="qr-title"><img src="assets/nata.png" alt=""><div><small>NATA · QUESTION ROOM</small><h1>문제은행</h1><p id="qr-total">불러오는 중…</p></div></div><p id="qr-status" role="status" aria-live="polite"></p>
+<section id="qr-setup"><div class="qr-panel"><h2>문제풀이 설정</h2><div class="qr-fields"><label>문제은행<select id="qr-bank"></select></label><label>진료과<select id="qr-dept"></select></label><label>문제 유형<select id="qr-kind"></select></label><label>복습 범위<select id="qr-filter"><option value="all">전체</option><option value="wrong">최근 오답</option><option value="favorite">즐겨찾기</option><option value="new">미풀이</option></select></label><label>출제 순서<select id="qr-order"><option value="random">무작위 (중복 없음)</option><option value="sequential">순차</option></select></label><label>문항 수<select id="qr-limit"><option>10</option><option selected>20</option><option>50</option><option value="0">전체</option></select></label></div><div class="qr-actions"><button id="qr-start" class="qr-primary">시작하기</button><button id="qr-resume" hidden>이어서 풀기</button></div></div>
+<details class="qr-panel" id="qr-manage"><summary>문제은행 관리</summary><p>개인 JSON을 이 브라우저에만 저장합니다. 원고 저장소나 서버에 업로드하지 않습니다. Wizard와 공개 사이트의 주소가 다르면 각각 별도 저장소를 사용하므로, 공개 사이트에서 직접 가져오거나 내보낸 JSON을 옮기세요.</p><label>JSON 가져오기<input id="qr-file" type="file" accept=".json,application/json"></label><label>문제은행 이름<input id="qr-name" type="text" maxlength="100"></label><pre id="qr-preview"></pre><button id="qr-add" disabled>검사된 문항 등록</button><div id="qr-banks"></div><div class="qr-actions"><button id="qr-export">문제은행·풀이 기록 전체 백업</button><label class="qr-file-button">전체 복원<input id="qr-restore" type="file" accept=".json,application/json"></label></div></details></section>
+<section id="qr-study" hidden><div class="qr-study-head"><button id="qr-exit">← 설정</button><span id="qr-progress"></span></div><div class="qr-track"><div id="qr-bar"></div></div><article class="qr-panel" id="qr-card"><div class="qr-study-head"><span id="qr-meta"></span><button id="qr-favorite" aria-label="즐겨찾기">☆</button></div><div id="qr-question"></div><div id="qr-options"></div><button id="qr-check" class="qr-primary">정답 확인</button><div id="qr-answer" hidden><h3 id="qr-result"></h3><div id="qr-explanation"></div><details id="qr-source"><summary>원본 문제와 해설</summary><div id="qr-source-text"></div></details></div><p class="qr-hint">숫자키로 선지 선택 · Enter로 정답 확인 및 다음 문제</p></article><section id="qr-finish" class="qr-panel" hidden><h2>풀이 완료</h2><p id="qr-score"></p><button id="qr-done">문제은행으로 돌아가기</button></section></section></main>
+
+  <button id="nata-clock-toggle" class="nata-clock-toggle" type="button" aria-label="Nata의 시계 열기" aria-controls="nata-clock-panel" aria-expanded="false" title="Nata의 시계"><span class="nata-clock-glyph" aria-hidden="true">⏱</span><img class="nata-clock-running-portrait" src="assets/nata.png" alt="" width="60" height="60" aria-hidden="true"></button>
+  <section id="nata-clock-panel" class="nata-clock-panel" aria-label="Nata의 시계" hidden>
+    <header class="nata-clock-heading">
+      <img class="nata-clock-portrait" src="assets/nata.png" alt="Nata" width="38" height="38">
+      <div class="nata-clock-heading-copy"><small>NATA</small><strong>Study Clock</strong></div>
+      <button id="nata-clock-close" class="nata-clock-close" type="button" aria-label="시계 접기">×</button>
+    </header>
+    <div id="nata-clock-time" class="nata-clock-time" role="timer">25:00</div>
+    <div id="nata-clock-caption" class="nata-clock-caption">집중 준비</div>
+    <div class="nata-clock-switch" role="group" aria-label="타이머 종류">
+      <button data-nata-mode="focus" type="button" class="is-active" aria-pressed="true">집중</button>
+      <button data-nata-mode="break" type="button" aria-pressed="false">휴식</button>
+    </div>
+    <div id="nata-clock-durations" class="nata-clock-durations" role="group" aria-label="시간 선택">
+      <button data-nata-minutes="15" type="button">15분</button>
+      <button data-nata-minutes="25" type="button" class="is-active">25분</button>
+      <button data-nata-minutes="50" type="button">50분</button>
+      <button data-nata-minutes="5" type="button" hidden>5분</button>
+      <button data-nata-minutes="10" type="button" hidden>10분</button>
+    </div>
+    <div class="nata-clock-controls">
+      <button id="nata-clock-start" type="button">시작</button>
+      <button id="nata-clock-pause" type="button" hidden>일시정지</button>
+      <button id="nata-clock-reset" type="button" disabled>초기화</button>
+    </div>
+    <p id="nata-clock-message" class="nata-clock-message" role="status">시간이 끝나도 자동으로 다음 단계가 시작되지는 않아.</p>
+  </section>
+<script src="question-core.js?v=0.50"></script><script src="question-room.js?v=0.50"></script><script src="nata-clock.js?v=0.50"></script></body></html>

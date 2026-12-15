@@ -8,7 +8,7 @@
   const focusChoices = [15, 25, 50];
   const breakChoices = [5, 10];
   const $ = id => document.getElementById(id);
-  const isReader = Boolean(document.body.classList.contains('study-page'));
+  const isReader = Boolean(document.body.classList.contains('study-page') || document.body.classList.contains('question-room-page'));
   const ui = isReader ? {
     toggle: $('nata-clock-toggle'), panel: $('nata-clock-panel'), close: $('nata-clock-close'),
     display: $('nata-clock-time'), caption: $('nata-clock-caption'), message: $('nata-clock-message'),

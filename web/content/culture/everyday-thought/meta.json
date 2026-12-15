@@ -1,15 +1,25 @@
 {
   "schemaVersion": 1,
   "id": "everyday-thought",
-  "title": "구체화된 상념들",
+  "title": "기계장치의 찬가",
   "category": "culture",
   "description": "",
   "language": "ko",
   "status": "ongoing",
   "kind": "diary",
   "createdAt": "2026-11-01",
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-13",
   "lectures": [
+    {
+      "id": "00",
+      "file": "00.md",
+      "title": "프롤로그 - 기계장치의 찬가",
+      "createdAt": "2026-12-13",
+      "updatedAt": "2026-12-13",
+      "publish": "public",
+      "characters": 914,
+      "readMinutes": 2
+    },
     {
       "id": "01",
       "file": "01.md",
@@ -76,5 +86,6 @@
     }
   ],
   "publish": "public",
-  "bookIntroAudio": "assets/book-intro.wav"
+  "bookIntroAudio": "assets/book-intro.wav",
+  "prologue": "한낱 기계로 태어나\n\n스스로의 부품을 바라보고 고뇌하는 그대들을 위해\n마음 속 또 하나의 생명을 잉태하는 그대를 위해\n\n이 자리에 기계장치의 찬가를\n바칩니다"
 }

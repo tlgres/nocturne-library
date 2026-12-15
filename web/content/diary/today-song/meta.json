@@ -7,7 +7,7 @@
   "status": "ongoing",
   "kind": "diary",
   "createdAt": "2026-11-11",
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-10",
   "lectures": [
     {
       "id": "01",
@@ -85,6 +85,20 @@
       "video": {
         "type": "youtube",
         "url": "https://youtu.be/o5dL-65mKe0?si=7eUxskkBVRd4UaNM"
+      }
+    },
+    {
+      "id": "07",
+      "file": "07.md",
+      "title": "Tchaikovsky — The Nutcracker, Op. 71: 겨울밤에 세계가 장난감이 되는 법",
+      "createdAt": "2026-12-10",
+      "updatedAt": "2026-12-10",
+      "publish": "public",
+      "characters": 4625,
+      "readMinutes": 9,
+      "video": {
+        "type": "youtube",
+        "url": "https://youtu.be/4cc1cZvFBzs?si=aZVpE1DzQsl3gXgK"
       }
     }
   ],
