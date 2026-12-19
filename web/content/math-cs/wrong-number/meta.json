@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "id": "wrong-number",
+  "title": "뭔가 잘못된 자연수",
+  "category": "math-cs",
+  "description": "",
+  "publish": "public",
+  "language": "ko",
+  "status": "ongoing",
+  "createdAt": "2026-12-18",
+  "updatedAt": "2026-12-18",
+  "lectures": [
+    {
+      "id": "00",
+      "file": "00.md",
+      "title": "프롤로그. 뭔가 잘못된 자연수",
+      "createdAt": "2026-12-18",
+      "updatedAt": "2026-12-18",
+      "publish": "public",
+      "characters": 4060,
+      "readMinutes": 8
+    },
+    {
+      "id": "01",
+      "file": "01.md",
+      "title": "1강. 가장 작은 반례를 찾아라",
+      "createdAt": "2026-12-18",
+      "updatedAt": "2026-12-18",
+      "publish": "public",
+      "characters": 13469,
+      "readMinutes": 25
+    },
+    {
+      "id": "02",
+      "file": "02.md",
+      "title": "2강. 제곱수에 61을 곱하고 1을 더하면",
+      "createdAt": "2026-12-18",
+      "updatedAt": "2026-12-18",
+      "publish": "public",
+      "characters": 16008,
+      "readMinutes": 30
+    },
+    {
+      "id": "03",
+      "file": "03.md",
+      "title": "3강. 아르키메데스의 목장",
+      "createdAt": "2026-12-18",
+      "updatedAt": "2026-12-18",
+      "publish": "public",
+      "characters": 14175,
+      "readMinutes": 26
+    },
+    {
+      "id": "04",
+      "file": "04.md",
+      "title": "4강. 어떤 소수는 제곱수 두 개로 분해된다",
+      "createdAt": "2026-12-18",
+      "updatedAt": "2026-12-18",
+      "publish": "public",
+      "characters": 16568,
+      "readMinutes": 31
+    },
+    {
+      "id": "05",
+      "file": "05.md",
+      "title": "5강. 허수를 사용하여 자연수를 분해하는 법",
+      "createdAt": "2026-12-18",
+      "updatedAt": "2026-12-18",
+      "publish": "public",
+      "characters": 17645,
+      "readMinutes": 33
+    },
+    {
+      "id": "06",
+      "file": "06.md",
+      "title": "6강. 소인수분해가 고장 난 세계",
+      "createdAt": "2026-12-18",
+      "updatedAt": "2026-12-18",
+      "publish": "public",
+      "characters": 19872,
+      "readMinutes": 37
+    },
+    {
+      "id": "07",
+      "file": "07.md",
+      "title": "7강. 무한히 많은 해를 만드는 단 하나의 수",
+      "createdAt": "2026-12-18",
+      "updatedAt": "2026-12-18",
+      "publish": "public",
+      "characters": 18913,
+      "readMinutes": 35
+    },
+    {
+      "id": "08",
+      "file": "08.md",
+      "title": "8강. 페르마의 마지막 정리를 증명할 뻔한 사람들",
+      "createdAt": "2026-12-18",
+      "updatedAt": "2026-12-18",
+      "publish": "public",
+      "characters": 19145,
+      "readMinutes": 35
+    },
+    {
+      "id": "09",
+      "file": "09.md",
+      "title": "9강. 원 위에 유리수를 뿌리는 법",
+      "createdAt": "2026-12-18",
+      "updatedAt": "2026-12-18",
+      "publish": "public",
+      "characters": 14512,
+      "readMinutes": 27
+    },
+    {
+      "id": "10",
+      "file": "10.md",
+      "title": "10강. 삼차곡선에서 갑자기 발생하는 문제",
+      "createdAt": "2026-12-18",
+      "updatedAt": "2026-12-18",
+      "publish": "public",
+      "characters": 20346,
+      "readMinutes": 37
+    },
+    {
+      "id": "11",
+      "file": "11.md",
+      "title": "11강. 곡선 위의 점들을 더하는 법",
+      "createdAt": "2026-12-18",
+      "updatedAt": "2026-12-18",
+      "publish": "public",
+      "characters": 20762,
+      "readMinutes": 38
+    },
+    {
+      "id": "12",
+      "file": "12.md",
+      "title": "12강. 저주받은 과일 세 개",
+      "createdAt": "2026-12-18",
+      "updatedAt": "2026-12-18",
+      "publish": "public",
+      "characters": 16742,
+      "readMinutes": 31
+    }
+  ],
+  "prologue": "자연수는 우리가 최초로 배운 수이다. \n\n손가락으로 셀 수 있었고, 사과의 개수를 나타낼 수 있었으며,\n어린 시절의 우리는 그것에 관하여 별다른 의심을 품지 않았다.\n\n그러나 자연수 몇 개에 이상한 조건을 부여하면 사정은 달라진다."
+}

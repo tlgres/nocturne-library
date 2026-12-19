@@ -7,7 +7,7 @@
   "status": "ongoing",
   "kind": "diary",
   "createdAt": "2026-11-11",
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-19",
   "lectures": [
     {
       "id": "01",
@@ -99,6 +99,20 @@
       "video": {
         "type": "youtube",
         "url": "https://youtu.be/4cc1cZvFBzs?si=aZVpE1DzQsl3gXgK"
+      }
+    },
+    {
+      "id": "08",
+      "file": "08.md",
+      "title": "Beethoven — Les Adieux, Op. 81a: 떠남과 돌아옴 사이에 음악이 있는 법",
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "publish": "public",
+      "characters": 4970,
+      "readMinutes": 10,
+      "video": {
+        "type": "youtube",
+        "url": "https://youtu.be/nAapbue97JE?si=dcEtqYQt7siV47qO"
       }
     }
   ],

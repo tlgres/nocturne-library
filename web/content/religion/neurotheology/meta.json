@@ -7,24 +7,134 @@
   "language": "ko",
   "status": "ongoing",
   "createdAt": "2026-10-31",
-  "updatedAt": "2026-11-06",
+  "updatedAt": "2026-12-19",
   "lectures": [
     {
       "id": "01",
       "file": "01.md",
       "title": "1강. 신은 어느 엽에 사는가 — Neurotheology라는 수상한 학문"
+    },
+    {
+      "id": "02",
+      "file": "02.md",
+      "title": "2강. 뇌 속에 누군가 있다 — Presence, Agency, 그리고 보이지 않는 타자",
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "publish": "public",
+      "characters": 13520,
+      "readMinutes": 25
+    },
+    {
+      "id": "03",
+      "file": "03.md",
+      "title": "3강. 황홀경의 해부학 — Ecstasy, Trance, Absorption",
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "publish": "public",
+      "characters": 16280,
+      "readMinutes": 30
+    },
+    {
+      "id": "04",
+      "file": "04.md",
+      "title": "4강. 나는 어디까지 나인가 — Self와 Ego Dissolution",
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "publish": "public",
+      "characters": 15232,
+      "readMinutes": 28
+    },
+    {
+      "id": "05",
+      "file": "05.md",
+      "title": "5강. 눈을 감고 숨을 세어라 — 명상의 신경과학",
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "publish": "public",
+      "characters": 14125,
+      "readMinutes": 26
+    },
+    {
+      "id": "06",
+      "file": "06.md",
+      "title": "6강. 너무 깊이 들어가지 마시오 — 명상의 어두운 방",
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "publish": "public",
+      "characters": 13625,
+      "readMinutes": 25
+    },
+    {
+      "id": "07",
+      "file": "07.md",
+      "title": "7강. 주문은 왜 반복되는가 — Ritual, Rhythm, Prediction",
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "publish": "public",
+      "characters": 12860,
+      "readMinutes": 24
+    },
+    {
+      "id": "08",
+      "file": "08.md",
+      "title": "8강. 마법은 자연법칙이다 — Magia Naturalis",
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "publish": "public",
+      "characters": 17388,
+      "readMinutes": 32
+    },
+    {
+      "id": "09",
+      "file": "09.md",
+      "title": "9강. 부적은 왜 효과가 있는가 — Symbol, Expectation, Placebo",
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "publish": "public",
+      "characters": 15438,
+      "readMinutes": 29
+    },
+    {
+      "id": "10",
+      "file": "10.md",
+      "title": "10강. 신이 말했는가, 측두엽이 말했는가 — Revelation과 Pathology",
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "publish": "public",
+      "characters": 16803,
+      "readMinutes": 31
+    },
+    {
+      "id": "11",
+      "file": "11.md",
+      "title": "11강. 뇌에 신을 넣을 수 있는가 — Psychedelics와 Artificial Mysticism",
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "publish": "public",
+      "characters": 15031,
+      "readMinutes": 28
+    },
+    {
+      "id": "12",
+      "file": "12.md",
+      "title": "12강. 설명하고도 남는 것 — 신비의 자연사",
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "publish": "public",
+      "characters": 15338,
+      "readMinutes": 28
     }
   ],
   "dialogueSpeakers": {
     "MONIZ": {
       "name": "MONIZ",
-      "thumbnail": "assets/moniz.webp",
-      "side": "left"
+      "thumbnail": "",
+      "side": ""
     },
     "HUXLEY": {
       "name": "HUXLEY",
-      "thumbnail": "assets/huxley.jpg",
-      "side": "right"
+      "thumbnail": "",
+      "side": ""
     }
   },
   "prologue": "인간은 오래전부터 보이지 않는 존재의 임재를 느꼈다. \n누군가는 기도 가운데 목소리를 들었고, 누군가는 자아의 경계가 사라지는 황홀을 겪었으며, 누군가는 세계 전체가 갑자기 하나의 의미로 충만해지는 순간을 증언했다. \n\n신경과학은 이제 그때 뇌에서 무슨 일이 일어나는지 묻는다. \n그러나 뇌에서 일어난다는 사실은 그 경험의 의미를 곧바로 설명하지 않는다. 사랑의 신경회로를 안다고 사랑이 사라지지 않듯이. \n\n우리는 신의 존재를 판정하려는 것이 아니다. 인간의 뇌가 어떻게 신을 경험할 수 있는지를 묻고자 한다.",

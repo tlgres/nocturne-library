@@ -116,6 +116,14 @@
     {
       "path": "content/clin-med/kmle-axis",
       "meta": "content/clin-med/kmle-axis/meta.json"
+    },
+    {
+      "path": "content/math-cs/wrong-number",
+      "meta": "content/math-cs/wrong-number/meta.json"
+    },
+    {
+      "path": "content/law/medical-crisis",
+      "meta": "content/law/medical-crisis/meta.json"
     }
   ]
 }

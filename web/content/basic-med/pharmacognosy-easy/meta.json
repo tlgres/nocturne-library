@@ -7,7 +7,7 @@
   "language": "ko",
   "status": "ongoing",
   "createdAt": "2026-10-29",
-  "updatedAt": "2026-11-22",
+  "updatedAt": "2026-12-19",
   "lectures": [
     {
       "id": "01",
@@ -18,6 +18,106 @@
       "id": "02",
       "file": "02.md",
       "title": "2강. 잠의 신에게서 진통제로 — 아편, morphine, 그리고 opioid"
+    },
+    {
+      "id": "03",
+      "file": "03.md",
+      "title": "3강. 심장을 세게 뛰게 하는 꽃 — Digitalis와 강심배당체",
+      "createdAt": "2026-12-18",
+      "updatedAt": "2026-12-18",
+      "publish": "public",
+      "characters": 12442,
+      "readMinutes": 23
+    },
+    {
+      "id": "04",
+      "file": "04.md",
+      "title": "4강. 열병을 물리친 나무껍질 — Cinchona와 quinine, 그리고 artemisinin",
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "publish": "public",
+      "characters": 14818,
+      "readMinutes": 27
+    },
+    {
+      "id": "05",
+      "file": "05.md",
+      "title": "5강. 버드나무에서 aspirin까지 — Salicylate와 소염 생약",
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "publish": "public",
+      "characters": 17044,
+      "readMinutes": 31
+    },
+    {
+      "id": "06",
+      "file": "06.md",
+      "title": "6강. 독화살에서 근이완제로 — Curare와 신경근접합부",
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "publish": "public",
+      "characters": 15024,
+      "readMinutes": 28
+    },
+    {
+      "id": "07",
+      "file": "07.md",
+      "title": "7강. 커피, 차, 카카오 — 일상 속의 purine alkaloid",
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "publish": "public",
+      "characters": 16389,
+      "readMinutes": 30
+    },
+    {
+      "id": "08",
+      "file": "08.md",
+      "title": "8강. 향기는 어떻게 약이 되었는가 — 정유와 방향성 생약",
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "publish": "public",
+      "characters": 20837,
+      "readMinutes": 38
+    },
+    {
+      "id": "09",
+      "file": "09.md",
+      "title": "9강. 장과 변비의 오래된 전쟁 — 대황, 센나, 알로에와 사하 생약",
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "publish": "public",
+      "characters": 16548,
+      "readMinutes": 31
+    },
+    {
+      "id": "10",
+      "file": "10.md",
+      "title": "10강. 뿌리와 감초와 인삼 — Saponin과 adaptogen의 경계",
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "publish": "public",
+      "characters": 17721,
+      "readMinutes": 33
+    },
+    {
+      "id": "11",
+      "file": "11.md",
+      "title": "11강. 식물이 암을 치료하기까지 — Vinca, Taxus, Podophyllum과 천연물 항암제",
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "publish": "public",
+      "characters": 15344,
+      "readMinutes": 28
+    },
+    {
+      "id": "12",
+      "file": "12.md",
+      "title": "12강. 약장은 아직도 숲에서 자란다 — 생약학에서 현대 신약개발까지",
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "publish": "public",
+      "characters": 16863,
+      "readMinutes": 31
     }
   ],
   "prologue": "약장은 정원에서 시작되었다. \n사람이 분자를 그리기 훨씬 전부터 버드나무는 통증을 덜었고, 양귀비는 잠을 주었으며, 벨라돈나는 아름다움과 죽음을 함께 품었다. \n\n식물에게 약효란 인간을 치료하기 위해 마련한 선물이 아니었다. 포식자를 물리치고 경쟁자를 누르며 살아남고자 빚어낸 화학적 무기였다. \n\n인간은 우연히 그것을 훔쳐 약으로 삼았을 뿐이다. \n그러므로 생약학은 오래된 약 이름을 외우는 학문만은 아니다. 식물과 인간이 수천 년 동안 서로의 화학을 시험해 온 기묘한 협상의 역사가 담겨 있다.",

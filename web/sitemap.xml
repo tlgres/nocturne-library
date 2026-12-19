@@ -19,6 +19,9 @@
     <loc>https://tlgres.github.io/nocturne-library/shelf.html?category=language</loc>
   </url>
   <url>
+    <loc>https://tlgres.github.io/nocturne-library/shelf.html?category=law</loc>
+  </url>
+  <url>
     <loc>https://tlgres.github.io/nocturne-library/shelf.html?category=math-cs</loc>
   </url>
   <url>
@@ -53,7 +56,7 @@
   </url>
   <url>
     <loc>https://tlgres.github.io/nocturne-library/book.html?series=pharmacognosy-easy</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://tlgres.github.io/nocturne-library/book.html?series=ukraine-war</loc>
@@ -65,7 +68,7 @@
   </url>
   <url>
     <loc>https://tlgres.github.io/nocturne-library/book.html?series=neurotheology</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://tlgres.github.io/nocturne-library/book.html?series=everyday-thought</loc>
@@ -85,7 +88,7 @@
   </url>
   <url>
     <loc>https://tlgres.github.io/nocturne-library/book.html?series=today-song</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://tlgres.github.io/nocturne-library/book.html?series=prev-med</loc>
@@ -150,5 +153,13 @@
   <url>
     <loc>https://tlgres.github.io/nocturne-library/book.html?series=kmle-axis</loc>
     <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://tlgres.github.io/nocturne-library/book.html?series=wrong-number</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://tlgres.github.io/nocturne-library/book.html?series=medical-crisis</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
 </urlset>

@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "id": "medical-crisis",
+  "title": "의료대란의 사회학",
+  "category": "law",
+  "description": "",
+  "publish": "public",
+  "language": "ko",
+  "status": "ongoing",
+  "createdAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
+  "lectures": [
+    {
+      "id": "01",
+      "file": "01.md",
+      "title": "1강. ‘의사가 부족하다’는 말은 무엇을 뜻하는가 — 문제를 만드는 정치학",
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "publish": "public",
+      "characters": 15584,
+      "readMinutes": 29
+    },
+    {
+      "id": "02",
+      "file": "02.md",
+      "title": "2강. 의료체계라는 기계 — 총량·분포·가격·노동·조직을 분해하다",
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "publish": "public",
+      "characters": 20944,
+      "readMinutes": 39
+    },
+    {
+      "id": "03",
+      "file": "03.md",
+      "title": "3강. 누가 결정할 권리가 있는가 — 국가와 전문직의 오래된 계약",
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "publish": "public",
+      "characters": 23230,
+      "readMinutes": 43
+    },
+    {
+      "id": "04",
+      "file": "04.md",
+      "title": "4강. ‘의료계’라는 집단은 존재하는가 — 행위자를 다시 쪼개기",
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "publish": "public",
+      "characters": 23707,
+      "readMinutes": 44
+    },
+    {
+      "id": "05",
+      "file": "05.md",
+      "title": "5강. 수천 명의 ‘자발적 선택’은 어떻게 만들어지는가 — 집단행동의 미시역학",
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "publish": "public",
+      "characters": 25839,
+      "readMinutes": 47
+    },
+    {
+      "id": "06",
+      "file": "06.md",
+      "title": "6강. 집단은 어떻게 이탈자를 다루는가 — 연대, 규율, 낙인",
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "publish": "public",
+      "characters": 21972,
+      "readMinutes": 40
+    },
+    {
+      "id": "07",
+      "file": "07.md",
+      "title": "7강. 나가는 것이 말하는 것이 될 때 — Exit, Voice, Loyalty",
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "publish": "public",
+      "characters": 15893,
+      "readMinutes": 29
+    },
+    {
+      "id": "08",
+      "file": "08.md",
+      "title": "8강. 없어서는 안 될 사람의 역설 — 필수서비스의 정치경제학",
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "publish": "public",
+      "characters": 19853,
+      "readMinutes": 37
+    }
+  ]
+}
