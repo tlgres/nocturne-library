@@ -8,8 +8,18 @@
   "language": "ko",
   "status": "ongoing",
   "createdAt": "2026-12-19",
-  "updatedAt": "2026-12-19",
+  "updatedAt": "2026-12-20",
   "lectures": [
+    {
+      "id": "00",
+      "file": "00.md",
+      "title": "프롤로그. 2024년 ─ 우리는 대체 무엇을 두고 싸웠는가",
+      "createdAt": "2026-12-20",
+      "updatedAt": "2026-12-20",
+      "publish": "public",
+      "characters": 1356,
+      "readMinutes": 3
+    },
     {
       "id": "01",
       "file": "01.md",
@@ -89,6 +99,66 @@
       "publish": "public",
       "characters": 19853,
       "readMinutes": 37
+    },
+    {
+      "id": "09",
+      "file": "09.md",
+      "title": "9강. 누가 진실을 말할 자격이 있는가 — 전문지식의 정치학",
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "publish": "public",
+      "characters": 20796,
+      "readMinutes": 38
+    },
+    {
+      "id": "10",
+      "file": "10.md",
+      "title": "10강. 국민은 왜 그렇게 화가 났는가 — 공정성, 특권, 도덕경제",
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "publish": "public",
+      "characters": 18899,
+      "readMinutes": 35
+    },
+    {
+      "id": "11",
+      "file": "11.md",
+      "title": "11강. 어느 순간부터 2,000명이 중요하지 않아졌다 — 갈등의 내생적 진화",
+      "createdAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "publish": "public",
+      "characters": 22819,
+      "readMinutes": 42
+    },
+    {
+      "id": "12",
+      "file": "12.md",
+      "title": "12강. 왜 아무도 먼저 움직일 수 없었는가 — 협상 실패의 해부학",
+      "createdAt": "2026-12-20",
+      "updatedAt": "2026-12-20",
+      "publish": "public",
+      "characters": 22670,
+      "readMinutes": 42
+    },
+    {
+      "id": "13",
+      "file": "13.md",
+      "title": "13강. 모두가 피해자일 때 누가 책임지는가 — 피해자성과 행위자성의 동시성",
+      "createdAt": "2026-12-20",
+      "updatedAt": "2026-12-20",
+      "publish": "public",
+      "characters": 17905,
+      "readMinutes": 33
+    },
+    {
+      "id": "14",
+      "file": "14.md",
+      "title": "14강. 그 뒤에 남는 사람들 — 재통합과 다음 제도의 설계",
+      "createdAt": "2026-12-20",
+      "updatedAt": "2026-12-20",
+      "publish": "public",
+      "characters": 17475,
+      "readMinutes": 32
     }
   ]
 }

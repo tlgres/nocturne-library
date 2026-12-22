@@ -180,14 +180,14 @@
       audio.load();
       state.bgmNeedsGesture = false;
     }
-    audio.volume = Math.max(0, Math.min(1, Number(state.prefs.bgmVolume ?? .18)));
+    audio.volume = Math.max(0, Math.min(1, Number(state.prefs.bgmVolume ?? .18) * (state.radioAudio ? .18 : 1)));
     const promise = audio.play();
     if (promise?.catch) promise.catch(() => { state.bgmNeedsGesture = true; });
   }
   function resumeBgmFromGesture() {
-    if (!state.prefs.bgmEnabled || !state.bgmNeedsGesture) return;
+    if (!state.prefs.bgmEnabled || !state.bgmNeedsGesture || (!!state.lectureVideo && state.stageView === "video")) return;
     const audio = ensureBgm();
-    audio.volume = Math.max(0, Math.min(1, Number(state.prefs.bgmVolume ?? .18)));
+    audio.volume = Math.max(0, Math.min(1, Number(state.prefs.bgmVolume ?? .18) * (state.radioAudio ? .18 : 1)));
     const promise = audio.play();
     if (promise?.then) promise.then(() => { state.bgmNeedsGesture = false; }).catch(() => {});
   }
@@ -209,7 +209,7 @@
     return chosen;
   }
   function playVoicePath(path) {
-    if (!path || document.hidden) return;
+    if (!path || document.hidden || state.radioAudio) return;
     try {
       if (state.voiceAudio) { state.voiceAudio.pause(); state.voiceAudio.currentTime = 0; }
       const audio = new Audio(path);
@@ -782,6 +782,7 @@
     const next = view === 'video' ? 'video' : 'companions';
     if (state.stageView === 'video' && next !== 'video') pauseLectureVideo();
     state.stageView = next;
+    if (next === "video") window.NocturnRadio?.navigation(false);
     if (next === 'companions' && characterMode() === 'visual' && state.prefs.interactionMode !== 'companions') {
       state.prefs.interactionMode = 'companions'; savePrefs(); applyPrefs();
     }
@@ -923,6 +924,12 @@
     return Number.isInteger(n) && n >= 0 && n < state.slides.length ? n : 0;
   }
 
+  window.NocturnRadioReader = {
+    snapshot:()=>state.radioLoading || !state.meta || !state.slides.length ? null : {slide:state.slides[state.sectionIndex], index:state.sectionIndex, count:state.slides.length, title:state.doc?.title, key:state.meta.id+":"+currentLecture().id, hasNext:state.lectureIndex<state.meta.lectures.length-1, video:!!state.lectureVideo && state.stageView==="video", quiet:effectiveInteractionMode()==="quiet"},
+    section:index=>goSection(index,{radio:true,preserveCompletion:true}),
+    nextLecture:async()=>{await openLecture(state.lectureIndex+1,{radio:true});},
+    audio:on=>{state.radioAudio=on;if(on&&state.voiceAudio)state.voiceAudio.pause();if(state.bgm)state.bgm.volume=Math.max(0,Math.min(1,Number(state.prefs.bgmVolume??.18)*(on?.18:1)));}
+  };
   function currentLecture() { return state.meta?.lectures?.[state.lectureIndex] || null; }
   window.NocturnReaderContext = () => {
     const lecture=currentLecture();
@@ -1134,6 +1141,8 @@
   }
 
   async function openLecture(index, options = {}) {
+    window.NocturnRadio?.navigation(!!options.radio);
+    state.radioLoading = true;
     if (!options.skipNoteFlush) {
       clearTimeout(state.noteSaveTimer);
       saveLectureNote();
@@ -1159,7 +1168,8 @@
     ui.notice.hidden = true;
     ui.lectureIndex.textContent = `Lecture ${String(state.lectureIndex + 1).padStart(2,'0')} · ${state.meta.lectures.length}`;
     ui.lectureTitle.textContent = state.doc.title || lecture.title || state.meta.title;
-    state.sectionIndex = restorePosition();
+    state.sectionIndex = options.radio ? 0 : restorePosition();
+    state.radioLoading = false;
     renderProgress(); renderSection(); renderLectureNav(); updateUrl(); renderLibraryNavigator();
     playLectureTransition();
     ui.status.textContent = `Nocturne Format ${state.doc.formatVersion}${report.warnings.length ? ` · ${report.warnings.length} warning` : ''}`;
@@ -1423,6 +1433,7 @@
 
   function goSection(index, options = {}) {
     if (!Number.isInteger(index) || index < 0 || index >= state.slides.length) return;
+    if (!options.radio && index !== state.sectionIndex) window.NocturnRadio?.navigation(false);
     if (!options.preserveCompletion && state.reopenedCompleted && index > 0) clearLectureCompleted();
     state.sectionIndex = index;
     renderSection();

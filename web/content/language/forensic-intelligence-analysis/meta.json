@@ -7,7 +7,7 @@
   "language": "ko",
   "status": "ongoing",
   "createdAt": "2026-11-05",
-  "updatedAt": "2026-11-22",
+  "updatedAt": "2026-12-20",
   "lectures": [
     {
       "id": "01",
@@ -18,6 +18,66 @@
       "id": "02",
       "file": "02.md",
       "title": "2강. 사라진 37분 — 진술의 공백은 거짓말인가"
+    },
+    {
+      "id": "03",
+      "file": "03.md",
+      "title": "3강. 47초의 신고 — 말보다 대화구조가 먼저다",
+      "createdAt": "2026-12-20",
+      "updatedAt": "2026-12-20",
+      "publish": "public",
+      "characters": 14132,
+      "readMinutes": 26
+    },
+    {
+      "id": "04",
+      "file": "04.md",
+      "title": "4강. 두 사람이 쓴 한 문서 — 저자귀속의 과학",
+      "createdAt": "2026-12-20",
+      "updatedAt": "2026-12-20",
+      "publish": "public",
+      "characters": 15412,
+      "readMinutes": 29
+    },
+    {
+      "id": "05",
+      "file": "05.md",
+      "title": "5강. 유감스럽게 생각한다 — 책임은 문장에서 어떻게 사라지는가",
+      "createdAt": "2026-12-20",
+      "updatedAt": "2026-12-20",
+      "publish": "public",
+      "characters": 16040,
+      "readMinutes": 30
+    },
+    {
+      "id": "06",
+      "file": "06.md",
+      "title": "6강. 사라진 형용사 하나 — 외교문서의 Delta를 읽는다",
+      "createdAt": "2026-12-20",
+      "updatedAt": "2026-12-20",
+      "publish": "public",
+      "characters": 17470,
+      "readMinutes": 32
+    },
+    {
+      "id": "07",
+      "file": "07.md",
+      "title": "7강. 국경의 전차 180대 — 경쟁가설을 세워라",
+      "createdAt": "2026-12-20",
+      "updatedAt": "2026-12-20",
+      "publish": "public",
+      "characters": 19678,
+      "readMinutes": 36
+    },
+    {
+      "id": "08",
+      "file": "08.md",
+      "title": "8강. 모든 단서는 있었다 — 정보실패의 해부",
+      "createdAt": "2026-12-20",
+      "updatedAt": "2026-12-20",
+      "publish": "public",
+      "characters": 17882,
+      "readMinutes": 33
     }
   ],
   "dialogueSpeakers": {

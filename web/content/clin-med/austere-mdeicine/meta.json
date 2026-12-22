@@ -7,7 +7,7 @@
   "language": "ko",
   "status": "ongoing",
   "createdAt": "2026-11-04",
-  "updatedAt": "2026-11-22",
+  "updatedAt": "2026-12-20",
   "lectures": [
     {
       "id": "01",
@@ -54,6 +54,106 @@
       "updatedAt": "2026-11-11",
       "characters": 25029,
       "readMinutes": 46
+    },
+    {
+      "id": "07",
+      "file": "07.md",
+      "title": "제7강. 산소가 희박한 세계 — High-Altitude Medicine",
+      "createdAt": "2026-12-20",
+      "updatedAt": "2026-12-20",
+      "publish": "public",
+      "characters": 19411,
+      "readMinutes": 36
+    },
+    {
+      "id": "08",
+      "file": "08.md",
+      "title": "제8강. 압력의 지배 — Diving & Hyperbaric Emergencies",
+      "createdAt": "2026-12-20",
+      "updatedAt": "2026-12-20",
+      "publish": "public",
+      "characters": 18092,
+      "readMinutes": 33
+    },
+    {
+      "id": "09",
+      "file": "09.md",
+      "title": "제9강. 열대의 적들 — Tropical & Expedition Infections",
+      "createdAt": "2026-12-20",
+      "updatedAt": "2026-12-20",
+      "publish": "public",
+      "characters": 21087,
+      "readMinutes": 39
+    },
+    {
+      "id": "10",
+      "file": "10.md",
+      "title": "제10강. 약도 검사도 없는 진료실 — Improvised Clinical Medicine",
+      "createdAt": "2026-12-20",
+      "updatedAt": "2026-12-20",
+      "publish": "public",
+      "characters": 22898,
+      "readMinutes": 42
+    },
+    {
+      "id": "11",
+      "file": "11.md",
+      "title": "제11강. 독이 빼앗아가는 기능 — Venoms & Toxins",
+      "createdAt": "2026-12-20",
+      "updatedAt": "2026-12-20",
+      "publish": "public",
+      "characters": 22414,
+      "readMinutes": 41
+    },
+    {
+      "id": "12",
+      "file": "12.md",
+      "title": "제12강. 물과 음식이 사라진 뒤 — Starvation & Water Balance",
+      "createdAt": "2026-12-20",
+      "updatedAt": "2026-12-20",
+      "publish": "public",
+      "characters": 21676,
+      "readMinutes": 40
+    },
+    {
+      "id": "13",
+      "file": "13.md",
+      "title": "제13강. 무너진 도시의 의학 — Disaster Medicine",
+      "createdAt": "2026-12-20",
+      "updatedAt": "2026-12-20",
+      "publish": "public",
+      "characters": 23080,
+      "readMinutes": 42
+    },
+    {
+      "id": "14",
+      "file": "14.md",
+      "title": "제14강. 전쟁터의 임상의학 — Prolonged Field Care",
+      "createdAt": "2026-12-20",
+      "updatedAt": "2026-12-20",
+      "publish": "public",
+      "characters": 20593,
+      "readMinutes": 38
+    },
+    {
+      "id": "15",
+      "file": "15.md",
+      "title": "제15강. 지구 밖의 환자 — Space & Isolated Medicine",
+      "createdAt": "2026-12-20",
+      "updatedAt": "2026-12-20",
+      "publish": "public",
+      "characters": 18912,
+      "readMinutes": 35
+    },
+    {
+      "id": "16",
+      "file": "16.md",
+      "title": "제16강. 마지막 헬리콥터 — The Limits of Rescue",
+      "createdAt": "2026-12-20",
+      "updatedAt": "2026-12-20",
+      "publish": "public",
+      "characters": 18321,
+      "readMinutes": 34
     }
   ],
   "dialogueSpeakers": {

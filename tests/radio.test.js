@@ -1,0 +1,14 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {clean,chunks,compile}=require('../web/radio-core.js');
+assert.equal(clean('**Hello** [[CLOZE|answer|hint]] [link](https://example.org) ![image](x.png)'), 'Hello answer link');
+assert.deepEqual(chunks('Before\n\nA | B\n--- | ---\nx | y\nx | z\n\nAfter'),['Before','After']);
+assert.deepEqual(chunks('Before\n\\[x+y\\]\nAfter'),['Before','After']);
+assert.ok(chunks('가'.repeat(1000)).every(x=>x.length<=180));
+const slide={primary:{type:'normal',content:'본문'},extras:[{type:'cast',speaker:'ED',content:'대사'},{type:'quiz',quiz:{answer:'secret'}}]};
+assert.deepEqual(compile(slide,{quiz:'skip'}).map(x=>x.type),['speech']);
+assert.deepEqual(compile(slide,{quiz:'pause',cast:true}).map(x=>x.type),['speech','speech','quiz']);
+assert.equal(compile(slide,{quiz:'pause',cast:true})[1].speaker,'ED');
+assert.equal(compile({primary:{type:'side',content:'x'},extras:[]},{side:false}).length,0);
+assert.equal(compile({primary:{type:'dialogue',dialogue:{entries:[{speaker:'A',content:'hello'}]}}})[0].speaker,'A');
+console.log('PASS Radio: text cleaning, table/math exclusion, chunks, dialogue, CAST, QUIZ policy');
