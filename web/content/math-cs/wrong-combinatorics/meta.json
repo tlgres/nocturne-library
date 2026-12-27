@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "id": "wrong-combinatorics",
+  "title": "뭔가 잘못된 개수세기",
+  "category": "math-cs",
+  "description": "",
+  "publish": "public",
+  "language": "ko",
+  "status": "ongoing",
+  "createdAt": "2026-12-25",
+  "updatedAt": "2026-12-27",
+  "lectures": [
+    {
+      "id": "01",
+      "file": "01.md",
+      "title": "1강. 세지 않고 세는 법",
+      "createdAt": "2026-12-25",
+      "updatedAt": "2026-12-25",
+      "publish": "public",
+      "characters": 21255,
+      "readMinutes": 39
+    },
+    {
+      "id": "02",
+      "file": "02.md",
+      "title": "2강. 모든 경우의 수를 함수 하나에 넣어라",
+      "createdAt": "2026-12-25",
+      "updatedAt": "2026-12-25",
+      "publish": "public",
+      "characters": 17554,
+      "readMinutes": 32
+    },
+    {
+      "id": "03",
+      "file": "03.md",
+      "title": "3강. 괄호와 나무와 산맥은 같은 물건이다",
+      "createdAt": "2026-12-25",
+      "updatedAt": "2026-12-25",
+      "publish": "public",
+      "characters": 16653,
+      "readMinutes": 31
+    },
+    {
+      "id": "04",
+      "file": "04.md",
+      "title": "4강. 돌아가는 목걸이는 몇 개인가",
+      "createdAt": "2026-12-25",
+      "updatedAt": "2026-12-25",
+      "publish": "public",
+      "characters": 17614,
+      "readMinutes": 33
+    },
+    {
+      "id": "05",
+      "file": "05.md",
+      "title": "5강. 정육면체에 색칠하는 법",
+      "createdAt": "2026-12-25",
+      "updatedAt": "2026-12-25",
+      "publish": "public",
+      "characters": 21263,
+      "readMinutes": 39
+    },
+    {
+      "id": "06",
+      "file": "06.md",
+      "title": "6강. 도시를 연결하는 모든 방법",
+      "createdAt": "2026-12-25",
+      "updatedAt": "2026-12-26",
+      "publish": "public",
+      "characters": 21740,
+      "readMinutes": 40
+    },
+    {
+      "id": "07",
+      "file": "07.md",
+      "title": "7강. 서로 만나지 않는 사람들",
+      "createdAt": "2026-12-26",
+      "updatedAt": "2026-12-26",
+      "publish": "public",
+      "characters": 14519,
+      "readMinutes": 27
+    },
+    {
+      "id": "08",
+      "file": "08.md",
+      "title": "8강. 체스판에 도미노를 놓아라",
+      "createdAt": "2026-12-26",
+      "updatedAt": "2026-12-26",
+      "publish": "public",
+      "characters": 17383,
+      "readMinutes": 32
+    },
+    {
+      "id": "09",
+      "file": "09.md",
+      "title": "9강. 자연수를 분해하는 모든 방법",
+      "createdAt": "2026-12-26",
+      "updatedAt": "2026-12-26",
+      "publish": "public",
+      "characters": 20433,
+      "readMinutes": 38
+    },
+    {
+      "id": "10",
+      "file": "10.md",
+      "title": "10강. 숫자를 상자에 넣는 법",
+      "createdAt": "2026-12-26",
+      "updatedAt": "2026-12-26",
+      "publish": "public",
+      "characters": 17800,
+      "readMinutes": 33
+    },
+    {
+      "id": "11",
+      "file": "11.md",
+      "title": "11강. 배열을 세다가 군의 차원을 구하다",
+      "createdAt": "2026-12-26",
+      "updatedAt": "2026-12-26",
+      "publish": "public",
+      "characters": 21613,
+      "readMinutes": 40
+    },
+    {
+      "id": "12",
+      "file": "12.md",
+      "title": "12강. 정육면체를 쌓는 방법",
+      "createdAt": "2026-12-26",
+      "updatedAt": "2026-12-26",
+      "publish": "public",
+      "characters": 20584,
+      "readMinutes": 38
+    },
+    {
+      "id": "13",
+      "file": "13.md",
+      "title": "13강. 복소평면에서 개수를 세는 법",
+      "createdAt": "2026-12-27",
+      "updatedAt": "2026-12-27",
+      "publish": "public",
+      "characters": 18145,
+      "readMinutes": 33
+    },
+    {
+      "id": "14",
+      "file": "14.md",
+      "title": "14강. Ramanujan의 이상한 개수세기",
+      "createdAt": "2026-12-27",
+      "updatedAt": "2026-12-27",
+      "publish": "public",
+      "characters": 20090,
+      "readMinutes": 37
+    },
+    {
+      "id": "15",
+      "file": "15.md",
+      "title": "15강. 0과 1과 -1을 넣었을 뿐인데",
+      "createdAt": "2026-12-27",
+      "updatedAt": "2026-12-27",
+      "publish": "public",
+      "characters": 19396,
+      "readMinutes": 36
+    },
+    {
+      "id": "16",
+      "file": "16.md",
+      "title": "16강. 개수를 세는 일은 얼마나 어려운가",
+      "createdAt": "2026-12-27",
+      "updatedAt": "2026-12-27",
+      "publish": "public",
+      "characters": 21604,
+      "readMinutes": 40
+    }
+  ]
+}

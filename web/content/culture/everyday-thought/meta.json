@@ -8,7 +8,7 @@
   "status": "ongoing",
   "kind": "diary",
   "createdAt": "2026-11-01",
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-27",
   "lectures": [
     {
       "id": "00",
@@ -83,6 +83,16 @@
       "publish": "public",
       "characters": 5682,
       "readMinutes": 11
+    },
+    {
+      "id": "08",
+      "file": "08.md",
+      "title": "의료관계법규 — 기출 핵심",
+      "createdAt": "2026-12-27",
+      "updatedAt": "2026-12-27",
+      "publish": "public",
+      "characters": 23051,
+      "readMinutes": 42
     }
   ],
   "publish": "public",

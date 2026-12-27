@@ -72,7 +72,7 @@
   </url>
   <url>
     <loc>https://tlgres.github.io/nocturne-library/book.html?series=everyday-thought</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://tlgres.github.io/nocturne-library/book.html?series=history-of-med-ethics</loc>
@@ -161,5 +161,9 @@
   <url>
     <loc>https://tlgres.github.io/nocturne-library/book.html?series=medical-crisis</loc>
     <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://tlgres.github.io/nocturne-library/book.html?series=wrong-combinatorics</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
 </urlset>

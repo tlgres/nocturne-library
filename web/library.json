@@ -124,6 +124,10 @@
     {
       "path": "content/law/medical-crisis",
       "meta": "content/law/medical-crisis/meta.json"
+    },
+    {
+      "path": "content/math-cs/wrong-combinatorics",
+      "meta": "content/math-cs/wrong-combinatorics/meta.json"
     }
   ]
 }
