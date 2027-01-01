@@ -7,7 +7,7 @@
   "language": "ko",
   "status": "ongoing",
   "createdAt": "2026-11-05",
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-29",
   "lectures": [
     {
       "id": "01",
@@ -78,6 +78,46 @@
       "publish": "public",
       "characters": 17882,
       "readMinutes": 33
+    },
+    {
+      "id": "09",
+      "file": "09.md",
+      "title": "9강. 익명의 위협자는 위험한가 — Profiling에서 Threat Assessment로",
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "publish": "public",
+      "characters": 16938,
+      "readMinutes": 31
+    },
+    {
+      "id": "10",
+      "file": "10.md",
+      "title": "10강. 보이지 않는 간선 — 온라인 관계망은 무엇을 증명하는가",
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "publish": "public",
+      "characters": 17950,
+      "readMinutes": 33
+    },
+    {
+      "id": "11",
+      "file": "11.md",
+      "title": "11강. 너무 완벽한 진술 — 거짓말 탐지는 왜 이렇게 잘 실패하는가",
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "publish": "public",
+      "characters": 16771,
+      "readMinutes": 31
+    },
+    {
+      "id": "12",
+      "file": "12.md",
+      "title": "12강. BLACK FILE — 결론을 내리지 않는 능력",
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "publish": "public",
+      "characters": 23178,
+      "readMinutes": 43
     }
   ],
   "dialogueSpeakers": {

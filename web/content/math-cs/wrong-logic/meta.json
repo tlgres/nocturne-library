@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "id": "wrong-logic",
+  "title": "뭔가 잘못된 논리학",
+  "category": "math-cs",
+  "description": "",
+  "publish": "public",
+  "language": "ko",
+  "status": "ongoing",
+  "createdAt": "2026-12-30",
+  "updatedAt": "2026-12-31",
+  "lectures": [
+    {
+      "id": "01",
+      "file": "01.md",
+      "title": "제1강. 참과 거짓을 계산하시오",
+      "createdAt": "2026-12-30",
+      "updatedAt": "2026-12-30",
+      "publish": "public",
+      "characters": 15312,
+      "readMinutes": 28
+    },
+    {
+      "id": "02",
+      "file": "02.md",
+      "title": "제2강. 참이라는 말 없이 증명하시오",
+      "createdAt": "2026-12-30",
+      "updatedAt": "2026-12-30",
+      "publish": "public",
+      "characters": 15757,
+      "readMinutes": 29
+    },
+    {
+      "id": "03",
+      "file": "03.md",
+      "title": "제3강. 모든 인간에 대하여",
+      "createdAt": "2026-12-31",
+      "updatedAt": "2026-12-31",
+      "publish": "public",
+      "characters": 23053,
+      "readMinutes": 42
+    },
+    {
+      "id": "04",
+      "file": "04.md",
+      "title": "제4강. 증명이 가능한 것과 참인 것",
+      "createdAt": "2026-12-31",
+      "updatedAt": "2026-12-31",
+      "publish": "public",
+      "characters": 15946,
+      "readMinutes": 29
+    },
+    {
+      "id": "05",
+      "file": "05.md",
+      "title": "제5강. 모든 논리적 진리를 증명하시오",
+      "createdAt": "2026-12-31",
+      "updatedAt": "2026-12-31",
+      "publish": "public",
+      "characters": 17660,
+      "readMinutes": 33
+    },
+    {
+      "id": "06",
+      "file": "06.md",
+      "title": "제6강. 자연수를 공리로 제작하시오",
+      "createdAt": "2026-12-31",
+      "updatedAt": "2026-12-31",
+      "publish": "public",
+      "characters": 18269,
+      "readMinutes": 34
+    },
+    {
+      "id": "07",
+      "file": "07.md",
+      "title": "제7강. 같은 공리로 다른 세계를 만드시오",
+      "createdAt": "2026-12-31",
+      "updatedAt": "2026-12-31",
+      "publish": "public",
+      "characters": 21229,
+      "readMinutes": 39
+    },
+    {
+      "id": "08",
+      "file": "08.md",
+      "title": "제8강. 유한한 검사를 무한히 반복하시오",
+      "createdAt": "2026-12-31",
+      "updatedAt": "2026-12-31",
+      "publish": "public",
+      "characters": 14807,
+      "readMinutes": 27
+    },
+    {
+      "id": "09",
+      "file": "09.md",
+      "title": "제9강. 자연수보다 큰 자연수",
+      "createdAt": "2026-12-31",
+      "updatedAt": "2026-12-31",
+      "publish": "public",
+      "characters": 17917,
+      "readMinutes": 33
+    },
+    {
+      "id": "10",
+      "file": "10.md",
+      "title": "제10강. 셀 수 없는 세계를 세어 보시오",
+      "createdAt": "2026-12-31",
+      "updatedAt": "2026-12-31",
+      "publish": "public",
+      "characters": 18840,
+      "readMinutes": 35
+    },
+    {
+      "id": "11",
+      "file": "11.md",
+      "title": "제11강. 문장을 숫자로 바꾸시오",
+      "createdAt": "2026-12-31",
+      "updatedAt": "2026-12-31",
+      "publish": "public",
+      "characters": 18197,
+      "readMinutes": 34
+    },
+    {
+      "id": "12",
+      "file": "12.md",
+      "title": "제12강. 자기 자신에 관하여 말하시오",
+      "createdAt": "2026-12-31",
+      "updatedAt": "2026-12-31",
+      "publish": "public",
+      "characters": 17829,
+      "readMinutes": 33
+    },
+    {
+      "id": "13",
+      "file": "13.md",
+      "title": "제13강. 이 명제를 증명하지 마시오",
+      "createdAt": "2026-12-31",
+      "updatedAt": "2026-12-31",
+      "publish": "public",
+      "characters": 21596,
+      "readMinutes": 40
+    }
+  ]
+}

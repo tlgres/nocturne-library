@@ -128,6 +128,18 @@
     {
       "path": "content/math-cs/wrong-combinatorics",
       "meta": "content/math-cs/wrong-combinatorics/meta.json"
+    },
+    {
+      "path": "content/language/humor-101",
+      "meta": "content/language/humor-101/meta.json"
+    },
+    {
+      "path": "content/soc-edu/another-world",
+      "meta": "content/soc-edu/another-world/meta.json"
+    },
+    {
+      "path": "content/math-cs/wrong-logic",
+      "meta": "content/math-cs/wrong-logic/meta.json"
     }
   ]
 }

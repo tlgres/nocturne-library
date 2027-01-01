@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "id": "humor-101",
+  "title": "유머학개론",
+  "category": "language",
+  "description": "언어와 정신, 사회질서의 균열에서 발생하는 유머를 인지과학·언어학·사회학·철학으로 해부한다.",
+  "language": "ko",
+  "status": "completed",
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-29",
+  "lectures": [
+    {
+      "id": "01",
+      "file": "01.md",
+      "title": "1강. 인간은 왜 웃는가",
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "characters": 15514,
+      "readMinutes": 30
+    },
+    {
+      "id": "02",
+      "file": "02.md",
+      "title": "2강. 예상은 어떻게 배반되는가",
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "characters": 16179,
+      "readMinutes": 31
+    },
+    {
+      "id": "03",
+      "file": "03.md",
+      "title": "3강. 이해하는 순간의 쾌감",
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "characters": 14703,
+      "readMinutes": 28
+    },
+    {
+      "id": "04",
+      "file": "04.md",
+      "title": "4강. 웃음이 공포로 바뀌는 순간",
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "characters": 15577,
+      "readMinutes": 30
+    },
+    {
+      "id": "05",
+      "file": "05.md",
+      "title": "5강. 말하지 않은 것이 웃기다",
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "characters": 17797,
+      "readMinutes": 34
+    },
+    {
+      "id": "06",
+      "file": "06.md",
+      "title": "6강. 진지하게 말하는 헛소리 — 아이러니와 격식의 충돌",
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "characters": 13414,
+      "readMinutes": 26
+    },
+    {
+      "id": "07",
+      "file": "07.md",
+      "title": "7강. 농담의 시간적 구조",
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "characters": 14219,
+      "readMinutes": 27
+    },
+    {
+      "id": "08",
+      "file": "08.md",
+      "title": "8강. 아무 의미도 없는데 왜 웃기는가",
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "characters": 14952,
+      "readMinutes": 29
+    },
+    {
+      "id": "09",
+      "file": "09.md",
+      "title": "9강. 나의 농담을 이해하는 사람들",
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "characters": 14549,
+      "readMinutes": 28
+    },
+    {
+      "id": "10",
+      "file": "10.md",
+      "title": "10강. 모욕과 친밀함 사이",
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "characters": 12910,
+      "readMinutes": 25
+    },
+    {
+      "id": "11",
+      "file": "11.md",
+      "title": "11강. 왕을 웃음거리로 만드는 법",
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "characters": 14144,
+      "readMinutes": 27
+    },
+    {
+      "id": "12",
+      "file": "12.md",
+      "title": "12강. 비극을 가지고 노는 인간",
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "characters": 13607,
+      "readMinutes": 26
+    },
+    {
+      "id": "13",
+      "file": "13.md",
+      "title": "13강. 인터넷은 어떻게 유머를 진화시키는가",
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "characters": 16296,
+      "readMinutes": 31
+    },
+    {
+      "id": "14",
+      "file": "14.md",
+      "title": "14강. 웃기는 기계를 만들 수 있는가",
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "characters": 14156,
+      "readMinutes": 27
+    },
+    {
+      "id": "15",
+      "file": "15.md",
+      "title": "15강. 세계를 심각하게 받아들이지 않을 자유",
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "characters": 9990,
+      "readMinutes": 19
+    }
+  ],
+  "prologue": "인간은 세계를 이해하기 위해 진지해지고, 때로는 자신이 이해한 세계가 무너지는 순간에 웃는다.\n\n무엇이 농담을 농담으로 만드는가? 왜 같은 말에 누군가는 웃고 누군가는 분노하는가? 두 연구자 GRAVE와 JEST는 그 답을 찾기 위해 웃음 연구소를 설립한다.\n\n열다섯 번의 강의와 수많은 농담, 그리고 용도를 알 수 없는 고무 오리 하나. 연구비가 지급될지는 아직 알 수 없다.",
+  "publish": "public"
+}

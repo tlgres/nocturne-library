@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {clean,chunks,compile}=require('../web/radio-core.js');
+const {clean,chunks,compile,createEpochGate,createLoadGate}=require('../web/radio-core.js');
 assert.equal(clean('**Hello** [[CLOZE|answer|hint]] [link](https://example.org) ![image](x.png)'), 'Hello answer link');
 assert.deepEqual(chunks('Before\n\nA | B\n--- | ---\nx | y\nx | z\n\nAfter'),['Before','After']);
 assert.deepEqual(chunks('Before\n\\[x+y\\]\nAfter'),['Before','After']);
@@ -11,4 +11,21 @@ assert.deepEqual(compile(slide,{quiz:'pause',cast:true}).map(x=>x.type),['speech
 assert.equal(compile(slide,{quiz:'pause',cast:true})[1].speaker,'ED');
 assert.equal(compile({primary:{type:'side',content:'x'},extras:[]},{side:false}).length,0);
 assert.equal(compile({primary:{type:'dialogue',dialogue:{entries:[{speaker:'A',content:'hello'}]}}})[0].speaker,'A');
+const load=createLoadGate();
+const failedLoad=load.begin();
+try { throw new Error('fetch failed'); } catch {} finally { load.finish(failedLoad); }
+assert.equal(load.loading,false,'a rejected lecture fetch must release the loading lock');
+const olderLoad=load.begin();
+const newerLoad=load.begin();
+assert.equal(load.finish(olderLoad),false,'an older lecture request must not clear a newer loading state');
+assert.equal(load.loading,true);
+assert.equal(load.finish(newerLoad),true);
+assert.equal(load.loading,false);
+const epoch=createEpochGate();
+const speechCallback=epoch.current();
+epoch.next();
+assert.equal(epoch.is(speechCallback),false,'callbacks from cancelled speech must be ignored');
+const activeCallback=epoch.current();
+assert.equal(epoch.is(activeCallback),true,'the current speech callback remains valid');
 console.log('PASS Radio: text cleaning, table/math exclusion, chunks, dialogue, CAST, QUIZ policy');
+

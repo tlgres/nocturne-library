@@ -1,3 +1,12 @@
 #radio-panel[hidden]{display:none!important}#radio-panel{position:fixed;z-index:120;top:76px;right:16px;width:min(360px,calc(100vw - 32px));max-height:calc(100dvh - 100px);overflow:auto;box-sizing:border-box;padding:16px;display:grid;gap:10px;background:var(--theme-surface,#15121b);color:var(--theme-text,#eee);border:1px solid var(--theme-line,#555);border-radius:14px;box-shadow:0 12px 40px var(--theme-shadow,#0006);font:13px/1.5 system-ui,sans-serif}#radio-panel header,#radio-panel label,.radio-controls{display:flex;align-items:center;justify-content:space-between;gap:8px}#radio-panel label:has(input[type=checkbox]){justify-content:flex-start}#radio-panel button,#radio-panel select{background:var(--theme-surface-2);color:var(--theme-text);border:1px solid var(--theme-line);border-radius:7px;padding:6px 9px;font:inherit}#radio-panel button:hover{border-color:var(--theme-accent)}#radio-panel select{max-width:75%}#radio-panel input[type=range]{flex:1;min-width:60px}#radio-panel progress{width:100%;accent-color:var(--theme-accent)}#radio-panel small,#radio-status{color:var(--theme-muted)}#radio-title{font-weight:600}#radio-toggle.radio-active{outline:2px solid var(--theme-accent);outline-offset:2px}#radio-panel input{accent-color:var(--theme-accent)}
 
 #radio-toggle.radio-waiting{outline:2px dashed var(--theme-accent);outline-offset:2px}
+
+#radio-panel{width:min(340px,calc(100vw - 24px));padding:14px;overflow-x:hidden}
+#radio-panel .radio-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#radio-panel button{min-width:0;padding:5px 7px;font-size:12px;line-height:1.35}
+#radio-panel label{min-width:0;gap:6px}
+#radio-panel label>select{min-width:0;max-width:66%}
+#radio-panel input[type=range]{min-width:0}
+#radio-panel label:has(input[type=checkbox]){overflow-wrap:anywhere}
+

@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T06:49:57.961Z",
-  "books": 31,
-  "lectures": 427,
-  "characters": 4021055,
+  "generatedAt": "2026-12-31T13:29:36.610Z",
+  "books": 34,
+  "lectures": 469,
+  "characters": 4474344,
   "categories": [
+    {
+      "slug": "math-cs",
+      "name": "수학·전산",
+      "books": 6,
+      "lectures": 88
+    },
     {
       "slug": "clin-med",
       "name": "임상의학",
       "books": 5,
       "lectures": 85
-    },
-    {
-      "slug": "math-cs",
-      "name": "수학·전산",
-      "books": 5,
-      "lectures": 75
     },
     {
       "slug": "philosophy",
@@ -36,16 +36,22 @@
       "lectures": 49
     },
     {
+      "slug": "language",
+      "name": "어학·언어",
+      "books": 3,
+      "lectures": 35
+    },
+    {
       "slug": "religion",
       "name": "신비·종교",
       "books": 3,
       "lectures": 27
     },
     {
-      "slug": "language",
-      "name": "어학·언어",
+      "slug": "soc-edu",
+      "name": "사회·교육",
       "books": 2,
-      "lectures": 16
+      "lectures": 20
     },
     {
       "slug": "history",
@@ -72,12 +78,6 @@
       "lectures": 14
     },
     {
-      "slug": "soc-edu",
-      "name": "사회·교육",
-      "books": 1,
-      "lectures": 10
-    },
-    {
       "slug": "culture",
       "name": "교양·처세",
       "books": 1,
@@ -85,6 +85,34 @@
     }
   ],
   "recent": [
+    {
+      "id": "wrong-logic",
+      "title": "뭔가 잘못된 논리학",
+      "category": "math-cs",
+      "updated": "2026-12-31",
+      "lectures": 13
+    },
+    {
+      "id": "another-world",
+      "title": "서재 안에는 또다른 세계가 있었다",
+      "category": "soc-edu",
+      "updated": "2026-12-30",
+      "lectures": 10
+    },
+    {
+      "id": "forensic-intelligence-analysis",
+      "title": "말은 무엇을 누설하는가 : 텍스트·행동·정보의 추론학",
+      "category": "language",
+      "updated": "2026-12-29",
+      "lectures": 12
+    },
+    {
+      "id": "humor-101",
+      "title": "유머학개론",
+      "category": "language",
+      "updated": "2026-12-29",
+      "lectures": 15
+    },
     {
       "id": "everyday-thought",
       "title": "기계장치의 찬가",
@@ -100,13 +128,6 @@
       "lectures": 16
     },
     {
-      "id": "forensic-intelligence-analysis",
-      "title": "말은 무엇을 누설하는가 : 텍스트·행동·정보의 추론학",
-      "category": "language",
-      "updated": "2026-12-20",
-      "lectures": 8
-    },
-    {
       "id": "austere-mdeicine",
       "title": "문명이 닿지 않는 곳의 의학 : 재난·오지·극한환경",
       "category": "clin-med",
@@ -119,27 +140,6 @@
       "category": "law",
       "updated": "2026-12-20",
       "lectures": 15
-    },
-    {
-      "id": "neurotheology",
-      "title": "신이 깃든 곳 : 종교적 경험의 인지신경과학",
-      "category": "religion",
-      "updated": "2026-12-19",
-      "lectures": 12
-    },
-    {
-      "id": "pharmacognosy-easy",
-      "title": "약초와 독초 사이 : 의학도를 위한 생약학",
-      "category": "basic-med",
-      "updated": "2026-12-19",
-      "lectures": 12
-    },
-    {
-      "id": "today-song",
-      "title": "지금 듣는 클래식",
-      "category": "diary",
-      "updated": "2026-12-19",
-      "lectures": 8
     }
   ],
   "history": [
@@ -201,14 +201,28 @@
       "date": "2026-12-27",
       "books": 31,
       "lectures": 427,
-      "characters": 4021055
+      "characters": 4020330
+    },
+    {
+      "date": "2026-12-29",
+      "books": 33,
+      "lectures": 450,
+      "characters": 4254127
+    },
+    {
+      "date": "2026-12-30",
+      "books": 34,
+      "lectures": 457,
+      "characters": 4312236
+    },
+    {
+      "date": "2026-12-31",
+      "books": 34,
+      "lectures": 469,
+      "characters": 4474344
     }
   ],
   "contentCache": {
-    "web/content/philosophy/AI-ethics/01.md": {
-      "stamp": "13565:1793259036197",
-      "chars": 4119
-    },
     "web/content/philosophy/AI-ethics/02.md": {
       "stamp": "15906:1793203343392",
       "chars": 4860
@@ -217,25 +231,25 @@
       "stamp": "17375:1793205020012",
       "chars": 5277
     },
-    "web/content/clin-med/test-inven/01.md": {
-      "stamp": "28637:1793243079571",
-      "chars": 10208
-    },
-    "web/content/clin-med/test-inven/02.md": {
-      "stamp": "26006:1793243100373",
-      "chars": 10880
+    "web/content/philosophy/AI-ethics/01.md": {
+      "stamp": "13565:1793259036197",
+      "chars": 4119
     },
     "web/content/clin-med/test-inven/03.md": {
       "stamp": "29362:1793367546893",
       "chars": 12379
     },
+    "web/content/clin-med/test-inven/02.md": {
+      "stamp": "26006:1793243100373",
+      "chars": 10880
+    },
+    "web/content/clin-med/test-inven/01.md": {
+      "stamp": "28637:1793243079571",
+      "chars": 10208
+    },
     "web/content/clin-med/test-inven/04.md": {
       "stamp": "29672:1793546756848",
       "chars": 14195
-    },
-    "web/content/clin-med/test-inven/05.md": {
-      "stamp": "26155:1793547833840",
-      "chars": 11975
     },
     "web/content/clin-med/test-inven/06.md": {
       "stamp": "28934:1793622439044",
@@ -245,33 +259,37 @@
       "stamp": "27583:1793628187132",
       "chars": 12873
     },
+    "web/content/clin-med/test-inven/09.md": {
+      "stamp": "28104:1793709248632",
+      "chars": 13632
+    },
     "web/content/clin-med/test-inven/08.md": {
       "stamp": "28148:1793696625054",
       "chars": 12461
     },
-    "web/content/clin-med/test-inven/09.md": {
-      "stamp": "28104:1793709248632",
-      "chars": 13632
+    "web/content/clin-med/test-inven/05.md": {
+      "stamp": "26155:1793547833840",
+      "chars": 11975
     },
     "web/content/clin-med/test-inven/10.md": {
       "stamp": "25021:1793712760677",
       "chars": 11680
     },
-    "web/content/clin-med/test-inven/11.md": {
-      "stamp": "25888:1793712873641",
-      "chars": 12808
-    },
     "web/content/clin-med/test-inven/12.md": {
       "stamp": "29493:1793763840693",
       "chars": 12957
     },
-    "web/content/clin-med/test-inven/13.md": {
-      "stamp": "27348:1793790455939",
-      "chars": 12392
-    },
     "web/content/clin-med/test-inven/14.md": {
       "stamp": "25166:1793795389959",
       "chars": 12067
+    },
+    "web/content/clin-med/test-inven/11.md": {
+      "stamp": "25888:1793712873641",
+      "chars": 12808
+    },
+    "web/content/clin-med/test-inven/13.md": {
+      "stamp": "27348:1793790455939",
+      "chars": 12392
     },
     "web/content/clin-med/test-inven/15.md": {
       "stamp": "23975:1793802945529",
@@ -285,10 +303,6 @@
       "stamp": "29493:1793852531104",
       "chars": 14424
     },
-    "web/content/clin-med/test-inven/18.md": {
-      "stamp": "27258:1793856387896",
-      "chars": 13770
-    },
     "web/content/clin-med/test-inven/19.md": {
       "stamp": "28219:1793856558196",
       "chars": 13884
@@ -296,6 +310,10 @@
     "web/content/clin-med/test-inven/20.md": {
       "stamp": "27946:1793964157512",
       "chars": 14822
+    },
+    "web/content/clin-med/test-inven/18.md": {
+      "stamp": "27258:1793856387896",
+      "chars": 13770
     },
     "web/content/clin-med/test-inven/21.md": {
       "stamp": "25833:1793954288887",
@@ -313,13 +331,13 @@
       "stamp": "35975:1793982743302",
       "chars": 18019
     },
-    "web/content/clin-med/test-inven/25.md": {
-      "stamp": "24669:1793982890197",
-      "chars": 13003
-    },
     "web/content/clin-med/test-inven/26.md": {
       "stamp": "25059:1793983149035",
       "chars": 13241
+    },
+    "web/content/clin-med/test-inven/25.md": {
+      "stamp": "24669:1793982890197",
+      "chars": 13003
     },
     "web/content/clin-med/test-inven/27.md": {
       "stamp": "31163:1794022447579",
@@ -333,25 +351,25 @@
       "stamp": "26183:1794033846824",
       "chars": 14476
     },
-    "web/content/clin-med/test-inven/30.md": {
-      "stamp": "34315:1794035470899",
-      "chars": 16294
-    },
     "web/content/clin-med/test-inven/31.md": {
       "stamp": "34676:1794067813015",
       "chars": 18253
+    },
+    "web/content/clin-med/test-inven/30.md": {
+      "stamp": "34315:1794035470899",
+      "chars": 16294
     },
     "web/content/clin-med/test-inven/32.md": {
       "stamp": "31437:1794113262675",
       "chars": 16050
     },
-    "web/content/clin-med/test-inven/33.md": {
-      "stamp": "36465:1794146544682",
-      "chars": 19110
-    },
     "web/content/clin-med/test-inven/34.md": {
       "stamp": "36603:1794223947767",
       "chars": 18455
+    },
+    "web/content/clin-med/test-inven/33.md": {
+      "stamp": "36465:1794146544682",
+      "chars": 19110
     },
     "web/content/clin-med/test-inven/35.md": {
       "stamp": "35001:1794223960621",
@@ -369,13 +387,13 @@
       "stamp": "40529:1794292315471",
       "chars": 19660
     },
-    "web/content/clin-med/test-inven/39.md": {
-      "stamp": "41069:1794295429975",
-      "chars": 20552
-    },
     "web/content/clin-med/test-inven/40.md": {
       "stamp": "39974:1794406626181",
       "chars": 19397
+    },
+    "web/content/clin-med/test-inven/39.md": {
+      "stamp": "41069:1794295429975",
+      "chars": 20552
     },
     "web/content/math-cs/wrong-integration/01.md": {
       "stamp": "16741:1793243409855",
@@ -393,13 +411,13 @@
       "stamp": "18028:1793258233568",
       "chars": 8617
     },
-    "web/content/math-cs/wrong-integration/05.md": {
-      "stamp": "13599:1793258296359",
-      "chars": 6871
-    },
     "web/content/math-cs/wrong-integration/06.md": {
       "stamp": "20823:1793258331356",
       "chars": 9649
+    },
+    "web/content/math-cs/wrong-integration/05.md": {
+      "stamp": "13599:1793258296359",
+      "chars": 6871
     },
     "web/content/math-cs/wrong-integration/07.md": {
       "stamp": "19324:1793258355208",
@@ -421,33 +439,33 @@
       "stamp": "21210:1793258534416",
       "chars": 10765
     },
-    "web/content/math-cs/wrong-integration/12.md": {
-      "stamp": "17821:1793258603547",
-      "chars": 8317
-    },
     "web/content/basic-med/pharmacognosy-easy/01.md": {
       "stamp": "17017:1793264407175",
       "chars": 6515
+    },
+    "web/content/math-cs/wrong-integration/12.md": {
+      "stamp": "17821:1793258603547",
+      "chars": 8317
     },
     "web/content/basic-med/pharmacognosy-easy/02.md": {
       "stamp": "18551:1793282010283",
       "chars": 7385
     },
-    "web/content/basic-med/pharmacognosy-easy/03.md": {
-      "stamp": "25417:1797612152895",
-      "chars": 9159
-    },
     "web/content/basic-med/pharmacognosy-easy/04.md": {
       "stamp": "30608:1797641185001",
       "chars": 10886
     },
-    "web/content/basic-med/pharmacognosy-easy/05.md": {
-      "stamp": "33948:1797655419510",
-      "chars": 12660
+    "web/content/basic-med/pharmacognosy-easy/03.md": {
+      "stamp": "25417:1797612152895",
+      "chars": 9159
     },
     "web/content/basic-med/pharmacognosy-easy/06.md": {
       "stamp": "30062:1797656356514",
       "chars": 11270
+    },
+    "web/content/basic-med/pharmacognosy-easy/05.md": {
+      "stamp": "33948:1797655419510",
+      "chars": 12660
     },
     "web/content/basic-med/pharmacognosy-easy/07.md": {
       "stamp": "32714:1797658855929",
@@ -457,37 +475,37 @@
       "stamp": "42444:1797659692408",
       "chars": 15307
     },
-    "web/content/basic-med/pharmacognosy-easy/09.md": {
-      "stamp": "34121:1797662304959",
-      "chars": 12018
-    },
     "web/content/basic-med/pharmacognosy-easy/10.md": {
       "stamp": "35450:1797662475949",
       "chars": 13249
+    },
+    "web/content/basic-med/pharmacognosy-easy/09.md": {
+      "stamp": "34121:1797662304959",
+      "chars": 12018
     },
     "web/content/basic-med/pharmacognosy-easy/11.md": {
       "stamp": "30440:1797663351287",
       "chars": 11572
     },
-    "web/content/basic-med/pharmacognosy-easy/12.md": {
-      "stamp": "33711:1797665030546",
-      "chars": 12636
-    },
     "web/content/pol-econ/ukraine-war/01.md": {
       "stamp": "20149:1793285826043",
       "chars": 6153
+    },
+    "web/content/basic-med/pharmacognosy-easy/12.md": {
+      "stamp": "33711:1797665030546",
+      "chars": 12636
     },
     "web/content/pol-econ/ukraine-war/02.md": {
       "stamp": "21939:1793287749545",
       "chars": 6609
     },
-    "web/content/pol-econ/ukraine-war/03.md": {
-      "stamp": "28124:1793288527991",
-      "chars": 8511
-    },
     "web/content/pol-econ/ukraine-war/04.md": {
       "stamp": "27170:1793288554774",
       "chars": 8438
+    },
+    "web/content/pol-econ/ukraine-war/03.md": {
+      "stamp": "28124:1793288527991",
+      "chars": 8511
     },
     "web/content/pol-econ/ukraine-war/05.md": {
       "stamp": "27216:1793289022572",
@@ -509,13 +527,13 @@
       "stamp": "30549:1793289591297",
       "chars": 9236
     },
-    "web/content/pol-econ/ukraine-war/10.md": {
-      "stamp": "30883:1793289723181",
-      "chars": 9291
-    },
     "web/content/pol-econ/ukraine-war/11.md": {
       "stamp": "26496:1793289757500",
       "chars": 8095
+    },
+    "web/content/pol-econ/ukraine-war/10.md": {
+      "stamp": "30883:1793289723181",
+      "chars": 9291
     },
     "web/content/pol-econ/ukraine-war/12.md": {
       "stamp": "30872:1793290106981",
@@ -537,13 +555,13 @@
       "stamp": "13614:1793373727893",
       "chars": 4532
     },
-    "web/content/math-cs/topo-theology/02.md": {
-      "stamp": "12965:1793374123059",
-      "chars": 4313
-    },
     "web/content/math-cs/topo-theology/03.md": {
       "stamp": "11205:1793374841810",
       "chars": 3868
+    },
+    "web/content/math-cs/topo-theology/02.md": {
+      "stamp": "12965:1793374123059",
+      "chars": 4313
     },
     "web/content/math-cs/topo-theology/04.md": {
       "stamp": "14793:1793375802805",
@@ -601,13 +619,13 @@
       "stamp": "20297:1793458221889",
       "chars": 6971
     },
-    "web/content/religion/neurotheology/03.md": {
-      "stamp": "35309:1797674628995",
-      "chars": 11789
-    },
     "web/content/religion/neurotheology/02.md": {
       "stamp": "30075:1797673970746",
       "chars": 9811
+    },
+    "web/content/religion/neurotheology/03.md": {
+      "stamp": "35309:1797674628995",
+      "chars": 11789
     },
     "web/content/religion/neurotheology/04.md": {
       "stamp": "33907:1797674846813",
@@ -673,6 +691,10 @@
       "stamp": "12754:1796701748189",
       "chars": 4069
     },
+    "web/content/culture/everyday-thought/08.md": {
+      "stamp": "48004:1798378111460",
+      "chars": 15999
+    },
     "web/content/philosophy/history-of-med-ethics/01.md": {
       "stamp": "14038:1793504015373",
       "chars": 4385
@@ -681,14 +703,6 @@
       "stamp": "14475:1793504512636",
       "chars": 4424
     },
-    "web/content/culture/everyday-thought/08.md": {
-      "stamp": "50365:1798354196980",
-      "chars": 16724
-    },
-    "web/content/philosophy/history-of-med-ethics/03.md": {
-      "stamp": "12063:1793504621549",
-      "chars": 3674
-    },
     "web/content/philosophy/history-of-med-ethics/04.md": {
       "stamp": "14629:1793505738933",
       "chars": 4588
@@ -696,6 +710,10 @@
     "web/content/philosophy/history-of-med-ethics/05.md": {
       "stamp": "13974:1793506862180",
       "chars": 4358
+    },
+    "web/content/philosophy/history-of-med-ethics/03.md": {
+      "stamp": "12063:1793504621549",
+      "chars": 3674
     },
     "web/content/philosophy/history-of-med-ethics/06.md": {
       "stamp": "14940:1793508842475",
@@ -717,21 +735,21 @@
       "stamp": "16490:1793513583998",
       "chars": 5018
     },
-    "web/content/clin-med/austere-mdeicine/01.md": {
-      "stamp": "34497:1793795354957",
-      "chars": 11210
-    },
     "web/content/clin-med/austere-mdeicine/02.md": {
       "stamp": "35613:1793803917619",
       "chars": 11929
     },
-    "web/content/clin-med/austere-mdeicine/03.md": {
-      "stamp": "39016:1794395360291",
-      "chars": 12707
+    "web/content/clin-med/austere-mdeicine/01.md": {
+      "stamp": "34497:1793795354957",
+      "chars": 11210
     },
     "web/content/clin-med/austere-mdeicine/04.md": {
       "stamp": "47386:1794395401203",
       "chars": 15620
+    },
+    "web/content/clin-med/austere-mdeicine/03.md": {
+      "stamp": "39016:1794395360291",
+      "chars": 12707
     },
     "web/content/clin-med/austere-mdeicine/05.md": {
       "stamp": "53094:1794395861622",
@@ -813,17 +831,33 @@
       "stamp": "39342:1797785666295",
       "chars": 12755
     },
+    "web/content/language/forensic-intelligence-analysis/09.md": {
+      "stamp": "38542:1798532162700",
+      "chars": 12051
+    },
+    "web/content/language/forensic-intelligence-analysis/10.md": {
+      "stamp": "37851:1798533765294",
+      "chars": 12637
+    },
+    "web/content/language/forensic-intelligence-analysis/11.md": {
+      "stamp": "37370:1798535753448",
+      "chars": 11970
+    },
+    "web/content/language/forensic-intelligence-analysis/12.md": {
+      "stamp": "52600:1798536195978",
+      "chars": 16434
+    },
     "web/content/diary/today-song/01.md": {
       "stamp": "11558:1794895749477",
       "chars": 3517
     },
-    "web/content/diary/today-song/02.md": {
-      "stamp": "8146:1794804615711",
-      "chars": 2477
-    },
     "web/content/diary/today-song/03.md": {
       "stamp": "8420:1794895866237",
       "chars": 2677
+    },
+    "web/content/diary/today-song/02.md": {
+      "stamp": "8146:1794804615711",
+      "chars": 2477
     },
     "web/content/diary/today-song/04.md": {
       "stamp": "11878:1795145965504",
@@ -845,10 +879,6 @@
       "stamp": "10655:1797641004205",
       "chars": 3276
     },
-    "web/content/basic-med/prev-med/02.md": {
-      "stamp": "43402:1794478777978",
-      "chars": 13943
-    },
     "web/content/basic-med/prev-med/01.md": {
       "stamp": "45176:1794481840837",
       "chars": 14194
@@ -856,6 +886,10 @@
     "web/content/basic-med/prev-med/03.md": {
       "stamp": "53360:1794479746431",
       "chars": 17044
+    },
+    "web/content/basic-med/prev-med/02.md": {
+      "stamp": "43402:1794478777978",
+      "chars": 13943
     },
     "web/content/basic-med/prev-med/04.md": {
       "stamp": "42366:1794496279130",
@@ -873,13 +907,13 @@
       "stamp": "50780:1794557698966",
       "chars": 16199
     },
-    "web/content/basic-med/prev-med/08.md": {
-      "stamp": "47717:1794491621789",
-      "chars": 15744
-    },
     "web/content/basic-med/prev-med/09.md": {
       "stamp": "50648:1794554851158",
       "chars": 16546
+    },
+    "web/content/basic-med/prev-med/08.md": {
+      "stamp": "47717:1794491621789",
+      "chars": 15744
     },
     "web/content/basic-med/prev-med/10.md": {
       "stamp": "44831:1794533170633",
@@ -893,13 +927,13 @@
       "stamp": "38727:1794533030407",
       "chars": 13314
     },
-    "web/content/basic-med/prev-med/13.md": {
-      "stamp": "43964:1794555414887",
-      "chars": 14734
-    },
     "web/content/basic-med/prev-med/14.md": {
       "stamp": "47312:1794556588387",
       "chars": 15011
+    },
+    "web/content/basic-med/prev-med/13.md": {
+      "stamp": "43964:1794555414887",
+      "chars": 14734
     },
     "web/content/basic-med/prev-med/15.md": {
       "stamp": "46889:1794556616890",
@@ -925,13 +959,13 @@
       "stamp": "57766:1795400804716",
       "chars": 18029
     },
-    "web/content/basic-med/prev-med/21.md": {
-      "stamp": "53299:1795401937483",
-      "chars": 17186
-    },
     "web/content/basic-med/prev-med/22.md": {
       "stamp": "51822:1795416488135",
       "chars": 16827
+    },
+    "web/content/basic-med/prev-med/21.md": {
+      "stamp": "53299:1795401937483",
+      "chars": 17186
     },
     "web/content/basic-med/prev-med/23.md": {
       "stamp": "50016:1795422926957",
@@ -945,13 +979,13 @@
       "stamp": "52345:1795434826526",
       "chars": 16551
     },
-    "web/content/basic-med/prev-med/26.md": {
-      "stamp": "55906:1795492076570",
-      "chars": 18022
-    },
     "web/content/basic-med/prev-med/27.md": {
       "stamp": "49808:1795502166047",
       "chars": 15972
+    },
+    "web/content/basic-med/prev-med/26.md": {
+      "stamp": "55906:1795492076570",
+      "chars": 18022
     },
     "web/content/basic-med/prev-med/28.md": {
       "stamp": "65883:1795514133230",
@@ -997,13 +1031,13 @@
       "stamp": "58363:1795268189711",
       "chars": 19146
     },
-    "web/content/clin-med/anatomy-rare-case/11.md": {
-      "stamp": "61632:1795270780951",
-      "chars": 19776
-    },
     "web/content/clin-med/anatomy-rare-case/12.md": {
       "stamp": "67528:1795273546013",
       "chars": 22379
+    },
+    "web/content/clin-med/anatomy-rare-case/11.md": {
+      "stamp": "61632:1795270780951",
+      "chars": 19776
     },
     "web/content/clin-med/anatomy-rare-case/13.md": {
       "stamp": "65598:1795273875502",
@@ -1117,13 +1151,13 @@
       "stamp": "36012:1796447084064",
       "chars": 10890
     },
-    "web/content/religion/hifuu/07.md": {
-      "stamp": "43148:1796447076426",
-      "chars": 13123
-    },
     "web/content/religion/hifuu/08.md": {
       "stamp": "40432:1796447068854",
       "chars": 12332
+    },
+    "web/content/religion/hifuu/07.md": {
+      "stamp": "43148:1796447076426",
+      "chars": 13123
     },
     "web/content/religion/hifuu/09.md": {
       "stamp": "47553:1796447062576",
@@ -1149,13 +1183,13 @@
       "stamp": "67238:1796399651223",
       "chars": 21050
     },
-    "web/content/religion/revelation/05.md": {
-      "stamp": "82880:1796400450471",
-      "chars": 25499
-    },
     "web/content/science/science-and-religion/01.md": {
       "stamp": "15023:1796446339330",
       "chars": 4626
+    },
+    "web/content/religion/revelation/05.md": {
+      "stamp": "82880:1796400450471",
+      "chars": 25499
     },
     "web/content/science/science-and-religion/02.md": {
       "stamp": "16973:1796446929631",
@@ -1165,13 +1199,13 @@
       "stamp": "21001:1796446078708",
       "chars": 6748
     },
-    "web/content/science/science-and-religion/04.md": {
-      "stamp": "20443:1796446078722",
-      "chars": 6415
-    },
     "web/content/science/science-and-religion/05.md": {
       "stamp": "18654:1796446078738",
       "chars": 5853
+    },
+    "web/content/science/science-and-religion/04.md": {
+      "stamp": "20443:1796446078722",
+      "chars": 6415
     },
     "web/content/science/science-and-religion/06.md": {
       "stamp": "18697:1796446078751",
@@ -1313,21 +1347,21 @@
       "stamp": "7269:1796456236257",
       "chars": 2239
     },
-    "web/content/history/pacific-war/12.md": {
-      "stamp": "8563:1796456240606",
-      "chars": 2718
-    },
     "web/content/history/pacific-war/13.md": {
       "stamp": "8754:1796456246103",
       "chars": 2722
     },
-    "web/content/history/pacific-war/14.md": {
-      "stamp": "6274:1796456252285",
-      "chars": 1947
+    "web/content/history/pacific-war/12.md": {
+      "stamp": "8563:1796456240606",
+      "chars": 2718
     },
     "web/content/history/pacific-war/15.md": {
       "stamp": "5664:1796456256821",
       "chars": 1744
+    },
+    "web/content/history/pacific-war/14.md": {
+      "stamp": "6274:1796456252285",
+      "chars": 1947
     },
     "web/content/history/pacific-war/16.md": {
       "stamp": "7875:1796456263246",
@@ -1393,13 +1427,13 @@
       "stamp": "10156:1796461645229",
       "chars": 3211
     },
-    "web/content/math-cs/temple-of-bits/14.md": {
-      "stamp": "11043:1796461645254",
-      "chars": 3753
-    },
     "web/content/math-cs/temple-of-bits/15.md": {
       "stamp": "10443:1796461645289",
       "chars": 3159
+    },
+    "web/content/math-cs/temple-of-bits/14.md": {
+      "stamp": "11043:1796461645254",
+      "chars": 3753
     },
     "web/content/math-cs/temple-of-bits/16.md": {
       "stamp": "10281:1796461645312",
@@ -1473,13 +1507,13 @@
       "stamp": "11112:1796545418148",
       "chars": 3389
     },
-    "web/content/philosophy/eve-and-the-closed-paradise/08.md": {
-      "stamp": "10735:1796545418184",
-      "chars": 3231
-    },
     "web/content/philosophy/eve-and-the-closed-paradise/07.md": {
       "stamp": "10850:1796545418165",
       "chars": 3244
+    },
+    "web/content/philosophy/eve-and-the-closed-paradise/08.md": {
+      "stamp": "10735:1796545418184",
+      "chars": 3231
     },
     "web/content/philosophy/eve-and-the-closed-paradise/09.md": {
       "stamp": "10673:1796545418202",
@@ -1493,13 +1527,13 @@
       "stamp": "12251:1796545418236",
       "chars": 3701
     },
-    "web/content/basic-med/history-of-the-genome/01.md": {
-      "stamp": "10311:1796546679394",
-      "chars": 3470
-    },
     "web/content/philosophy/eve-and-the-closed-paradise/12.md": {
       "stamp": "15667:1796545418260",
       "chars": 4690
+    },
+    "web/content/basic-med/history-of-the-genome/01.md": {
+      "stamp": "10311:1796546679394",
+      "chars": 3470
     },
     "web/content/basic-med/history-of-the-genome/02.md": {
       "stamp": "11154:1796546679418",
@@ -1645,25 +1679,25 @@
       "stamp": "4561:1796698975412",
       "chars": 1401
     },
-    "web/content/diary/mikan-diary/20.md": {
-      "stamp": "9990:1796699666096",
-      "chars": 3036
-    },
     "web/content/diary/mikan-diary/19.md": {
       "stamp": "9033:1796698975437",
       "chars": 2767
+    },
+    "web/content/diary/mikan-diary/20.md": {
+      "stamp": "9990:1796699666096",
+      "chars": 3036
     },
     "web/content/diary/mikan-diary/21.md": {
       "stamp": "3424:1796698975487",
       "chars": 1059
     },
-    "web/content/diary/mikan-diary/22.md": {
-      "stamp": "11812:1796698975514",
-      "chars": 3647
-    },
     "web/content/diary/mikan-diary/23.md": {
       "stamp": "12796:1796699735664",
       "chars": 3945
+    },
+    "web/content/diary/mikan-diary/22.md": {
+      "stamp": "11812:1796698975514",
+      "chars": 3647
     },
     "web/content/diary/mikan-diary/24.md": {
       "stamp": "10452:1796699691089",
@@ -1673,25 +1707,25 @@
       "stamp": "10576:1796699727131",
       "chars": 3232
     },
-    "web/content/diary/mikan-diary/26.md": {
-      "stamp": "19595:1796699859042",
-      "chars": 6015
-    },
     "web/content/diary/mikan-diary/27.md": {
       "stamp": "5295:1796698975653",
       "chars": 1574
+    },
+    "web/content/diary/mikan-diary/26.md": {
+      "stamp": "19595:1796699859042",
+      "chars": 6015
     },
     "web/content/diary/mikan-diary/29.md": {
       "stamp": "150:1796698975705",
       "chars": 44
     },
-    "web/content/diary/mikan-diary/28.md": {
-      "stamp": "11647:1796699720937",
-      "chars": 3587
-    },
     "web/content/diary/mikan-diary/30.md": {
       "stamp": "72:1796698975732",
       "chars": 18
+    },
+    "web/content/diary/mikan-diary/28.md": {
+      "stamp": "11647:1796699720937",
+      "chars": 3587
     },
     "web/content/diary/mikan-diary/31.md": {
       "stamp": "1242:1796698975756",
@@ -1705,13 +1739,13 @@
       "stamp": "47042:1796793326743",
       "chars": 14459
     },
-    "web/content/clin-med/kmle-axis/02.md": {
-      "stamp": "48223:1796800123993",
-      "chars": 15633
-    },
     "web/content/clin-med/kmle-axis/03.md": {
       "stamp": "49273:1796705786842",
       "chars": 15835
+    },
+    "web/content/clin-med/kmle-axis/02.md": {
+      "stamp": "48223:1796800123993",
+      "chars": 15633
     },
     "web/content/clin-med/kmle-axis/04.md": {
       "stamp": "44737:1796708990528",
@@ -1773,17 +1807,17 @@
       "stamp": "34728:1797566861448",
       "chars": 14472
     },
-    "web/content/math-cs/wrong-number/09.md": {
-      "stamp": "29704:1797567077007",
-      "chars": 10629
+    "web/content/math-cs/wrong-number/11.md": {
+      "stamp": "39558:1797576283158",
+      "chars": 15232
     },
     "web/content/math-cs/wrong-number/10.md": {
       "stamp": "40390:1797567599898",
       "chars": 14992
     },
-    "web/content/math-cs/wrong-number/11.md": {
-      "stamp": "39558:1797576283158",
-      "chars": 15232
+    "web/content/math-cs/wrong-number/09.md": {
+      "stamp": "29704:1797567077007",
+      "chars": 10629
     },
     "web/content/math-cs/wrong-number/12.md": {
       "stamp": "30437:1797576699682",
@@ -1849,13 +1883,13 @@
       "stamp": "38861:1797736863596",
       "chars": 12371
     },
-    "web/content/math-cs/wrong-combinatorics/01.md": {
-      "stamp": "40711:1798200942128",
-      "chars": 15823
-    },
     "web/content/math-cs/wrong-combinatorics/02.md": {
       "stamp": "33160:1798203278163",
       "chars": 13215
+    },
+    "web/content/math-cs/wrong-combinatorics/01.md": {
+      "stamp": "40711:1798200942128",
+      "chars": 15823
     },
     "web/content/math-cs/wrong-combinatorics/03.md": {
       "stamp": "32159:1798205588994",
@@ -1905,13 +1939,165 @@
       "stamp": "34051:1798351101523",
       "chars": 15272
     },
+    "web/content/math-cs/wrong-combinatorics/16.md": {
+      "stamp": "42802:1798353517886",
+      "chars": 15566
+    },
     "web/content/math-cs/wrong-combinatorics/15.md": {
       "stamp": "34971:1798351303169",
       "chars": 14346
     },
-    "web/content/math-cs/wrong-combinatorics/16.md": {
-      "stamp": "42802:1798353517886",
-      "chars": 15566
+    "web/content/language/humor-101/01.md": {
+      "stamp": "34375:1798526461420",
+      "chars": 10781
+    },
+    "web/content/language/humor-101/02.md": {
+      "stamp": "36077:1798526461592",
+      "chars": 11327
+    },
+    "web/content/language/humor-101/03.md": {
+      "stamp": "32354:1798526462705",
+      "chars": 10326
+    },
+    "web/content/language/humor-101/04.md": {
+      "stamp": "35038:1798526462739",
+      "chars": 10729
+    },
+    "web/content/language/humor-101/05.md": {
+      "stamp": "38598:1798526462807",
+      "chars": 12541
+    },
+    "web/content/language/humor-101/06.md": {
+      "stamp": "29443:1798526462373",
+      "chars": 9386
+    },
+    "web/content/language/humor-101/07.md": {
+      "stamp": "31222:1798526461172",
+      "chars": 9757
+    },
+    "web/content/language/humor-101/08.md": {
+      "stamp": "33067:1798526461821",
+      "chars": 10329
+    },
+    "web/content/language/humor-101/09.md": {
+      "stamp": "31568:1798526462457",
+      "chars": 10065
+    },
+    "web/content/language/humor-101/10.md": {
+      "stamp": "27823:1798526461693",
+      "chars": 8985
+    },
+    "web/content/language/humor-101/11.md": {
+      "stamp": "31534:1798526460558",
+      "chars": 9858
+    },
+    "web/content/language/humor-101/12.md": {
+      "stamp": "30695:1798526461318",
+      "chars": 9529
+    },
+    "web/content/language/humor-101/13.md": {
+      "stamp": "36456:1798526461508",
+      "chars": 11211
+    },
+    "web/content/language/humor-101/14.md": {
+      "stamp": "30891:1798526462605",
+      "chars": 9735
+    },
+    "web/content/language/humor-101/15.md": {
+      "stamp": "22258:1798526461239",
+      "chars": 6976
+    },
+    "web/content/soc-edu/another-world/01.md": {
+      "stamp": "19453:1798544626955",
+      "chars": 5944
+    },
+    "web/content/soc-edu/another-world/02.md": {
+      "stamp": "22819:1798544694077",
+      "chars": 6949
+    },
+    "web/content/soc-edu/another-world/03.md": {
+      "stamp": "22423:1798545220342",
+      "chars": 6806
+    },
+    "web/content/soc-edu/another-world/04.md": {
+      "stamp": "31121:1798545839001",
+      "chars": 9471
+    },
+    "web/content/soc-edu/another-world/05.md": {
+      "stamp": "25318:1798593468636",
+      "chars": 7670
+    },
+    "web/content/soc-edu/another-world/08.md": {
+      "stamp": "33093:1798600765985",
+      "chars": 10098
+    },
+    "web/content/soc-edu/another-world/07.md": {
+      "stamp": "28340:1798597029079",
+      "chars": 8605
+    },
+    "web/content/soc-edu/another-world/06.md": {
+      "stamp": "22819:1798596039659",
+      "chars": 6945
+    },
+    "web/content/soc-edu/another-world/09.md": {
+      "stamp": "25345:1798603549032",
+      "chars": 7746
+    },
+    "web/content/soc-edu/another-world/10.md": {
+      "stamp": "19709:1798604123192",
+      "chars": 6036
+    },
+    "web/content/math-cs/wrong-logic/01.md": {
+      "stamp": "31150:1798615415376",
+      "chars": 11009
+    },
+    "web/content/math-cs/wrong-logic/02.md": {
+      "stamp": "31896:1798643084974",
+      "chars": 11007
+    },
+    "web/content/math-cs/wrong-logic/03.md": {
+      "stamp": "46693:1798684098608",
+      "chars": 17191
+    },
+    "web/content/math-cs/wrong-logic/04.md": {
+      "stamp": "34149:1798687327662",
+      "chars": 11605
+    },
+    "web/content/math-cs/wrong-logic/05.md": {
+      "stamp": "36772:1798687590380",
+      "chars": 13009
+    },
+    "web/content/math-cs/wrong-logic/06.md": {
+      "stamp": "37625:1798688574716",
+      "chars": 13623
+    },
+    "web/content/math-cs/wrong-logic/07.md": {
+      "stamp": "44241:1798691613281",
+      "chars": 15757
+    },
+    "web/content/math-cs/wrong-logic/08.md": {
+      "stamp": "32820:1798694053252",
+      "chars": 10674
+    },
+    "web/content/math-cs/wrong-logic/09.md": {
+      "stamp": "38522:1798695283577",
+      "chars": 13087
+    },
+    "web/content/math-cs/wrong-logic/10.md": {
+      "stamp": "40861:1798697430619",
+      "chars": 13766
+    },
+    "web/content/math-cs/wrong-logic/11.md": {
+      "stamp": "37260:1798697904751",
+      "chars": 13420
+    },
+    "web/content/math-cs/wrong-logic/12.md": {
+      "stamp": "37830:1798715498052",
+      "chars": 13007
+    },
+    "web/content/math-cs/wrong-logic/13.md": {
+      "stamp": "45386:1798723771534",
+      "chars": 15962
     }
   }
 }

@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "id": "another-world",
+  "title": "서재 안에는 또다른 세계가 있었다",
+  "category": "soc-edu",
+  "description": "",
+  "publish": "public",
+  "language": "ko",
+  "status": "ongoing",
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-30",
+  "lectures": [
+    {
+      "id": "01",
+      "file": "01.md",
+      "title": "1장. 다음 문장이 오지 않는 밤",
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "publish": "public",
+      "characters": 8524,
+      "readMinutes": 16
+    },
+    {
+      "id": "02",
+      "file": "02.md",
+      "title": "2장. 거짓말이 없는 두 개의 도시",
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "publish": "public",
+      "characters": 9832,
+      "readMinutes": 18
+    },
+    {
+      "id": "03",
+      "file": "03.md",
+      "title": "3장. 욕망을 인쇄하는 기계",
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "publish": "public",
+      "characters": 9722,
+      "readMinutes": 18
+    },
+    {
+      "id": "04",
+      "file": "04.md",
+      "title": "4장. 모든 것을 이해한 사람들의 박물관",
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "publish": "public",
+      "characters": 13326,
+      "readMinutes": 25
+    },
+    {
+      "id": "05",
+      "file": "05.md",
+      "title": "5장. 모든 방향으로 열린 감옥",
+      "createdAt": "2026-12-30",
+      "updatedAt": "2026-12-30",
+      "publish": "public",
+      "characters": 10841,
+      "readMinutes": 20
+    },
+    {
+      "id": "06",
+      "file": "06.md",
+      "title": "6장. 회의주의자의 초상",
+      "createdAt": "2026-12-30",
+      "updatedAt": "2026-12-30",
+      "publish": "public",
+      "characters": 9936,
+      "readMinutes": 19
+    },
+    {
+      "id": "07",
+      "file": "07.md",
+      "title": "7장. 아름다운 문장은 누구의 편인가",
+      "createdAt": "2026-12-30",
+      "updatedAt": "2026-12-30",
+      "publish": "public",
+      "characters": 12171,
+      "readMinutes": 23
+    },
+    {
+      "id": "08",
+      "file": "08.md",
+      "title": "8장. 성채의 내부에는 바다가 있었다",
+      "createdAt": "2026-12-30",
+      "updatedAt": "2026-12-30",
+      "publish": "public",
+      "characters": 14250,
+      "readMinutes": 26
+    },
+    {
+      "id": "09",
+      "file": "09.md",
+      "title": "9장. 우리를 읽고 있는 사람",
+      "createdAt": "2026-12-30",
+      "updatedAt": "2026-12-30",
+      "publish": "public",
+      "characters": 11188,
+      "readMinutes": 21
+    },
+    {
+      "id": "10",
+      "file": "10.md",
+      "title": "10장. 오랜 봄꿈의 끝에서",
+      "createdAt": "2026-12-30",
+      "updatedAt": "2026-12-30",
+      "publish": "public",
+      "characters": 8726,
+      "readMinutes": 16
+    }
+  ],
+  "dialogueSpeakers": {
+    "ED": {
+      "name": "ED",
+      "thumbnail": "",
+      "side": ""
+    },
+    "MUTE": {
+      "name": "MUTE",
+      "thumbnail": "",
+      "side": ""
+    },
+    "WOMAN": {
+      "name": "WOMAN",
+      "thumbnail": "",
+      "side": ""
+    },
+    "MAN": {
+      "name": "MAN",
+      "thumbnail": "",
+      "side": ""
+    }
+  }
+}
